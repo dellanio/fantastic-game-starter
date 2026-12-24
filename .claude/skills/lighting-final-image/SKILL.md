@@ -1,0 +1,84 @@
+---
+name: lighting-final-image
+description: Sets up outdoor light and the final picture for realistic Three.js games - HDR sky, one main light with cascaded shadows, AgX or ACES tone mapping, locked exposure, restrained bloom, and the list of cuts only the user may order. Ships a tested sun and final image for WebGPU and WebGL 2. Use when a scene looks flat, washed out, plastic or too dark, when bloom covers everything, when shadows are blocky, missing or shimmer, or when choosing tone mapping, exposure or post effects. Not for stylised or 2D looks.
+---
+
+# Lighting and the final image
+
+Whatever the question, a complete answer names all of these: the HDR sky, one sun **with cascaded shadows**, the tone curve, the exposure number that
+stays locked and the bloom threshold. Leave none out because the code already does it.
+
+Do the steps in this order. Each one hides the mistakes of the next, so never fix step 2 with step 5.
+
+1. **Sky.** One HDR sky, both background and environment. It is the fill light: no `AmbientLight`, no second and third lamp "to help".
+2. **Sun.** One directional light, from the brightest point of that sky, with cascaded shadows.
+3. **Exposure.** Pick one number with a grey card, write it down, never touch it again.
+4. **Tone curve.** AgX by default: bright colours fade to white like film. ACES when the art direction wants hard contrast and accepts colours that shift.
+5. **Bloom.** Only what is brighter than white paper in the sun: lamps, the sun's glint. If a face or a wall glows, raise the threshold (2 by default: a white wall in a sun of intensity 5 reaches about 1.5).
+
+## Code
+
+Copy `${CLAUDE_SKILL_DIR}/assets/final-image.js` to `src/` (`studio-setup` does it with `--with final-image`):
+
+```js
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+import { createFinalImage, createSun, sunDirectionFromSky } from './final-image.js';
+
+const sky = await new HDRLoader().loadAsync('./sky/late-afternoon-4k.hdr');
+sky.mapping = THREE.EquirectangularReflectionMapping;
+scene.background = scene.environment = sky;
+scene.environmentIntensity = 0.5; // see "Balance"
+
+const sun = createSun({ camera, scene, direction: sunDirectionFromSky(sky), color: 0xffd2a1, intensity: 5 });
+const image = createFinalImage({ renderer, scene, camera, sun, floor }); // floor from createWetFloor(), if there is one
+
+renderer.setAnimationLoop(() => { update(); image.render(); }); // instead of renderer.render()
+```
+
+Set `castShadow` and `receiveShadow` on the meshes and `renderer.shadowMap.enabled = true`. Under cloud, or when the sun is outside
+the picture, give `elevation` and `azimuth` instead of `direction`.
+
+## Balance
+
+Look at one person standing in the sun, without bloom:
+
+- Sunny side against shaded side: 3 to 1 up to 6 to 1 in late afternoon. Flat means too much sky: lower `environmentIntensity`. Black shade means too little.
+- Shadows are bluish, light is warm. The difference comes from the sky and the sun, not from tinting the picture.
+- A shadow must touch the feet. If it is detached, lower `sun.light.shadow.normalBias`; stripes on lit walls mean raise it.
+- A grey card (`0x777777`, roughness 1) facing the sun lands at 45 to 60% on screen: that is your exposure.
+
+## Shadows
+
+Three cascades over 80 m with 2048 maps. Each cascade draws every caster again. Shorten
+`shadowDistance` before lowering `mapSize`; distance is what makes shadows blocky. Small props far away: `castShadow = false`.
+
+## Cuts, only with the user's yes
+
+The picture starts complete and nothing here runs by itself. `image.cut()` applies the next step and returns its name: say what is lost and
+wait for a yes before writing a call to it.
+
+| Step | Loses |
+| --- | --- |
+| 1. mirror at quarter resolution | sharpness in puddles |
+| 2. far shadows every other frame | nothing, unless far things move fast |
+| 3. no bloom | halo of lamps |
+| 4. scene at 85% | fine edges |
+| 5. no mirror | people in puddles, the sky stays |
+| 6. scene at 70% | visibly softer: the last resort |
+
+Never cut the sun's shadow, the sky or the tone curve: without them the picture is no longer realistic. If step 6 is not enough, the
+scene is too heavy; go back to assets.
+
+## Names that changed
+
+`PostProcessing` is now `RenderPipeline`; `resolveTimestampsAsync()` no longer exists, use `GPUTimer`; `PCFSoftShadowMap` is gone, use
+`PCFShadowMap`. Old tutorials still use the old names.
+
+## Check before moving on
+
+- Screenshot in black and white: does the subject still separate from the ground?
+- Turn from the sun to the shade: brightness of the same wall must not drift.
+- Walk 30 m: no visible line where one cascade ends, no crawling shadow edges.
+- Same view with `?webgl`: same picture, no error.
+
+More: [references/skies-and-extras.md](references/skies-and-extras.md): choosing a sky, evenings, ambient occlusion, fog, antialiasing.

@@ -1,0 +1,40 @@
+# Nome do Jogo
+
+Jogo 3D realista para navegador: Three.js 0.188, TypeScript, Vite e Rapier. Responda em português do Brasil, curto e com o resultado primeiro.
+
+## Antes de começar
+- O jogo está em `docs/GDD.md` e as referências visuais em `docs/referencias`. Se o GDD ainda tiver o texto de espera ou a pasta estiver vazia, pare e peça. Não invente o conteúdo.
+- O `README.md` traz o checklist de partida e um `/goal` por marco. Um marco por vez: no fim de cada um, pare e espere o OK do usuário.
+- Leia `PROGRESSO.md` ao abrir a sessão e atualize ao fechar cada etapa: marco, tarefa, evidência, falha e próximo comando.
+
+## Regras
+- **Qualidade:** não corte nada visível em silêncio (textura, malha, público, céu, resolução). Se algo não couber, mostre o que se perde e espere o OK.
+- **Peso:** não há limite de MB. Avise o tamanho real e onde ele está: `npm run peso`.
+- **Dinheiro:** nada pago sem o OK do usuário, com o preço antes. Publicar ou tornar público também depende do OK.
+- **Modelos:** todo objeto visível é `.glb` com material PBR, listado em `docs/game/05-assets.md`. `npm run assets` diz PARE quando falta arquivo, licença ou OK: pare e mostre a lista. Só `src/render/provisorio.ts` usa formas feitas por código, e ele sai no M1.
+- **Simulação:** as regras do jogo ficam em `src/sim`, sem three nem navegador, com passo fixo e sorteio por semente. O desenho em `src/render` só lê o estado.
+- **Desempenho:** esta máquina não tem placa de vídeo. Não meça nem anuncie fps.
+- **Git:** commit e push numa branch ao fim de cada etapa, porque a máquina pode ser descartada. Só uma sessão por vez envia para a `main`.
+
+## Comandos
+- `npm run check`: tipos, testes, simulação e build. Rode antes de dizer que algo está pronto.
+- `npm run sim`: joga partidas inteiras sem navegador.
+- `npm run captura -- nome`: foto do jogo compilado em `docs/game/capturas`.
+- `sh tools/preparar-nuvem.sh`, em segundo plano: Blender 5.3.1 com Draco e MeshOptimizer (`~/blender`) e Rocketbox (`~/rocketbox`). Ficam fora do repositório: se sumirem, rode de novo.
+
+## De onde vem cada coisa
+- Superfícies e céu: fotos do Poly Haven, com `tools/kit/photo.mjs` (find e get, 4k). Não desenhe superfícies por código.
+- Pessoas: Rocketbox, com `~/blender/bin/python tools/kit/person.py`. Não modele pessoas do zero.
+- O que não existir pronto: modele no Blender. Original em `source/`, exportado sem compressão.
+- Todo modelo passa por `node tools/kit/pack.mjs source/x.glb public/models/x.glb`. Não ligue Draco no Blender: o `pack.mjs` e o jogo não leem.
+- Autor e licença de tudo em `CREDITS.md`. O `photo.mjs` só registra o que ele baixa.
+
+## Skills
+São nove, em `.claude/skills`. Comece pela `game-director`. Se não aparecerem, leia cada `SKILL.md`; `${CLAUDE_SKILL_DIR}` é a pasta da própria skill.
+
+## Armadilhas
+- O fetch do Node ignora o proxy da nuvem: baixe com curl.
+- Árvores do Poly Haven têm de centenas de milhares a milhões de faces: olhe o número antes de baixar e combine a redução com o usuário.
+- Mapas de relevo e rugosidade são lineares, não sRGB.
+- O sol do jogo vem da mesma direção do sol na foto do céu.
+- O GitHub recusa arquivo com mais de 100 MB.
