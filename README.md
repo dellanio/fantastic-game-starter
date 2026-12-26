@@ -4,7 +4,7 @@ Ponto de partida para jogos 3D realistas no navegador, feitos com o Claude Code 
 
 ## Checklist de partida
 
-- [ ] **1. Criar o repositório.** No GitHub, **Use this template**, privado. No ambiente de nuvem do Claude Code, libere `api.polyhaven.com`, `dl.polyhaven.org`, `ambientcg.com` e `download.blender.org`.
+- [ ] **1. Criar o repositório.** No GitHub, **Use this template**, privado. No ambiente de nuvem do Claude Code, libere `api.polyhaven.com`, `dl.polyhaven.org`, `ambientcg.com` e `download.blender.org`. Para o game-assets, também `huggingface.co`, `*.hf.co` e `raw.githubusercontent.com`; fonte bloqueada só fica de fora da busca.
 - [ ] **2. Trocar o nome.** Ajuste os dois nomes novos e rode:
 
   ```bash
@@ -74,8 +74,18 @@ Do início ao fim, com vitória, derrota e recomeço, sobre a cena aprovada.
 | `src/sim` | Regras do jogo, sem three nem navegador, com passo fixo e sorteio por semente |
 | `src/render` | Desenho: só lê o estado. `provisorio.ts` é uma cena cinza de prova, que sai no M1 |
 | `tools/kit` | `photo.mjs` (fotos), `person.py` (pessoas), `pack.mjs` (compacta) e `assets.mjs` (diz PARE quando falta algo) |
-| `tools` | `preparar-nuvem.sh`, `sim.ts` (partidas sem navegador) e `captura.mjs` (fotos do jogo) |
+| `tools` | `preparar-nuvem.sh`, `sim.ts` (partidas sem navegador), `captura.mjs` (fotos do jogo) e `arte.sh` (busca arte e som livres) |
 | `.claude/skills` | Nove skills, sem limite de peso e sem corte automático |
+
+### Arte e som livres (game-assets)
+
+O `.claude/settings.json` traz o plugin preso ao commit auditado, e não a "latest". No PC, instale uma vez dentro da pasta do jogo (pede Claude Code 2.1.324 ou mais novo e o `uv`):
+
+```bash
+claude plugin install game-assets@rare-works --scope project
+```
+
+A nuvem não carrega esse plugin a partir do repositório. Lá, `sh tools/arte.sh` roda o mesmo commit com as mesmas dependências. O `game-assets.json` já manda o original para `source/arte`.
 
 ### Peso contra qualidade
 

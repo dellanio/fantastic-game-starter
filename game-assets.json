@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "style": {
+    "look": "realistic",
+    "view": "3d",
+    "engine": "web",
+    "asset_dir": "source/arte",
+    "why": "padrão do fantastic-game-starter: o original fica em source e só o compactado vai para public"
+  },
+  "assets": {}
+}

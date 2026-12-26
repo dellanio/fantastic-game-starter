@@ -1,0 +1,17 @@
+{
+  "env": {
+    "GAME_ASSETS_NO_UPDATE_CHECK": "1"
+  },
+  "extraKnownMarketplaces": {
+    "rare-works": {
+      "source": {
+        "source": "github",
+        "repo": "Rare-Works/game-assets",
+        "ref": "a7f4d23592796cc9590ddc4def029e02ac27684f"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "game-assets@rare-works": true
+  }
+}
