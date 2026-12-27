@@ -1,0 +1,62 @@
+---
+name: playtest-qa
+description: Runs smoke, bot and human playtest checks on a realistic Three.js browser game built with this starter - empty console, controls that change the picture, HUD type of at least 14 px, contrast, no overlap, npm run sim, npm run captura, and a short human report. Use when a build must be proven before a person plays, when stage 9 needs docs/game/09-playtest.md, or when a HUD, freeze, or silent input is suspected. Not for the visual-gate score, and not for measuring frames per second.
+---
+
+# Playtest and QA
+
+An agent finds errors. A person finds confusion. Stage 9 needs both, and neither replaces the other.
+
+This machine has no GPU. Do not measure or announce frames per second. A still picture that never changes is a freeze;
+a moving picture is not a speed claim.
+
+## 1. Automated smoke
+
+Build first, then:
+
+```bash
+npm run build
+node "${CLAUDE_SKILL_DIR}/scripts/smoke.mjs"
+```
+
+The script opens the built game, fails on `pageerror` or `console.error`, checks that animation frames keep coming,
+that the picture is not blank, and that the move key is received. If idle frames already differ, it also fails when
+the picture does not change after that key. It measures every visible HTML string: under 14 px, contrast under 4.5:1,
+or two HUD boxes that overlap, and the run fails. Exit 0 prints `ok`.
+
+Also run, from the project root:
+
+```bash
+npm run sim
+npm run captura -- playtest
+```
+
+`npm run sim` proves the rules still repeat. `npm run captura` is the still used later by eye. Neither one is a human
+playtest.
+
+## 2. Bot pass
+
+After smoke is `ok`, play the built game with the same keys a person would use: start, move, pause, resume, fail or
+win, restart. Note only facts: a key that does nothing, a screen with no way out, a console line, a HUD that covers
+the path. A bot does not count as one of the three people of stage 9.
+
+If a rule changed, add or keep a test in `tests/` that would have failed before the fix.
+
+## 3. Human report
+
+Three people, each without help. Fill [references/playtest-report.md](references/playtest-report.md) into
+`docs/game/09-playtest.md`. Watch. Do not explain. Write what they did, not what you hoped.
+
+Then fix what blocked them, one item at a time, and run smoke again.
+
+## Check before moving on
+
+- Smoke `ok`, `npm run sim` repeats, `npm run captura` prints `ok`.
+- `docs/game/09-playtest.md` has three people and what changed after.
+- No frames-per-second number in the report.
+
+## Do not
+
+- Treat a bot, a capture, or your own play as one of the three people.
+- Pass a HUD that smoke failed.
+- Edit a capture to hide a freeze or a missing control.

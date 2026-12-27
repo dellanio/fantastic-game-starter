@@ -75,7 +75,7 @@ Do início ao fim, com vitória, derrota e recomeço, sobre a cena aprovada.
 | `src/render` | Desenho: só lê o estado. `provisorio.ts` é uma cena cinza de prova, que sai no M1 |
 | `tools/kit` | `photo.mjs` (fotos), `person.py` (pessoas), `pack.mjs` (compacta) e `assets.mjs` (diz PARE quando falta algo) |
 | `tools` | `preparar-nuvem.sh`, `sim.ts` (partidas sem navegador), `captura.mjs` (fotos do jogo) e `arte.sh` (busca arte e som livres) |
-| `.claude/skills` | Nove skills, sem limite de peso e sem corte automático |
+| `.claude/skills` | Treze skills, sem limite de peso e sem corte automático |
 
 ### Arte e som livres (game-assets)
 

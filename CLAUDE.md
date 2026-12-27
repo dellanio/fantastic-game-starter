@@ -32,7 +32,15 @@ Jogo 3D realista para navegador: Three.js 0.188, TypeScript, Vite e Rapier. Resp
 - No game-assets só entra CC0. Arte que pede crédito (CC-BY) ou feita por IA depende do OK do usuário. Nunca peça chave de API na conversa.
 
 ## Skills
-São nove, em `.claude/skills`. Comece pela `game-director`. Se não aparecerem, leia cada `SKILL.md`; `${CLAUDE_SKILL_DIR}` é a pasta da própria skill.
+São treze, em `.claude/skills`. Comece pela `game-director`. Se não aparecerem, leia cada `SKILL.md`; `${CLAUDE_SKILL_DIR}` é a pasta da própria skill.
+
+As skills deste projeto mandam em processo, direção de arte, luz, água, pessoas, peso, visual gate, gameplay e feel, HUD, áudio e QA/playtest. Em conflito com skills globais (`~/.claude/skills`), a skill do projeto sempre vence.
+
+Só a `game-director` conduz o jogo. Não use `threejs-game-director`.
+
+CloudAI-X (`threejs-*` globais): use só como referência de API do Three.js 0.188, sempre pela seção *WebGPU and TSL* (`three/webgpu` e `three/tsl`). Ignore exemplos com `WebGLRenderer`, `EffectComposer`, `AmbientLight`/`HemisphereLight`, Draco ou WebP.
+
+Majid (`threejs-*` globais): use só como apoio complementar se necessário. Nunca rode `create_threejs_game.py` nem use `WebGLRenderer`, `EffectComposer`, `ShaderMaterial` ou `onBeforeCompile` (VFX só em TSL). Geradores pagos (Tripo, Gemini, ElevenLabs) seguem a regra de dinheiro deste arquivo.
 
 ## Armadilhas
 - O fetch do Node ignora o proxy da nuvem: baixe com curl.

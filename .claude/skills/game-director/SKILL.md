@@ -13,13 +13,13 @@ memory of the project: a new session reads them and continues.
 | 1 | Design page | `01-gdd.md` | `one-page-gdd` | 60 lines or fewer, five exclusions |
 | 2 | Art direction | `02-art-direction.md` | `art-direction` | every element has a technique and a cost |
 | 3 | Scene contents | `03-scenes.md` | - | what enters each scene is listed |
-| 4 | Throwaway prototype | `04-prototype.md` | `studio-setup` | the question of the design page has a yes or a no |
-| 5 | Asset list | `05-assets.md` | `light-assets`, `realistic-humans` | source, author, licence and weight for each file |
-| 6 | Vertical slice | `06-vertical-slice.md` | `water-wet-surfaces`, `lighting-final-image` | one minute of play at final quality |
+| 4 | Throwaway prototype | `04-prototype.md` | `studio-setup`, `gameplay-feel` | the question of the design page has a yes or a no |
+| 5 | Asset list | `05-assets.md` | `light-assets`, `realistic-humans`, `game-audio` | source, author, licence and weight for each file |
+| 6 | Vertical slice | `06-vertical-slice.md` | `water-wet-surfaces`, `lighting-final-image`, `gameplay-feel`, `realistic-hud`, `game-audio` | one minute of play at final quality |
 | 7 | Visual gate | `07-visual-gate.md` | `visual-gate` | `Verdict: PASS` |
-| 8 | Production | `08-production.md` | all | complete from start to end |
-| 9 | Playtest | `09-playtest.md` | - | three people played without help; what blocked them is fixed |
-| 10 | Release | `10-release.md` | - | the public address works on a clean browser |
+| 8 | Production | `08-production.md` | all, including `gameplay-feel`, `realistic-hud`, `game-audio`, `playtest-qa` | complete from start to end |
+| 9 | Playtest | `09-playtest.md` | `playtest-qa` | three people played without help; what blocked them is fixed |
+| 10 | Release | `10-release.md` | `playtest-qa` | the public address works on a clean browser |
 
 What goes in each file: [references/stages.md](references/stages.md).
 
