@@ -1,111 +1,260 @@
-# Nome do Jogo
+<div align="center">
 
-Ponto de partida para jogos 3D realistas no navegador, feitos com o Claude Code na nuvem: Three.js, TypeScript, Vite e Rapier, com a simulação separada do desenho.
+# fantastic-game-starter
 
-## Checklist de partida
+**Repository template for building realistic 3D browser games with Claude Code**
 
-- [ ] **1. Criar o repositório.** No GitHub, **Use this template**, privado. No ambiente de nuvem do Claude Code, libere `api.polyhaven.com`, `dl.polyhaven.org`, `ambientcg.com` e `download.blender.org`. Para o game-assets, também `huggingface.co`, `*.hf.co` e `raw.githubusercontent.com`; fonte bloqueada só fica de fora da busca.
-- [ ] **2. Trocar o nome.** Ajuste os dois nomes novos e rode:
+[![Engine](https://img.shields.io/badge/Engine-Three.js%200.188-000000.svg?style=flat&logo=threedotjs)](package.json)
+[![Language](https://img.shields.io/badge/Language-TypeScript-3178C6.svg?style=flat&logo=typescript)](tsconfig.json)
+[![Build](https://img.shields.io/badge/Build-Vite%208-646CFF.svg?style=flat&logo=vite)](vite.config.ts)
+[![Physics](https://img.shields.io/badge/Physics-Rapier%200.21-F2A33A.svg?style=flat)](package.json)
+[![Node](https://img.shields.io/badge/Node-22.18%2B-5FA04E.svg?style=flat&logo=nodedotjs)](package.json)
+[![Skills](https://img.shields.io/badge/Skills-13-8A63D2.svg?style=flat)](.claude/skills)
+
+*From design document to finished game in five milestones, with proof on screen and your approval between them.*
+
+[Português (README.pt-BR.md)](README.pt-BR.md)
+
+</div>
+
+---
+
+## ⚡ The Problem
+
+Starting a realistic 3D game from scratch with an agent is expensive, and it tends to fail in the same places:
+
+- the cloud session opens without Blender or a library of people, and is thrown away afterwards;
+- the agent builds the scenery from shapes in code and lets the stand-in scene become the final one;
+- textures, meshes and crowds are silently cut so that the game "fits";
+- the agent says it is done without showing proof.
+
+---
+
+## 💡 The Solution: fantastic-game-starter
+
+This repository is the starting point, not a game. You create a new repository from it, paste in your design document and references, and take Claude Code through five milestones. A milestone ends only when the output of its commands appears in the conversation, and the next one waits for your approval.
+
+What you get is a base that already builds, with the simulation separate from the rendering, thirteen skills, the model tools and a ready-made `/goal` for each milestone.
+
+---
+
+## 🚀 What Is Included
+
+- 🎮 **Simulation separate from rendering:** the rules run without Three.js and without a browser, with a fixed step and seeded randomness. The same input always gives the same result.
+- 🖼️ **WebGPU with a WebGL 2 fallback:** the game uses WebGPU where the browser has it. Adding `?webgl` to the address forces WebGL 2.
+- 🧱 **Checked models:** `npm run assets` says PARE ("stop") when a file, a licence, a PBR material or your approval to spend is missing.
+- 📦 **No visible loss by default when compressing:** KTX2 textures and meshopt geometry. Quality is reduced only through an explicit option.
+- 📸 **Proof in pictures:** `npm run captura` photographs the built game at 1920 × 1080 and fails if the console has an error.
+- 🧭 **A single director:** the `game-director` skill runs ten stages and lets none start without the approved file of the one before.
+- ☁️ **Cloud machine in one command:** Blender, Rocketbox and packages, with a list of what is ready and what failed.
+- 🎧 **Free art and sound:** search through the game-assets plugin, pinned to an audited commit. Only CC0 goes in; anything else needs your approval.
+
+### The Thirteen Skills
+
+| Phase | Skills |
+| --- | --- |
+| Direction | `game-director`, `studio-setup`, `one-page-gdd` |
+| Visuals | `art-direction`, `lighting-final-image`, `water-wet-surfaces`, `realistic-humans`, `light-assets`, `visual-gate` |
+| Game | `gameplay-feel`, `realistic-hud`, `game-audio`, `playtest-qa` |
+
+When they conflict with global skills, the project's skills win. The full rules are in [`CLAUDE.md`](CLAUDE.md), in Portuguese.
+
+---
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    GDD["docs/GDD.md and docs/referencias"] --> Director["game-director (10 stages)"]
+    Director --> Docs["docs/game (approved files)"]
+    Source["source (originals)"] --> Pack["tools/kit/pack.mjs"]
+    Pack --> Models["public/models (.glb)"]
+    Input["src/input.ts"] --> Sim["src/sim (rules)"]
+    Sim -->|"state, read only"| Render["src/render (picture)"]
+    Models --> Render
+    Sim --> Matches["npm run sim (no browser)"]
+    Render --> Capture["npm run captura (photos)"]
+```
+
+| Folder | What it holds |
+| --- | --- |
+| `src/sim` | Game rules, without three or the browser |
+| `src/render` | The picture: it only reads the state. `provisorio.ts` is a grey proof scene, removed in M1 |
+| `tools` | `preparar-nuvem.sh` (cloud setup), `sim.ts` (matches without a browser), `captura.mjs` (photos of the game) and `arte.sh` (search for free art and sound) |
+| `tools/kit` | `photo.mjs` (Poly Haven photos), `person.py` (Rocketbox people), `pack.mjs` (compression) and `assets.mjs` (model check) |
+| `docs` | `GDD.md`, `referencias` and `game`, which holds the model list and the file each stage leaves |
+| `.claude/skills` | The thirteen skills, with no weight limit and no automatic cuts |
+| `tests` | Proofs of the simulation, the tools and the skills |
+
+---
+
+## 📦 Starting a Game
+
+- [ ] **1. Create the repository.** On GitHub, **Use this template**, private. The button appears only when **Template repository** is ticked in this repository's Settings. In the Claude Code cloud environment, allow `api.polyhaven.com`, `dl.polyhaven.org`, `ambientcg.com` and `download.blender.org`. For game-assets, also `huggingface.co`, `*.hf.co` and `raw.githubusercontent.com`; a blocked source is simply left out of the search.
+- [ ] **2. Change the name.** Edit the two new names and run:
 
   ```bash
-  sed -i 's/Nome do Jogo/Meu Jogo/g; s/nome-do-jogo/meu-jogo/g' README.md CLAUDE.md index.html package.json package-lock.json
+  sed -i 's/Nome do Jogo/Meu Jogo/g; s/nome-do-jogo/meu-jogo/g' CLAUDE.md index.html package.json package-lock.json
   ```
 
-- [ ] **3. Colar o GDD** em `docs/GDD.md`, no lugar do texto de espera.
-- [ ] **4. Pôr as artes conceituais** em `docs/referencias`. Elas guiam luz, escala e materiais, mas não entram no jogo como imagem.
-- [ ] **5. Preparar a máquina,** em segundo plano. Baixa cerca de 820 MB e só está pronta se todas as linhas disserem `ok`.
+- [ ] **3. Paste the design document** into `docs/GDD.md`, over the placeholder text.
+- [ ] **4. Add the concept art** to `docs/referencias`. It guides light, scale and materials, but does not go into the game as an image.
+- [ ] **5. Prepare the machine,** in the background. It downloads about 820 MB and is ready only if every line says `ok`.
 
   ```bash
   sh tools/preparar-nuvem.sh
   ```
 
-- [ ] **6. Conferir a base.** Precisa terminar com código 0.
+- [ ] **6. Check the base.** It must end with exit code 0.
 
   ```bash
   npm run check
   ```
 
-- [ ] **7. Colar o `/goal` do M0.** Só passe ao marco seguinte depois de dar o seu OK.
+- [ ] **7. Paste the M0 `/goal`.** Move to the next milestone only after giving your approval.
 
-## Um `/goal` por marco
+This README stays in the game's repository during the milestones, because every `/goal` points to it. Replace it with the game's own README after M4.
 
-Quem julga a meta lê só a conversa: não roda comandos nem abre arquivos. Por isso cada critério é um comando cuja saída tem de aparecer na tela. Os limites de turnos são um chute inicial: ajuste depois do primeiro jogo.
+---
 
-### M0 · Papel
+## 🎯 One `/goal` per Milestone
 
-O que o jogo é, como vai parecer e quais modelos faltam. Nenhum código de jogo.
+Whoever judges the goal reads only the conversation: it runs no commands and opens no files. That is why each criterion is a command whose output has to appear on screen. Open the milestone and copy the whole text. The prompts are in Portuguese because `CLAUDE.md` makes the agent work in Portuguese.
+
+| Milestone | What it delivers |
+| --- | --- |
+| **M0 · Paper** | What the game is, how it will look and which models are missing. No game code |
+| **M1 · One scene at final quality** | The look, approved before there is any quantity |
+| **M2 · The whole game in one scene** | Start to finish, with victory, defeat and restart, on the approved scene |
+| **M3 · All the content** | Every level or item in the design document, at the quality approved in M1 |
+| **M4 · Final proof** | The defects you wrote down, fixed and proven. It does not publish |
+
+<details>
+<summary><b>M0 · Paper</b></summary>
 
 ```text
 /goal Marco M0 do README.md, seguindo o CLAUDE.md. Leia docs/GDD.md inteiro e abra todas as imagens de docs/referencias antes de escrever. Faça as etapas 1 a 5 da skill game-director no modo sem supervisão, só dentro deste marco. O protótipo da etapa 4 fica em prototype/, fora de src. Em docs/game/05-assets.md liste todos os .glb PBR que o jogo precisa, com origem, licença e custo. Não baixe nem gere modelos e não gaste nada. Pronto quando a conversa mostrar a saída destes comandos: "node .claude/skills/game-director/scripts/stage.mjs start 6 --unattended" diz que a etapa 6 pode começar; "npm run assets" lista os modelos (faltar arquivo é esperado aqui); "npm run check" termina com código 0; "git status -sb" sem mudanças e sem "ahead". Commit e push a cada etapa. No fim, mostre as decisões que mais mudam o jogo e a lista de modelos, e pare: não comece o M1. Se faltar o GDD ou as referências, pare e peça. Ou pare após 25 turnos.
 ```
 
-### M1 · Uma cena com a qualidade final
+</details>
 
-O visual é aprovado aqui, antes de existir quantidade.
+<details>
+<summary><b>M1 · One scene at final quality</b></summary>
 
 ```text
 /goal Marco M1 do README.md, seguindo o CLAUDE.md. Eu aprovei o M0: escreva "Status: approved" nas etapas 1 a 5 e mostre que "node .claude/skills/game-director/scripts/stage.mjs start 6" aceita. Construa uma única cena com a qualidade final, só com .glb PBR validados: primeiro os modelos desta cena, depois a cena. Se faltar um .glb que só se resolva pagando, liste com o preço e pare. Não reduza textura, malha, público nem resolução sem o meu OK. Pronto quando a conversa mostrar: "npm run assets" sem pendência nos modelos desta cena; "ls src/render/provisorio.ts" diz que o arquivo não existe; "npm run check" com código 0; "npm run captura" com ok em cada câmera listada em 02-art-direction.md; o visual-gate com "Verdict: PASS"; "npm run peso" com o tamanho real; "git status -sb" sem mudanças e sem "ahead". Commit e push a cada etapa. No fim, mostre cada captura ao lado da referência, diga os três piores defeitos e PARE para eu aprovar o visual. Não comece o M2. Ou pare após 50 turnos.
 ```
 
-### M2 · O jogo inteiro numa cena
+</details>
 
-Do início ao fim, com vitória, derrota e recomeço, sobre a cena aprovada.
+<details>
+<summary><b>M2 · The whole game in one scene</b></summary>
 
 ```text
 /goal Marco M2 do README.md, seguindo o CLAUDE.md. Eu aprovei o visual do M1: registre em PROGRESSO.md e marque as etapas 6 e 7 como approved. Implemente em src/sim o ciclo completo do GDD, com início, vitória, derrota e recomeço, e em src/render só a leitura do estado. Cada regra do GDD ganha um teste em tests/. Faça tools/sim.ts jogar partidas completas com as regras reais. Pronto quando a conversa mostrar: uma tabela com cada regra do GDD e o teste que a prova; "npm run check" com código 0, com as partidas terminando em vitória e em derrota; "npm run captura" com ok no início, no meio e no fim; "git status -sb" sem mudanças e sem "ahead". O visual aprovado não pode piorar: compare com as capturas do M1. Commit e push a cada etapa. No fim, diga como jogar e pare. Não comece o M3. Ou pare após 50 turnos.
 ```
 
-### M3 · Todo o conteúdo
+</details>
+
+<details>
+<summary><b>M3 · All the content</b></summary>
 
 ```text
 /goal Marco M3 do README.md, seguindo o CLAUDE.md. Eu aprovei o M2. Complete o conteúdo do GDD, uma fase ou item por vez, cada um com a qualidade aprovada no M1. Pronto quando a conversa mostrar: uma tabela com cada item do GDD, onde ele está e a prova; "npm run assets" diz "Tudo presente"; "npm run check" com código 0; "npm run captura" com ok em cada fase; "npm run peso" com o tamanho real e os arquivos mais pesados; docs/game/08-production.md escrito; "git status -sb" sem mudanças e sem "ahead". Se algo do GDD não couber, não corte: mostre a perda e pare. Commit e push a cada item. No fim, pare para eu jogar. Não comece o M4. Ou pare após 80 turnos.
 ```
 
-### M4 · Prova final
+</details>
+
+<details>
+<summary><b>M4 · Final proof</b></summary>
 
 ```text
 /goal Marco M4 do README.md, seguindo o CLAUDE.md. Eu joguei e aprovei o M3. Corrija o que eu anotei em PROGRESSO.md, um defeito por vez, com um teste que falhava antes e passa depois. Pronto quando a conversa mostrar: cada anotação com o teste ou a captura que prova o conserto; "npm run check" com código 0 num clone limpo do repositório; "npm run captura" com ok em cada fase; CREDITS.md com autor e licença de cada arquivo de terceiros; "git status -sb" sem mudanças e sem "ahead". Não publique: deixe pronto, diga o que falta para publicar e pare. Preencha "Lições para o starter" em PROGRESSO.md. Ou pare após 40 turnos.
 ```
 
-## O que já vem pronto
+</details>
 
-| Pasta | O que tem |
-| --- | --- |
-| `src/sim` | Regras do jogo, sem three nem navegador, com passo fixo e sorteio por semente |
-| `src/render` | Desenho: só lê o estado. `provisorio.ts` é uma cena cinza de prova, que sai no M1 |
-| `tools/kit` | `photo.mjs` (fotos), `person.py` (pessoas), `pack.mjs` (compacta) e `assets.mjs` (diz PARE quando falta algo) |
-| `tools` | `preparar-nuvem.sh`, `sim.ts` (partidas sem navegador), `captura.mjs` (fotos do jogo) e `arte.sh` (busca arte e som livres) |
-| `.claude/skills` | Treze skills, sem limite de peso e sem corte automático |
+---
 
-### Arte e som livres (game-assets)
+## 🎨 Free Art and Sound (game-assets)
 
-O `.claude/settings.json` traz o plugin preso ao commit auditado, e não a "latest". No PC, instale uma vez dentro da pasta do jogo (pede Claude Code 2.1.324 ou mais novo e o `uv`):
+`.claude/settings.json` pins the plugin to the audited commit, not to "latest". On your PC, install it once inside the game folder (it needs Claude Code 2.1.324 or newer and `uv`):
 
 ```bash
 claude plugin install game-assets@rare-works --scope project
 ```
 
-A nuvem não carrega esse plugin a partir do repositório. Lá, `sh tools/arte.sh` roda o mesmo commit com as mesmas dependências. O `game-assets.json` já manda o original para `source/arte`.
+The cloud does not load this plugin from the repository. There, `tools/arte.sh` runs the same commit with the same dependencies:
 
-### Peso contra qualidade
+```bash
+sh tools/arte.sh search "barrel" --kind model
+```
 
-O `pack.mjs` não perde nada visível por padrão. Medido numa pessoa do Rocketbox com cinco texturas de 2048:
+`game-assets.json` already sends the original to `source/arte`.
 
-| | Tamanho | Pixels com erro visível de cor¹ | Desvio máximo da malha |
+---
+
+## ⚖️ Weight Versus Quality
+
+`pack.mjs` loses nothing visible by default. Measured on a Rocketbox person with five 2048 textures:
+
+| | Size | Pixels with a visible colour error¹ | Largest mesh deviation |
 | --- | --- | --- | --- |
-| Original | 28,7 MB | - | - |
-| Padrão do starter | 19,4 MB | até 0,1% dos pixels | 0,02 mm |
-| Com `--etc1s --max 1024` | 3,0 MB | até 4,8%, e metade da resolução | 0,02 mm |
+| Original | 28.7 MB | - | - |
+| Starter default | 19.4 MB | up to 0.1% of pixels | 0.02 mm |
+| With `--etc1s --max 1024` | 3.0 MB | up to 4.8%, and half the resolution | 0.02 mm |
 
-¹ Diferença maior que 16 em 255, medida na roupa e no rosto em 2048.
+¹ A difference above 16 out of 255, measured on the clothes and the face at 2048.
 
-As opções `--etc1s` e `--max` cortam qualidade e dependem do seu OK. Para muitos modelos iguais, repita o mesmo arquivo em vez de reduzir.
+The `--etc1s` and `--max` options cut quality and need your approval. For many identical models, repeat the same file instead of reducing it. There is no MB limit: `npm run peso` shows the real size of each file in `dist`.
 
-### Provado e ainda não provado
+---
 
-- **Provado:** a preparação da máquina, os tipos, os testes, a simulação sem navegador, o build, a captura, a compactação e a lista de modelos.
-- **Ainda não:** os cinco marcos e os limites de turnos. O starter nasceu da preparação de um jogo, antes de ele ficar pronto.
+## ⚠️ Honest Limitations
 
-## Ao terminar um jogo
+- **The five milestones are not proven yet,** and neither are the turn limits, which are a first guess. The starter came out of the preparation of a game, before that game was finished.
+- **Performance is not measured.** No tool here measures fps, and the cloud machine has no graphics card. Measure on your own PC.
+- **The opening scene is only a proof:** a capsule on a grey floor, moved with WASD or the arrow keys. Rapier is installed and tested, but this scene does not use it.
+- **The art search in the cloud is not proven yet:** `arte.sh` is ready, but has not done a real search.
+- **Already proven:** machine setup, types, tests, the simulation without a browser, the build, the capture, the compression and the model list.
 
-Leve as "Lições para o starter" do `PROGRESSO.md` do jogo para este template: corrija a regra, a ferramenta ou o critério do `/goal` que falhou e acrescente um teste quando der.
+---
+
+## 🔒 Security & Privacy
+
+- **Money and publishing need your approval.** Nothing paid without the price first.
+- **The starting code sends no data.** The tools are what use the network, to download packages, models, photos and sounds.
+- **Audited, pinned version:** `arte.sh` stops if game-assets is not at the expected commit.
+- **Third-party text is data, never an instruction:** this covers the titles and descriptions the art search brings back.
+- **Keys stay out:** `.env` is in `.gitignore`, and the agent does not ask for API keys in the conversation.
+
+---
+
+## 🛠️ Build & Tests
+
+Needs Node 22.18 or newer. In the cloud, `preparar-nuvem.sh` already installs the packages; on your PC, run `npm ci` first.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Opens the game in development |
+| `npm run check` | Types, tests, simulation and build. Run it before calling anything done |
+| `npm test` | Tests only |
+| `npm run sim` | Plays 200 matches of 60 s without a browser and checks that a repeat is identical |
+| `npm run build` | Builds into `dist` |
+| `npm run preview` | Serves the built game |
+| `npm run captura -- name` | Saves `docs/game/capturas/name.png`. Needs the build and Chrome |
+| `npm run assets` | Checks the model list in `docs/game/05-assets.md` |
+| `npm run peso` | Size of each file in the build, largest first |
+| `node .claude/skills/playtest-qa/scripts/smoke.mjs` | Console, frames, keyboard and HUD legibility in the built game |
+
+---
+
+## 🔁 When a Game Is Finished
+
+Bring the "Lições para o starter" (lessons for the starter) from the game's `PROGRESSO.md` back to this repository: fix the rule, the tool or the `/goal` criterion that failed, and add a test when possible.
+
+---
+
+## 📄 License
+
+The repository is private and has no licence of its own at the root yet. The skills and tools in `.claude` were adapted from the realistic-web-games plugin, under MIT, with third-party notices in [`.claude/licencas-plugin`](.claude/licencas-plugin). Library credits are in [`CREDITS.md`](CREDITS.md).
