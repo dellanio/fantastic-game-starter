@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 export const SKILLS = [
   'game-director', 'studio-setup', 'one-page-gdd', 'art-direction',
   'light-assets', 'realistic-humans', 'water-wet-surfaces', 'lighting-final-image', 'visual-gate',
+  'gameplay-feel', 'realistic-hud', 'game-audio', 'playtest-qa',
 ];
 export const DEPENDENCIES = ['three', 'vite', 'playwright-core', 'gltfpack', '@gltf-transform/cli'];
 export const LICENSES = ['MIT', 'Apache-2.0', 'Zlib', 'CC0-1.0'];
