@@ -50,7 +50,15 @@ test('lista de modelos: PARE quando falta arquivo, licença ou OK para gastar', 
 
 test('skills inteiras, sem limite de peso nem corte automático', () => {
   for (const name of SKILLS) {
-    const root = join('.claude/skills', name), files = Object.fromEntries(readdirSync(root, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => { const p = join(e.parentPath, e.name); return [p.slice(root.length + 1), readFileSync(p, 'utf8')]; }));
+    const root = join('.claude/skills', name);
+    const files = Object.fromEntries(
+      readdirSync(root, { recursive: true, withFileTypes: true })
+        .filter((entry) => entry.isFile())
+        .map((entry) => {
+          const path = join(entry.parentPath, entry.name);
+          return [path.slice(root.length + 1).replaceAll('\\', '/'), readFileSync(path, 'utf8')];
+        }),
+    );
     assert.deepEqual(checkSkill(name, files), []);
     for (const [f, text] of Object.entries(files)) assert.doesNotMatch(text, /\b25 ?MB|300 draws|firstSceneMB|performance-budget|wanted \/ 4|resolutionScale = 0\.5 }/, `${name}/${f}`);
   }

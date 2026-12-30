@@ -24,7 +24,7 @@ Jogo 3D realista para navegador: Three.js 0.188, TypeScript, Vite e Rapier. Resp
 
 ## De onde vem cada coisa
 - Superfícies e céu: fotos do Poly Haven, com `tools/kit/photo.mjs` (find e get, 4k). Não desenhe superfícies por código.
-- Pessoas: Rocketbox, com `~/blender/bin/python tools/kit/person.py`. Não modele pessoas do zero.
+- Pessoas de catálogo e multidões: Rocketbox, com `~/blender/bin/python tools/kit/person.py`. Para um humano sob medida, use `humanoit-character-modeling` e valide o resultado no jogo com `realistic-humans`.
 - Peças soltas e sons: procure com o game-assets antes de modelar. No PC, pelas ferramentas `asset_*`; na nuvem, `sh tools/arte.sh search "barrel" --kind model`. Ele não substitui o Poly Haven nem o Rocketbox. O que baixa fica em `source/arte`: modelo entra no `docs/game/05-assets.md` e passa pelo `pack.mjs`, som é copiado para `public/audio`.
 - O que não existir pronto: modele no Blender. Original em `source/`, exportado sem compressão.
 - Todo modelo passa por `node tools/kit/pack.mjs source/x.glb public/models/x.glb`. Não ligue Draco no Blender: o `pack.mjs` e o jogo não leem.
@@ -32,7 +32,7 @@ Jogo 3D realista para navegador: Three.js 0.188, TypeScript, Vite e Rapier. Resp
 - No game-assets só entra CC0. Arte que pede crédito (CC-BY) ou feita por IA depende do OK do usuário. Nunca peça chave de API na conversa.
 
 ## Skills
-São 19, em `.claude/skills`. Comece pela `game-director`. Se não aparecerem, leia cada `SKILL.md`; `${CLAUDE_SKILL_DIR}` é a pasta da própria skill.
+São 20, em `.claude/skills`. Comece pela `game-director`. Se não aparecerem, leia cada `SKILL.md`; `${CLAUDE_SKILL_DIR}` é a pasta da própria skill.
 
 As skills deste projeto mandam em processo, direção de arte, luz, água, pessoas, peso, visual gate, gameplay e feel, HUD, áudio e QA/playtest. Em conflito com skills globais (`~/.claude/skills`), a skill do projeto sempre vence.
 

@@ -2,7 +2,8 @@ import { execFileSync } from 'node:child_process';
 
 export const SKILLS = [
   'game-director', 'studio-setup', 'one-page-gdd', 'art-direction',
-  'light-assets', 'realistic-humans', 'water-wet-surfaces', 'lighting-final-image', 'visual-gate',
+  'light-assets', 'realistic-humans', 'humanoit-character-modeling',
+  'water-wet-surfaces', 'lighting-final-image', 'visual-gate',
   'gameplay-feel', 'realistic-hud', 'game-audio', 'playtest-qa',
   'threejs-aaa-graphics-builder', 'threejs-aaa-vfx-builder',
   'threejs-materials', 'threejs-lighting', 'threejs-shaders', 'threejs-postprocessing',
