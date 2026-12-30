@@ -1,6 +1,6 @@
 ---
 name: realistic-humans
-description: Makes believable people for Three.js web games, from one main character to a crowd. Orders the work as silhouette, clothing and walk before the face, picks free licensed avatars, stops feet from sliding, and ships a GPU crowd where everyone has a different pose (compute on WebGPU, a quarter of the people on WebGL 2). Use for pedestrians, passengers, NPCs, avatars, characters that look like clones, mannequins or marching robots, crowds that cost too much, or questions about MetaHuman in the browser. Not for creatures or for 2D sprites.
+description: Makes believable people for Three.js web games, from one main character to a crowd. Orders the work as silhouette, clothing and walk before the face, picks free licensed avatars, stops feet from sliding, and ships a GPU crowd where everyone has a different pose (compute on WebGPU, texture lookup with the same population on WebGL 2). Use for pedestrians, passengers, NPCs, avatars, characters that look like clones, mannequins or marching robots, crowds that cost too much, or questions about MetaHuman in the browser. Not for creatures or for 2D sprites.
 ---
 
 # Realistic humans
@@ -31,7 +31,7 @@ Record author, licence and address of each file. Details, file levels and clips:
 
 ## A crowd
 
-Do not create one `SkinnedMesh` and one `AnimationMixer` per person: draws grow with the crowd. Copy `${CLAUDE_SKILL_DIR}/assets/crowd.js` to `src/` (`studio-setup` does it with `--with crowd`):
+Do not create one `SkinnedMesh` and one `AnimationMixer` per person: draws grow with the crowd. Copy `${CLAUDE_SKILL_DIR}/assets/crowd.js` to `src/render/`.
 
 ```js
 import { bakeClips, createCrowd } from './crowd.js';

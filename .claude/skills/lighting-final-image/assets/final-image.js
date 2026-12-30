@@ -56,13 +56,15 @@ export function createSun({ camera, scene, direction, elevation = 25, azimuth = 
 }
 
 /**
- * @param {{ renderer, scene, camera, sun?, floor?, tone?: 'agx' | 'aces', exposure?: number, bloomStrength?: number, bloomThreshold?: number, contrast?: number, saturation?: number }} options
+ * @param {{ renderer, scene, camera, sun?, floor?, effect?: (picture: THREE.TextureNode) => THREE.Node, tone?: 'agx' | 'aces', exposure?: number, bloomStrength?: number, bloomThreshold?: number, contrast?: number, saturation?: number }} options
+ *   Optional `effect` maps the scene texture to a TSL color node before bloom.
  *   `floor` is what createWetFloor() returns. `exposure` is set once: nothing here changes it while the game runs.
  */
-export function createFinalImage({ renderer, scene, camera, sun, floor, tone = 'agx', exposure = 1, bloomStrength = 0.12, bloomThreshold = 2, contrast = 1.1, saturation = 1.08 }) {
+export function createFinalImage({ renderer, scene, camera, sun, floor, effect, tone = 'agx', exposure = 1, bloomStrength = 0.12, bloomThreshold = 2, contrast = 1.1, saturation = 1.08 }) {
   renderer.toneMapping = tone === 'aces' ? THREE.ACESFilmicToneMapping : THREE.AgXToneMapping;
   renderer.toneMappingExposure = exposure;
-  const scenePass = pass(scene, camera), picture = scenePass.getTextureNode('output');
+  const scenePass = pass(scene, camera), source = scenePass.getTextureNode('output');
+  const picture = effect ? effect(source) : source;
   let glow = bloomStrength > 0 ? bloom(picture, bloomStrength, 0.4, bloomThreshold) : null;
   const compose = () => {
     const light = (glow ? picture.rgb.add(glow.rgb) : picture.rgb).max(0);

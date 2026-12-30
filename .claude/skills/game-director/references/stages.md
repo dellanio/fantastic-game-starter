@@ -23,6 +23,7 @@ a clear licence are not in the table and not in the game. Sound files follow `ga
 
 ## 6. `06-vertical-slice.md`
 How to run it, what one minute contains, what is still a stand-in. Real assets, real light, real people, sound.
+Use the local `threejs-aaa-graphics-builder` for the scene and `threejs-aaa-vfx-builder` for effects. Prefer the local `threejs-materials`, `threejs-lighting`, `threejs-shaders` and `threejs-postprocessing` guides for WebGPU and TSL.
 The loop and the feel numbers follow `gameplay-feel`. The HUD and the pause flow follow `realistic-hud`. Music, ambience
 and effects follow `game-audio`.
 
@@ -41,7 +42,7 @@ Smoke, `npm run sim` and `npm run captura` run first. Do not measure or announce
 
 ## 10. `10-release.md`
 - `npm run build`, and the build opened from a server, not from the development one.
-- Opened in a browser without cache, once with `?webgl`.
+- Opened without cache on WebGPU and again with `?webgl` on WebGL 2.
 - Smoke of `playtest-qa` on that build.
 - Credits: every author of `05-assets.md` and of `public/audio`, visible in the game or on its page.
 - Title, description and image for sharing.

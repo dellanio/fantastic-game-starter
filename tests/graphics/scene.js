@@ -1,0 +1,77 @@
+// Exercise the modules shipped with the skills, outside the production bundle.
+import * as THREE from 'three/webgpu';
+import { createRenderer } from '../../src/render/renderer.ts';
+import { createSun, createFinalImage } from '../../.claude/skills/lighting-final-image/assets/final-image.js';
+import { createWetFloor } from '../../.claude/skills/water-wet-surfaces/assets/wet-floor.js';
+import { bakeClips, createCrowd } from '../../.claude/skills/realistic-humans/assets/crowd.js';
+import { createCoating } from '../../.claude/skills/threejs-aaa-graphics-builder/assets/coating.js';
+import { createImpact } from '../../.claude/skills/threejs-aaa-vfx-builder/assets/impact.js';
+import { makeStone } from '../../.claude/skills/threejs-materials/assets/stone.js';
+import { makeRim } from '../../.claude/skills/threejs-shaders/assets/rim.js';
+import { lightEnvironment } from '../../.claude/skills/threejs-lighting/assets/environment.js';
+import { makePicture } from '../../.claude/skills/threejs-postprocessing/assets/picture.js';
+
+const renderer = await createRenderer(document.querySelector('#view'));
+renderer.setSize(innerWidth, innerHeight);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x99bbdd);
+const camera = new THREE.PerspectiveCamera(54, innerWidth / innerHeight, 0.1, 35);
+camera.position.set(1, 2, 5);
+camera.lookAt(0, 0.6, 0);
+const floor = createWetFloor({ width: 14, depth: 14, puddles: 0.45 });
+scene.add(floor.mesh);
+const sun = createSun({ camera, scene, direction: new THREE.Vector3(1, 2, 1), shadowDistance: 18, mapSize: 256 });
+const actor = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1, 0.5).translate(0, 0.5, 0),
+  new THREE.MeshStandardMaterial({ color: 0x6a3410, emissive: 0xffbb44, emissiveIntensity: 4 }));
+const clip = new THREE.AnimationClip('test', 1, [new THREE.NumberKeyframeTrack('.position[y]', [0, 0.5, 1], [0, 0.2, 0])]);
+const crowd = createCrowd({ renderer, variants: [bakeClips(actor, [clip])], count: 4 });
+for (let i = 0; i < crowd.count; i++) crowd.setAgent(i, { x: i - 1.5, z: i % 2 });
+scene.add(crowd.group);
+const coating = createCoating({ color: 0x17365f, roughness: 0.6 });
+const hero = new THREE.Mesh(new THREE.SphereGeometry(0.55, 32, 24), coating.material);
+hero.position.set(0.3, 0.65, 1.4);
+hero.castShadow = true;
+scene.add(hero);
+const impact = createImpact();
+const image = createFinalImage({ renderer, camera, scene, floor, sun, effect: impact.distort });
+impact.trigger(0, 0.5, 0.5);
+
+// Hold pose, exposure and camera fixed. Only the requested uniforms may change.
+window.drawTestFrame = async (time, coat) => {
+  coating.amount.value = coat;
+  impact.update(time);
+  for (let i = 0; i < 3; i++) {
+    await new Promise(requestAnimationFrame);
+    crowd.update(0);
+    image.render();
+  }
+  await new Promise(requestAnimationFrame);
+  return { mode: crowd.mode, count: crowd.count };
+};
+await window.drawTestFrame(1, 0);
+
+// Exercise the standalone recipes with a small, deterministic environment.
+let examples;
+window.drawExamples = async (wetness, power) => {
+  if (!examples) {
+    const sky = new THREE.DataTexture(new Uint8Array(64 * 32 * 4).fill(175), 64, 32);
+    sky.needsUpdate = true;
+    const world = new THREE.Scene();
+    lightEnvironment(renderer, world, sky);
+    const stone = makeStone({ color: 0x887766, roughness: 0.85 });
+    const rim = makeRim({ color: 0x17365f, roughness: 0.42 });
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(12, 12).rotateX(-Math.PI / 2), stone.material);
+    const orb = new THREE.Mesh(new THREE.SphereGeometry(0.8), rim.material);
+    orb.position.y = 0.8;
+    world.add(ground, orb);
+    examples = { picture: makePicture(renderer, world, camera), stone, rim };
+  }
+  examples.stone.wetness.value = wetness;
+  examples.rim.power.value = power;
+  for (let i = 0; i < 3; i++) {
+    await new Promise(requestAnimationFrame);
+    examples.picture.render();
+  }
+  await new Promise(requestAnimationFrame);
+};
+document.body.dataset.ready = '';

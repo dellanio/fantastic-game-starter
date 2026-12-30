@@ -17,9 +17,9 @@ Jogo 3D realista para navegador: Three.js 0.188, TypeScript, Vite e Rapier. Resp
 - **Git:** commit e push numa branch ao fim de cada etapa, porque a máquina pode ser descartada. Só uma sessão por vez envia para a `main`.
 
 ## Comandos
-- `npm run check`: tipos, testes, simulação e build. Rode antes de dizer que algo está pronto.
+- `npm run check` verifica tipos, testes, simulação, build e gráficos em WebGPU e WebGL 2. Rode antes de dizer que algo está pronto.
 - `npm run sim`: joga partidas inteiras sem navegador.
-- `npm run captura -- nome`: foto do jogo compilado em `docs/game/capturas`.
+- `npm run captura -- nome` salva `nome.png` (WebGPU) e `nome-webgl.png` (WebGL 2) em `docs/game/capturas`.
 - `sh tools/preparar-nuvem.sh`, em segundo plano: Blender 5.3.1 com Draco e MeshOptimizer (`~/blender`) e Rocketbox (`~/rocketbox`). Ficam fora do repositório: se sumirem, rode de novo.
 
 ## De onde vem cada coisa
@@ -32,15 +32,17 @@ Jogo 3D realista para navegador: Three.js 0.188, TypeScript, Vite e Rapier. Resp
 - No game-assets só entra CC0. Arte que pede crédito (CC-BY) ou feita por IA depende do OK do usuário. Nunca peça chave de API na conversa.
 
 ## Skills
-São treze, em `.claude/skills`. Comece pela `game-director`. Se não aparecerem, leia cada `SKILL.md`; `${CLAUDE_SKILL_DIR}` é a pasta da própria skill.
+São 19, em `.claude/skills`. Comece pela `game-director`. Se não aparecerem, leia cada `SKILL.md`; `${CLAUDE_SKILL_DIR}` é a pasta da própria skill.
 
 As skills deste projeto mandam em processo, direção de arte, luz, água, pessoas, peso, visual gate, gameplay e feel, HUD, áudio e QA/playtest. Em conflito com skills globais (`~/.claude/skills`), a skill do projeto sempre vence.
 
 Só a `game-director` conduz o jogo. Não use `threejs-game-director`.
 
-CloudAI-X (`threejs-*` globais): use só como referência de API do Three.js 0.188, sempre pela seção *WebGPU and TSL* (`three/webgpu` e `three/tsl`). Ignore exemplos com `WebGLRenderer`, `EffectComposer`, `AmbientLight`/`HemisphereLight`, Draco ou WebP.
+As seis skills gráficas locais têm prioridade sobre qualquer cópia global de mesmo nome. Comece por `threejs-aaa-graphics-builder` para cenas e `threejs-aaa-vfx-builder` para efeitos. Consulte `threejs-materials`, `threejs-lighting`, `threejs-shaders` e `threejs-postprocessing` para as APIs do Three.js r188.
 
-Majid (`threejs-*` globais): use só como apoio complementar se necessário. Nunca rode `create_threejs_game.py` nem use `WebGLRenderer`, `EffectComposer`, `ShaderMaterial` ou `onBeforeCompile` (VFX só em TSL). Geradores pagos (Tripo, Gemini, ElevenLabs) seguem a regra de dinheiro deste arquivo.
+Use `WebGPURenderer`, `three/webgpu`, `three/tsl` e um único `RenderPipeline`. WebGL 2 é o modo de compatibilidade do mesmo renderizador. Das demais skills globais `threejs-*`, consulte apenas a seção *WebGPU and TSL*. Ignore receitas com `WebGLRenderer`, `EffectComposer`, `ShaderMaterial`, `onBeforeCompile`, `AmbientLight`, `HemisphereLight`, Draco ou WebP. Nunca rode `create_threejs_game.py`.
+
+Geradores pagos (Tripo, Gemini, ElevenLabs) seguem a regra de dinheiro deste arquivo.
 
 ## Armadilhas
 - O fetch do Node ignora o proxy da nuvem: baixe com curl.

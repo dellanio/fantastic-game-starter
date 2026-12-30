@@ -18,9 +18,10 @@ Do the steps in this order. Each one hides the mistakes of the next, so never fi
 
 ## Code
 
-Copy `${CLAUDE_SKILL_DIR}/assets/final-image.js` to `src/` (`studio-setup` does it with `--with final-image`):
+Copy `${CLAUDE_SKILL_DIR}/assets/final-image.js` to `src/render/`. For a screen impulse, pass `effect: impact.distort` from the local `threejs-aaa-vfx-builder` skill into `createFinalImage`.
 
 ```js
+import * as THREE from 'three/webgpu';
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { createFinalImage, createSun, sunDirectionFromSky } from './final-image.js';
 
@@ -30,7 +31,7 @@ scene.background = scene.environment = sky;
 scene.environmentIntensity = 0.5; // see "Balance"
 
 const sun = createSun({ camera, scene, direction: sunDirectionFromSky(sky), color: 0xffd2a1, intensity: 5 });
-const image = createFinalImage({ renderer, scene, camera, sun, floor }); // floor from createWetFloor(), if there is one
+const image = createFinalImage({ renderer, scene, camera, sun }); // add floor when using createWetFloor()
 
 renderer.setAnimationLoop(() => { update(); image.render(); }); // instead of renderer.render()
 ```

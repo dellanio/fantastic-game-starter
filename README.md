@@ -9,7 +9,7 @@
 [![Build](https://img.shields.io/badge/Build-Vite%208-646CFF.svg?style=flat&logo=vite)](vite.config.ts)
 [![Physics](https://img.shields.io/badge/Physics-Rapier%200.21-F2A33A.svg?style=flat)](package.json)
 [![Node](https://img.shields.io/badge/Node-22.18%2B-5FA04E.svg?style=flat&logo=nodedotjs)](package.json)
-[![Skills](https://img.shields.io/badge/Skills-13-8A63D2.svg?style=flat)](.claude/skills)
+[![Skills](https://img.shields.io/badge/Skills-19-8A63D2.svg?style=flat)](.claude/skills)
 
 *From design document to finished game in five milestones, with proof on screen and your approval between them.*
 
@@ -34,7 +34,7 @@ Starting a realistic 3D game from scratch with an agent is expensive, and it ten
 
 This repository is the starting point, not a game. You create a new repository from it, paste in your design document and references, and take Claude Code through five milestones. A milestone ends only when the output of its commands appears in the conversation, and the next one waits for your approval.
 
-What you get is a base that already builds, with the simulation separate from the rendering, thirteen skills, the model tools and a ready-made `/goal` for each milestone.
+What you get is a base that already builds, with the simulation separate from the rendering, 19 skills, the model tools and a ready-made `/goal` for each milestone.
 
 ---
 
@@ -44,17 +44,18 @@ What you get is a base that already builds, with the simulation separate from th
 - 🖼️ **WebGPU with a WebGL 2 fallback:** the game uses WebGPU where the browser has it. Adding `?webgl` to the address forces WebGL 2.
 - 🧱 **Checked models:** `npm run assets` says PARE ("stop") when a file, a licence, a PBR material or your approval to spend is missing.
 - 📦 **No visible loss by default when compressing:** KTX2 textures and meshopt geometry. Quality is reduced only through an explicit option.
-- 📸 **Proof in pictures:** `npm run captura` photographs the built game at 1920 × 1080 and fails if the console has an error.
+- 📸 **Proof in pictures:** `npm run captura` captures the built game in WebGPU and WebGL 2 at 1920 × 1080. A wrong backend, a blank image or a console error fails the check.
 - 🧭 **A single director:** the `game-director` skill runs ten stages and lets none start without the approved file of the one before.
 - ☁️ **Cloud machine in one command:** Blender, Rocketbox and packages, with a list of what is ready and what failed.
 - 🎧 **Free art and sound:** search through the game-assets plugin, pinned to an audited commit. Only CC0 goes in; anything else needs your approval.
 
-### The Thirteen Skills
+### The 19 skills
 
 | Phase | Skills |
 | --- | --- |
 | Direction | `game-director`, `studio-setup`, `one-page-gdd` |
 | Visuals | `art-direction`, `lighting-final-image`, `water-wet-surfaces`, `realistic-humans`, `light-assets`, `visual-gate` |
+| WebGPU and TSL | `threejs-aaa-graphics-builder`, `threejs-aaa-vfx-builder`, `threejs-materials`, `threejs-lighting`, `threejs-shaders`, `threejs-postprocessing` |
 | Game | `gameplay-feel`, `realistic-hud`, `game-audio`, `playtest-qa` |
 
 When they conflict with global skills, the project's skills win. The full rules are in [`CLAUDE.md`](CLAUDE.md), in Portuguese.
@@ -83,7 +84,7 @@ flowchart LR
 | `tools` | `preparar-nuvem.sh` (cloud setup), `sim.ts` (matches without a browser), `captura.mjs` (photos of the game) and `arte.sh` (search for free art and sound) |
 | `tools/kit` | `photo.mjs` (Poly Haven photos), `person.py` (Rocketbox people), `pack.mjs` (compression) and `assets.mjs` (model check) |
 | `docs` | `GDD.md`, `referencias` and `game`, which holds the model list and the file each stage leaves |
-| `.claude/skills` | The thirteen skills, with no weight limit and no automatic cuts |
+| `.claude/skills` | The 19 skills, with no weight limit and no automatic cuts |
 | `tests` | Proofs of the simulation, the tools and the skills |
 
 ---
@@ -234,15 +235,18 @@ The `--etc1s` and `--max` options cut quality and need your approval. For many i
 
 Needs Node 22.18 or newer. In the cloud, `preparar-nuvem.sh` already installs the packages; on your PC, run `npm ci` first.
 
+Graphics checks require a recent Chrome or Chromium with WebGPU and WebGL 2 support. Set `CHROME` to the executable path if needed. The runner uses SwiftShader on Linux and checks the actual canvas context. If the default URL falls back to WebGL 2, the WebGPU check fails. The separate scene in `tests/graphics/` exercises shadows, reflections, crowd animation, bloom, a coating and a screen impulse. It compares identical poses and allows a mean absolute RGB difference below 3 on a 0–255 scale. This tolerance applies only to that test scene.
+
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Opens the game in development |
-| `npm run check` | Types, tests, simulation and build. Run it before calling anything done |
-| `npm test` | Tests only |
+| `npm run check` | Types, tests, simulation, build and both graphics backends |
+| `npm run test:graphics` | After building, run the game smoke test and compare a controlled scene on both backends |
+| `npm test` | Unit and tooling tests without the browser |
 | `npm run sim` | Plays 200 matches of 60 s without a browser and checks that a repeat is identical |
 | `npm run build` | Builds into `dist` |
 | `npm run preview` | Serves the built game |
-| `npm run captura -- name` | Saves `docs/game/capturas/name.png`. Needs the build and Chrome |
+| `npm run captura -- name` | Saves `name.png` (WebGPU) and `name-webgl.png` (WebGL 2) in `docs/game/capturas/` after a build |
 | `npm run assets` | Checks the model list in `docs/game/05-assets.md` |
 | `npm run peso` | Size of each file in the build, largest first |
 | `node .claude/skills/playtest-qa/scripts/smoke.mjs` | Console, frames, keyboard and HUD legibility in the built game |

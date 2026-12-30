@@ -13,7 +13,7 @@ const installed = (p) => { try { return JSON.parse(readFileSync(join(dir, 'node_
 
 function chrome() {
   const e = process.env;
-  const places = [e.CHROME, '/opt/pw-browsers/chromium', ...[e.PROGRAMFILES, e['PROGRAMFILES(X86)'], e.LOCALAPPDATA].filter(Boolean).map((p) => join(p, 'Google/Chrome/Application/chrome.exe')),
+  const places = [e.CHROME, '/opt/pw-browsers/chromium', '/usr/bin/chromium', '/usr/bin/chromium-browser', ...[e.PROGRAMFILES, e['PROGRAMFILES(X86)'], e.LOCALAPPDATA].filter(Boolean).map((p) => join(p, 'Google/Chrome/Application/chrome.exe')),
     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/opt/google/chrome/chrome', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable'];
   return places.find((p) => p && existsSync(p)) ?? '';
 }
@@ -21,12 +21,12 @@ function chrome() {
 const checks = [];
 const add = (id, required, found, ok, fix) => checks.push({ id, required, found: found || 'not found', ok: Boolean(ok), ...(ok ? {} : { fix }) });
 const node = process.versions.node;
-add('node', true, node, atLeast(node, '22.12.0'), 'Install Node 22.12 or newer from nodejs.org');
+add('node', true, node, atLeast(node, '22.18.0'), 'Install Node 22.18 or newer from nodejs.org');
 const npm = run('npm --version');
 add('npm', true, npm, npm, 'It comes with Node');
 const git = run('git --version');
 add('git', false, git, git, 'Install git, so every stage can be undone');
-add('chrome', true, chrome() && 'installed', chrome(), 'Install Google Chrome; the captures need it');
+add('chrome', true, chrome() && 'installed', chrome(), 'Install Chrome or Chromium and set CHROME to its executable');
 for (const [p, min] of [['three', '0.188.0'], ['vite', '8.0.0'], ['playwright-core', '1.60.0'], ['gltfpack', '1.0.0'], ['@gltf-transform/cli', '4.0.0']]) {
   const v = installed(p);
   add(p, true, v, v && atLeast(v, min), `npm install --save-dev ${p}@^${min}`);

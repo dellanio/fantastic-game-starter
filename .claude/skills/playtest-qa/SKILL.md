@@ -12,14 +12,16 @@ a moving picture is not a speed claim.
 
 ## 1. Automated smoke
 
-Build first, then:
+From the repository root, use a current Chromium or Chrome. Set `CHROME` to its executable if detection fails.
 
 ```bash
 npm run build
-node "${CLAUDE_SKILL_DIR}/scripts/smoke.mjs"
+npm run test:graphics
 ```
 
-The script opens the built game, fails on `pageerror` or `console.error`, checks that animation frames keep coming,
+The smoke script opens the production build twice. It checks the actual canvas context on the default URL (WebGPU) and with `?webgl` (WebGL 2). A silent fallback fails. A separate scene exercises the skill modules, checks that coating and impact change pixels, checks recovery and compares the two backends. The full `npm run check` includes both tests.
+
+The smoke script fails on `pageerror` or `console.error`, checks that animation frames keep coming,
 that the picture is not blank, and that the move key is received. If idle frames already differ, it also fails when
 the picture does not change after that key. It measures every visible HTML string: under 14 px, contrast under 4.5:1,
 or two HUD boxes that overlap, and the run fails. Exit 0 prints `ok`.
@@ -31,8 +33,7 @@ npm run sim
 npm run captura -- playtest
 ```
 
-`npm run sim` proves the rules still repeat. `npm run captura` is the still used later by eye. Neither one is a human
-playtest.
+`npm run sim` proves the rules still repeat. `npm run captura -- playtest` saves `playtest.png` (WebGPU) and `playtest-webgl.png` (WebGL 2) for visual review. Human playtesting remains a separate step.
 
 ## 2. Bot pass
 

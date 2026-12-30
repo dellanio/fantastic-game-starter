@@ -9,7 +9,7 @@
 [![Build](https://img.shields.io/badge/Build-Vite%208-646CFF.svg?style=flat&logo=vite)](vite.config.ts)
 [![Física](https://img.shields.io/badge/F%C3%ADsica-Rapier%200.21-F2A33A.svg?style=flat)](package.json)
 [![Node](https://img.shields.io/badge/Node-22.18%2B-5FA04E.svg?style=flat&logo=nodedotjs)](package.json)
-[![Skills](https://img.shields.io/badge/Skills-13-8A63D2.svg?style=flat)](.claude/skills)
+[![Skills](https://img.shields.io/badge/Skills-19-8A63D2.svg?style=flat)](.claude/skills)
 
 *Do GDD ao jogo pronto em cinco marcos, com provas na tela e o seu OK entre um e outro.*
 
@@ -34,7 +34,7 @@ Começar do zero um jogo 3D realista com um agente custa caro e costuma falhar n
 
 Este repositório é o ponto de partida, não um jogo. Você cria um repositório novo a partir dele, cola o seu GDD e as suas referências, e conduz o Claude Code por cinco marcos. Cada marco só termina quando a saída dos comandos aparece na conversa, e o seguinte espera o seu OK.
 
-O que você recebe é uma base que já compila, com a simulação separada do desenho, treze skills, as ferramentas de modelos e um `/goal` pronto para cada marco.
+O que você recebe é uma base que já compila, com a simulação separada do desenho, 19 skills, as ferramentas de modelos e um `/goal` pronto para cada marco.
 
 ---
 
@@ -44,17 +44,18 @@ O que você recebe é uma base que já compila, com a simulação separada do de
 - 🖼️ **WebGPU com alternativa em WebGL 2:** o jogo usa WebGPU quando o navegador tem. `?webgl` no endereço força o WebGL 2.
 - 🧱 **Modelos conferidos:** `npm run assets` diz PARE quando falta arquivo, licença, material PBR ou o seu OK para gastar.
 - 📦 **Compactação sem perda visível por padrão:** texturas em KTX2 e malha em meshopt. Reduzir qualidade só com opção explícita.
-- 📸 **Prova em imagem:** `npm run captura` fotografa o jogo compilado em 1920 × 1080 e falha se o console tiver erro.
+- 📸 **Prova em imagem:** `npm run captura` fotografa o jogo compilado em WebGPU e WebGL 2 a 1920 × 1080. Modo incorreto, imagem vazia ou erro no console reprovam o teste.
 - 🧭 **Um diretor só:** a skill `game-director` conduz dez etapas e não deixa pular nenhuma sem o arquivo aprovado da anterior.
 - ☁️ **Máquina da nuvem num comando:** Blender, Rocketbox e pacotes, com a lista do que ficou pronto e do que falhou.
 - 🎧 **Arte e som livres:** busca com o plugin game-assets, preso a um commit auditado. Só entra CC0; o resto depende do seu OK.
 
-### As treze skills
+### As 19 skills
 
 | Fase | Skills |
 | --- | --- |
 | Condução | `game-director`, `studio-setup`, `one-page-gdd` |
 | Visual | `art-direction`, `lighting-final-image`, `water-wet-surfaces`, `realistic-humans`, `light-assets`, `visual-gate` |
+| WebGPU e TSL | `threejs-aaa-graphics-builder`, `threejs-aaa-vfx-builder`, `threejs-materials`, `threejs-lighting`, `threejs-shaders`, `threejs-postprocessing` |
 | Jogo | `gameplay-feel`, `realistic-hud`, `game-audio`, `playtest-qa` |
 
 Em conflito com skills globais, as do projeto vencem. As regras completas estão no [`CLAUDE.md`](CLAUDE.md).
@@ -83,7 +84,7 @@ flowchart LR
 | `tools` | `preparar-nuvem.sh`, `sim.ts` (partidas sem navegador), `captura.mjs` (fotos do jogo) e `arte.sh` (busca arte e som livres) |
 | `tools/kit` | `photo.mjs` (fotos do Poly Haven), `person.py` (pessoas do Rocketbox), `pack.mjs` (compacta) e `assets.mjs` (confere os modelos) |
 | `docs` | `GDD.md`, `referencias` e `game`, onde fica a lista de modelos e cada etapa deixa o seu arquivo |
-| `.claude/skills` | As treze skills, sem limite de peso e sem corte automático |
+| `.claude/skills` | As 19 skills, sem limite de peso e sem corte automático |
 | `tests` | Provas da simulação, das ferramentas e das skills |
 
 ---
@@ -234,15 +235,18 @@ As opções `--etc1s` e `--max` cortam qualidade e dependem do seu OK. Para muit
 
 Precisa de Node 22.18 ou mais novo. Na nuvem, o `preparar-nuvem.sh` já instala os pacotes; no PC, rode `npm ci` antes.
 
+Os testes gráficos precisam de Chrome ou Chromium recente com suporte a WebGPU e WebGL 2. Se necessário, defina `CHROME` com o caminho do executável. O teste usa SwiftShader no Linux e confere o contexto ativo do canvas. Se o navegador usar WebGL 2 na execução padrão, a verificação do WebGPU falha. A cena isolada em `tests/graphics/` exercita sombras, reflexos, animação da multidão, bloom, revestimento e impacto. Compara a mesma pose nos dois modos e exige uma diferença média absoluta dos canais RGB inferior a 3 na escala de 0 a 255. Essa tolerância vale apenas para a cena de teste.
+
 | Comando | O que faz |
 | --- | --- |
 | `npm run dev` | Abre o jogo em desenvolvimento |
-| `npm run check` | Tipos, testes, simulação e build. Rode antes de dizer que algo está pronto |
-| `npm test` | Só os testes |
+| `npm run check` | Tipos, testes, simulação, build e os dois modos gráficos |
+| `npm run test:graphics` | Após o build, testa o jogo e compara uma cena de referência nos dois modos |
+| `npm test` | Testes unitários e de ferramentas sem navegador |
 | `npm run sim` | Joga 200 partidas de 60 s sem navegador e confere se a repetição é idêntica |
 | `npm run build` | Compila em `dist` |
 | `npm run preview` | Serve o jogo compilado |
-| `npm run captura -- nome` | Salva `docs/game/capturas/nome.png`. Precisa do build e do Chrome |
+| `npm run captura -- nome` | Após o build, salva `nome.png` (WebGPU) e `nome-webgl.png` (WebGL 2) em `docs/game/capturas/` |
 | `npm run assets` | Confere a lista de modelos em `docs/game/05-assets.md` |
 | `npm run peso` | Tamanho de cada arquivo do build, do maior para o menor |
 | `node .claude/skills/playtest-qa/scripts/smoke.mjs` | Console, quadros, teclado e leitura do HUD no jogo compilado |

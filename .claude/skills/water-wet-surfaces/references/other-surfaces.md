@@ -6,8 +6,8 @@ No mirror. Multiply the colour by 0.6 to 0.75 when the material is porous (stone
 multiply roughness by 0.4 on faces that look up, less on vertical ones:
 
 ```js
-import { mix, normalWorld, uniform } from 'three/tsl';
-const wet = uniform(0.8), up = normalWorld.y.clamp(0, 1);
+import { materialRoughness, mix, normalWorldGeometry, uniform } from 'three/tsl';
+const wet = uniform(0.8), up = normalWorldGeometry.y.clamp(0, 1);
 material.roughnessNode = materialRoughness.mul(mix(1, 0.4, wet.mul(up.mul(0.7).add(0.3))));
 ```
 

@@ -189,7 +189,7 @@ export function createCrowd({ renderer, variants, count }) {
     /** `speed` is the ground speed in m/s: the walk plays at the rate that keeps the feet from sliding. `yaw` 0 faces +Z. */
     setAgent(i, change) {
       const agent = agents[i], { clips } = variants[i % variants.length];
-      if (!agent) return; // people the WebGL 2 crowd leaves out
+      if (!agent) return;
       if (change.clip !== undefined && change.clip !== agent.clip) {
         if (!clips[change.clip]) throw new Error(`Clip "${change.clip}" was not baked. Baked: ${Object.keys(clips).join(', ')}`);
         if (started) Object.assign(agent, { from: agent.clip, fromPhase: agent.phase, fade: 0 }); // nobody blends into the first pose

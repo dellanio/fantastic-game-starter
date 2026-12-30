@@ -13,7 +13,8 @@
     "typecheck": "tsc && tsc -p src/sim",
     "test": "node --test \"tests/*.test.*\"",
     "sim": "node tools/sim.ts",
-    "check": "npm run typecheck && npm test && npm run sim && npm run build",
+    "check": "npm run typecheck && npm test && npm run sim && npm run build && npm run test:graphics",
+    "test:graphics": "node .claude/skills/playtest-qa/scripts/smoke.mjs && node tests/graphics/run.mjs",
     "assets": "node tools/kit/assets.mjs",
     "captura": "node tools/captura.mjs",
     "peso": "node .claude/skills/light-assets/scripts/weigh.mjs dist"

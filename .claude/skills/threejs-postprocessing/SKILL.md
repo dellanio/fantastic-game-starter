@@ -1,0 +1,47 @@
+---
+name: threejs-postprocessing
+description: "Build post-processing with WebGPURenderer, RenderPipeline and Three.js r188 TSL nodes. Use for bloom, selective glow, colour grading, depth effects, ambient occlusion, antialiasing and screen distortion on WebGPU and WebGL 2."
+---
+
+# Post-processing with WebGPU and TSL
+
+Start with the existing `WebGPURenderer`. Await initialization, set the tone curve and exposure once, and keep one final `RenderPipeline`. Use the same TSL graph on WebGPU and the WebGL 2 fallback. In the starter, extend `lighting-final-image` or pass its `effect` callback. The standalone example below is for a scene without a final graph.
+
+## HDR and bloom
+
+Copy [picture.js](assets/picture.js) beside your rendering code. The module builds a single `RenderPipeline` using `pass` from `three/tsl` and `bloom` from `three/addons/tsl/display/BloomNode.js`. Keep the existing animation loop.
+
+```js
+import { makePicture } from './picture.js';
+
+const picture = makePicture(renderer, scene, camera);
+renderer.setAnimationLoop(() => {
+  update();
+  picture.render();
+});
+```
+
+Call `render()` after simulation and camera updates, once per animation frame. The scene pass tracks the renderer size. Leave the output colour transform enabled. The graph works in linear HDR so surfaces can exceed 1 until the final conversion. Test a white wall beside an emissive sign. Raise the threshold if the wall glows.
+
+## Restrict glow to emission
+
+For true selection, in `makePicture` replace the lines after `const world = pass(scene, camera)` through the pipeline constructor before the first render. Import `mrt, output, emissive` from `three/tsl` and `HalfFloatType` from `three/webgpu`. This adds a second attachment. Check precision, draw-buffer support and memory on both backends.
+
+```js
+world.setMRT(mrt({ output, emissive }));
+const hdr = world.getTextureNode('output');
+const light = world.getTextureNode('emissive');
+light.value.type = HalfFloatType;
+const glow = bloom(light, 0.2, 0.35, 0.8);
+const pipeline = new RenderPipeline(renderer, hdr.rgb.add(glow.rgb));
+```
+
+## Additional effects
+
+- For a screen warp, sample `hdr.sample(uv)` with adjusted `screenUV`. Clamp coordinates, correct for aspect ratio, and animate uniform values. See `threejs-aaa-vfx-builder` for a reusable impact.
+- Grade linear RGB before tone mapping. Apply contrast around middle grey, clamp before fractional powers, then mix luminance and colour for saturation. Avoid applying a second output transform.
+- For ambient occlusion use `ao` from `three/addons/tsl/display/GTAONode.js` with scene depth, view normals and the same camera. Inspect contact edges and motion for noise. Start with baked occlusion when available.
+- Depth of field needs view-space depth. Use `world.getViewZNode()` and the `dof` node from `three/addons/tsl/display/DepthOfFieldNode.js`. Keep the HUD outside the blur. Check thin objects and foreground edges.
+- Configure MSAA when creating the renderer. For a temporal technique, check the node's jitter and sample requirements before enabling it. Test camera cuts and history resets.
+
+Update uniforms for parameter changes. If replacing the output graph, assign `pipeline.outputNode` and set `pipeline.needsUpdate = true`. Dispose abandoned resources. Verify both backends with `npm run check` in the starter.

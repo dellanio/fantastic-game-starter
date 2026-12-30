@@ -21,7 +21,7 @@ Reasons: water in the pores traps light, so porous stone darkens. Metal and glas
 
 ## The floor
 
-Copy `${CLAUDE_SKILL_DIR}/assets/wet-floor.js` to `src/` (`studio-setup` does it with `--with wet-floor`):
+Copy `${CLAUDE_SKILL_DIR}/assets/wet-floor.js` to `src/render/`.
 
 ```js
 import { createWetFloor } from './wet-floor.js';

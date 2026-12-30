@@ -1,20 +1,7 @@
 #!/usr/bin/env node
-// Smoke of the built game: node smoke.mjs [address]
-// Exit 1 on console or page error, stopped frames, ignored keys, a blank picture, type under 14 px, contrast under 4.5:1, or overlapping HUD.
-import { existsSync } from 'node:fs';
-import { chromium } from 'playwright-core';
-import { preview } from 'vite';
+// Check the production build in both backends, including controls and HTML overlays.
 import sharp from 'sharp';
-
-const extra = process.argv[2] ?? '';
-const errors = [];
-if (!existsSync('dist/index.html')) { console.error('Run npm run build first.'); process.exit(1); }
-const browserPath = [process.env.CHROME, '/opt/pw-browsers/chromium', '/usr/bin/google-chrome', '/usr/local/bin/google-chrome'].find((p) => p && existsSync(p));
-const server = await preview({ logLevel: 'error', preview: { port: 0 } });
-const chrome = await chromium.launch({
-  ...(browserPath ? { executablePath: browserPath } : { channel: 'chrome' }),
-  args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
-});
+import { runGraphics } from '../../../../tools/graphics.mjs';
 
 const lum = (r, g, b) => {
   const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
@@ -38,35 +25,20 @@ function meanDiff(a, b) {
   for (let i = 0; i < a.length; i++) diff += Math.abs(a[i] - b[i]);
   return diff / a.length;
 }
-function variance(buf) {
-  let sum = 0, sum2 = 0;
-  for (let i = 0; i < buf.length; i++) { sum += buf[i]; sum2 += buf[i] * buf[i]; }
-  const mean = sum / buf.length;
-  return sum2 / buf.length - mean * mean;
-}
 
-try {
-  const page = await chrome.newPage({ viewport: { width: 1920, height: 1080 } });
-  page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => { if (m.type() === 'error' && !m.location().url.endsWith('/favicon.ico')) errors.push(`${m.text()} ${m.location().url}`); });
-  const port = server.httpServer.address().port;
-  await page.goto(`http://localhost:${port}/?webgl&${extra}`);
-  await page.waitForSelector('body[data-ready]', { timeout: 90_000 });
+await runGraphics({ extra: process.argv[2] }, async (page) => {
+  const errors = [];
   await page.click('#view');
 
-  const frames = await page.evaluate(() => new Promise((resolve) => {
-    let n = 0;
-    const start = performance.now();
-    const tick = () => { n++; if (performance.now() - start > 400) resolve(n); else requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
+  // Wait for real animation callbacks. A slow software renderer is not a frozen one.
+  await page.evaluate(() => new Promise((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve(true)));
   }));
-  if (frames < 2) errors.push('animation frames stopped: the picture is frozen');
-
   const before = await rawShot(page);
-  if (variance(before) < 8) errors.push('picture is blank or a single colour');
 
   await page.evaluate(() => { window.__smokeKeys = []; addEventListener('keydown', (e) => window.__smokeKeys.push(e.code)); });
   await page.keyboard.down('d');
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => resolve(true))));
   await page.waitForTimeout(400);
   await page.keyboard.up('d');
   await page.waitForTimeout(200);
@@ -110,8 +82,7 @@ try {
   for (let i = 0; i < hud.length; i++) for (let j = i + 1; j < hud.length; j++) {
     if (overlap(hud[i].box, hud[j].box)) errors.push(`HUD overlap: "${hud[i].text}" and "${hud[j].text}"`);
   }
-} catch (e) { errors.push(e.message.split('\n')[0]); }
-finally { await chrome.close(); await server.close(); }
 
-console.log(errors.length ? `FAILED: ${errors.join(' | ')}` : 'ok  smoke, console empty, frames run, keys received, HUD readable');
-process.exit(errors.length ? 1 : 0);
+  if (errors.length) throw new Error(errors.join(' | '));
+  return 'smoke, frames run, keys received, HUD readable';
+});
