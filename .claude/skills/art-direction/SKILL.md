@@ -7,7 +7,7 @@ description: Turns a visual reference for a realistic 3D web game into a buildab
 
 Adapted from [scottstts/Threejs-Awesome-Graphics-Agent-Skills](https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills) (MIT): the order for reading a reference and the element table.
 
-A reference is a list of decisions somebody already made. Read them, price them, and drop the ones you cannot pay for.
+A reference is a list of decisions somebody already made. Read them, price them and obtain approval for visible cuts.
 The result is `docs/game/02-art-direction.md`.
 
 ## 1. Read the reference before thinking of technique
@@ -23,26 +23,25 @@ description you were given and treat it as the reference. Never invent a detail 
 
 ## 2. Write the table
 
-One row per element, signature elements first.
+One row per element, signature elements first. Set applicability for all twelve visual-gate techniques from the GDD and cameras before building. Consult the corresponding local specialists before proposing substitutions.
 
 | Element | Technique | Cost | Verdict |
 | --- | --- | --- | --- |
 | Wet stone ground (signature) | roughness and puddle mask, one reflection | one extra scene pass | keep |
 | 60 people in different poses | baked poses, instanced, compute on WebGPU | two draws per person type and pass, about 0.5 MB per type | keep |
-| Volumetric fog through every window | none that fits beside the reflection | full-screen ray march | replace: height fog plus three light cards |
+| Volumetric fog through every window | bounded volume from volumetric-atmosphere | extra scattering pass | keep and evaluate with reflections |
 | 400 leaves falling | instanced quads, motion in the vertex shader | one draw, overdraw near the camera | keep |
-| Cloth that folds against people | none in the browser at this size | - | cut |
+| Cloth that folds against people | baked animation | larger clips | request approval for substitution |
 
 - **Technique** names something that exists and that you can point to: a skill of this plugin, a class in three, a
   known method. "Shader" is not a technique.
 - **Cost** is counted in things that can be counted before building: extra scene passes, draws, texture memory,
   megabytes to download.
-- **Verdict** is keep, replace (with what) or cut. **No technique means out.** Cost alone is never
-  a reason: report it, and let the user decide.
+- **Verdict** is keep, replace (with what) or cut. If no viable technique is known, flag it as pending and show alternatives for approval.
 
 [references/technique-costs.md](references/technique-costs.md) lists usual elements with technique and cost.
 
-A row leaves only when no technique exists or the user says so. Never thin, shrink or simplify a row in silence.
+Record the user's approval with each change before removing or replacing a row.
 
 ## 3. Add up
 

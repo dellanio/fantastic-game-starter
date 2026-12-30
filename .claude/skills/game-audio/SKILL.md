@@ -18,7 +18,7 @@ sh tools/arte.sh search "footstep stone" --kind sound
 ```
 
 On a PC with the plugin, the `asset_*` tools of game-assets do the same search. Only CC0 enters. Copy the file to
-`public/audio`. game-assets writes `ASSET_CREDITS.md`; copy author and licence into `CREDITS.md` the same day.
+`public/audio`. game-assets writes `ASSET_CREDITS.md`. Add the full project-relative path, source, author and CC0 licence to the `CREDITS.md` table. Check the original source yourself. Run `npm run assets -- --first-scene` at M1 and `npm run assets` at M3. Both modes check all shipped audio credits.
 
 A paid generator, including ElevenLabs, needs the price and an explicit yes first. Oscillator beeps are a wiring test,
 never the finished mix.

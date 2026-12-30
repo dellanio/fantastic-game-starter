@@ -15,17 +15,11 @@ two different problems.
 | Tool | KTX2 | WebP | Note |
 | --- | --- | --- | --- |
 | `npx gltfpack` (npm) | no | no | geometry and animation only |
-| `tools/bin/gltfpack` (official build) | yes | yes | what this skill uses |
+| `tools/bin/gltfpack` (official build) | yes | yes | standalone projects |
 | `npx gltf-transform etc1s`, `uastc` | only with the `ktx` program installed | - | fails with `command -v ktx` otherwise |
 | `npx gltf-transform webp`, `resize` | - | yes | works as installed |
 
-WebP is small to download but expands fully in video memory, and it loses detail. Use it only when neither `tools/kit/pack.mjs` nor the
-official gltfpack build runs:
-
-```bash
-npx gltf-transform webp source/train.glb work/b.glb
-npx gltfpack -i work/b.glb -o public/models/train.glb -cc -kn
-```
+Keep the original textures and use `tools/kit/pack.mjs` for KTX2 in this starter. WebP is incompatible with the project pipeline.
 
 ## What breaks, and why
 

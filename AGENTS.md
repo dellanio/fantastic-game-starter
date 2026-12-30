@@ -2,6 +2,8 @@
 
 Use as regras do projeto em [CLAUDE.md](CLAUDE.md). A fonte das skills deste repositório é `.claude/skills/<nome>/SKILL.md`. Leia a versão local antes de usar qualquer referência externa com o mesmo nome.
 
+Dê prioridade aos arquivos em `.claude/skills`, inclusive para scripts, referências e assets. As entradas de `.agents/skills` são geradas com `npm run skills:sync`. Para o jogo completo, siga a `game-director`, gere o plano na etapa 3 com `npm run skills:plan` e valide as transições com `npm run stage -- start N`. Para uma tarefa pontual, consulte `npm run skills:plan -- --task "descrição"`, leia as skills pertinentes e registre a prova no resumo da tarefa.
+
 Para cenas e efeitos, use `threejs-aaa-graphics-builder` e `threejs-aaa-vfx-builder`. Para materiais, iluminação, shaders e pós-processamento, use `threejs-materials`, `threejs-lighting`, `threejs-shaders` e `threejs-postprocessing`.
 
 Para realismo, consulte `realistic-skin`, `ambient-occlusion`, `volumetric-atmosphere`, `realistic-water` em `.claude/skills`. Aplique a revisão das doze técnicas da `visual-gate`.

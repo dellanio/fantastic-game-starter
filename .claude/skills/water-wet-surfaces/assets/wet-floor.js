@@ -35,6 +35,7 @@ function makeMask(width, depth, custom) {
 /**
  * A flat floor centred on the mesh, facing up. Move the mesh, do not tilt or scale it.
  * @param {object} options
+ * @param {THREE.Mesh} [options.surface] Validated flat GLB mesh with UVs. The generated plane is for the isolated graphics test.
  * @param {number} options.width metres
  * @param {number} options.depth metres
  * @param {{ map?: THREE.Texture, normalMap?: THREE.Texture, roughnessMap?: THREE.Texture, aoMap?: THREE.Texture, heightMap?: THREE.Texture }} [options.maps] an "arm" texture goes in both roughnessMap and aoMap
@@ -45,12 +46,14 @@ function makeMask(width, depth, custom) {
  * @param {(x: number, z: number) => number} [options.puddleMask] your own puddles, 0 to 1 in floor metres; under water where it exceeds 1 - puddles
  * @param {number} [options.resolutionScale] mirror resolution against the screen, 1 by default; less only with the user's yes
  */
-export function createWetFloor({ width, depth, maps = {}, tile = 2, color = 0x9a958c, wetness = 0.7, puddles = 0.3, puddleMask, resolutionScale = 1 }) {
+export function createWetFloor({ surface, width, depth, maps = {}, tile = 2, color = 0x9a958c, wetness = 0.7, puddles = 0.3, puddleMask, resolutionScale = 1 }) {
+  if (surface && (!surface.geometry.hasAttribute('uv') || Array.isArray(surface.material))) {
+    throw new Error('The wet surface needs UVs and a single material');
+  }
   const uniforms = { wetness: uniform(wetness), puddles: uniform(puddles) };
   const mask = makeMask(width, depth, puddleMask);
   for (const map of Object.values(maps)) { map.wrapS = map.wrapT = THREE.RepeatWrapping; map.anisotropy = Math.max(map.anisotropy, 8); map.needsUpdate = map.needsUpdate || !map.isCompressedTexture; }
 
-  const geometry = new THREE.PlaneGeometry(width, depth).rotateX(-Math.PI / 2);
   const material = new THREE.MeshPhysicalNodeMaterial({ metalness: 0 });
   const metres = uv().mul(vec2(width, depth)), at = metres.div(tile);
   const sample = (map) => texture(map, at);
@@ -69,8 +72,11 @@ export function createWetFloor({ width, depth, maps = {}, tile = 2, color = 0x9a
   if (maps.aoMap) material.aoNode = mix(sample(maps.aoMap).r, 1, puddle);
   if (maps.normalMap) material.normalNode = normalMap(sample(maps.normalMap), vec2(mix(mix(1, 0.7, uniforms.wetness), 0.03, puddle)));
 
-  const mesh = new THREE.Mesh(geometry, material);
-  mesh.name = 'wet-floor';
+  const mesh = surface ?? new THREE.Mesh(new THREE.PlaneGeometry(width, depth).rotateX(-Math.PI / 2), material);
+  const previousMaterial = mesh.material;
+  const previousShadow = mesh.receiveShadow;
+  if (!surface) mesh.name = 'wet-floor';
+  mesh.material = material;
   mesh.receiveShadow = true;
 
   const mirror = reflector({ resolutionScale, generateMipmaps: true, bounces: false });
@@ -108,6 +114,18 @@ export function createWetFloor({ width, depth, maps = {}, tile = 2, color = 0x9a
     },
     /** For splashes and footsteps: is this point of the floor, in the mesh's own metres, under water? Ignores heightMap. */
     isPuddle: (x, z) => Math.abs(x) <= width / 2 && Math.abs(z) <= depth / 2 && uniforms.puddles.value > 0 && mask.read(x, z) > 1 - uniforms.puddles.value,
-    dispose() { mesh.removeFromParent(); geometry.dispose(); material.dispose(); mask.map.dispose(); mirror.dispose(); },
+    dispose() {
+      mirror.target.removeFromParent();
+      if (surface) {
+        mesh.material = previousMaterial;
+        mesh.receiveShadow = previousShadow;
+      } else {
+        mesh.removeFromParent();
+        mesh.geometry.dispose();
+      }
+      material.dispose();
+      mask.map.dispose();
+      mirror.dispose();
+    },
   };
 }

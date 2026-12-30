@@ -22,7 +22,8 @@ Show steps 1 to 4 in the game camera before anyone works on step 5.
 
 | Source | Licence | Use |
 | --- | --- | --- |
-| Microsoft Rocketbox, converted by [ch-bas/rocketbox-threejs](https://github.com/ch-bas/rocketbox-threejs) | MIT | default: 115 clothed adults and children, walk and idle clips, metres, facing +Z |
+| Microsoft Rocketbox via `tools/kit/person.py` | MIT | default for catalog people and crowds, metres, facing +Z |
+| Humanoit via `humanoit-character-modeling` | check embedded components | custom hero or NPC |
 | Your own model | yours | the hero, when the project has one |
 | Meshy, Tripo or Higgsfield | paid service terms | optional. Never needed. Quote the price and wait for a yes before each generation |
 | MetaHuman | unclear for this use | do not ship. Its terms were written around Unreal Engine; whether a web page that sends the model to every visitor is allowed is a question for a lawyer, not for you |
@@ -37,18 +38,18 @@ Do not create one `SkinnedMesh` and one `AnimationMixer` per person: draws grow 
 import { bakeClips, createCrowd } from './crowd.js';
 
 await renderer.init();
-const clips = (await loader.loadAsync('./people/clips-female.glb')).animations
-  .filter((c) => ['walk', 'stroll', 'idle_breathe'].includes(c.name));
+const walkClipName = 'f_walk_neutral_04'; // verify against the actual exports
 const variants = [];
 for (const name of ['Female_Adult_01', 'Business_Female_01' /* 6 to 10 different people */]) {
-  const { scene: person } = await loader.loadAsync(`./people/${name}.glb`);
+  const { scene: person, animations: clips } = await loader.loadAsync(`./models/${name}.glb`);
+  // Export looping clips only and verify the name of the walk in each model.
   variants.push(bakeClips(person, clips)); // read only: do not add `person` to the scene
 }
 const crowd = createCrowd({ renderer, variants, count: 64 }); // the same number on WebGPU and WebGL 2
 scene.add(crowd.group);
 
 // each frame, before the render
-for (let i = 0; i < crowd.count; i++) crowd.setAgent(i, { x, z, yaw, clip: 'walk', speed: 1.2 });
+for (let i = 0; i < crowd.count; i++) crowd.setAgent(i, { x, z, yaw, clip: walkClipName, speed: 1.2 });
 crowd.update(dt);
 ```
 

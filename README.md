@@ -135,7 +135,7 @@ Whoever judges the goal reads only the conversation: it runs no commands and ope
 <summary><b>M0 · Paper</b></summary>
 
 ```text
-/goal Marco M0 do README.md, seguindo o CLAUDE.md. Leia docs/GDD.md inteiro e abra todas as imagens de docs/referencias antes de escrever. Faça as etapas 1 a 5 da skill game-director no modo sem supervisão, só dentro deste marco. O protótipo da etapa 4 fica em prototype/, fora de src. Em docs/game/05-assets.md liste todos os .glb PBR que o jogo precisa, com origem, licença e custo. Não baixe nem gere modelos e não gaste nada. Pronto quando a conversa mostrar a saída destes comandos: "node .claude/skills/game-director/scripts/stage.mjs start 6 --unattended" diz que a etapa 6 pode começar; "npm run assets" lista os modelos (faltar arquivo é esperado aqui); "npm run check" termina com código 0; "git status -sb" sem mudanças e sem "ahead". Commit e push a cada etapa. No fim, mostre as decisões que mais mudam o jogo e a lista de modelos, e pare: não comece o M1. Se faltar o GDD ou as referências, pare e peça. Ou pare após 25 turnos.
+/goal Marco M0 do README.md, seguindo o CLAUDE.md. Leia docs/GDD.md inteiro e abra todas as imagens de docs/referencias antes de escrever. Use os títulos do modelo one-page-gdd. Na etapa 2 registre as 12 decisões da visual-gate. Na etapa 3 rode "npm run skills:plan" e preencha docs/game/skills-plan.json conforme game-director/references/stages.md. Faça as etapas 1 a 5 da skill game-director no modo sem supervisão, só dentro deste marco. O protótipo da etapa 4 fica em prototype/, fora de src. Em docs/game/05-assets.md liste todos os .glb PBR que o jogo precisa, com origem, licença e custo. Não baixe nem gere modelos e não gaste nada. Pronto quando a conversa mostrar a saída destes comandos: "node .claude/skills/game-director/scripts/stage.mjs start 6 --unattended" diz que a etapa 6 pode começar; "npm run assets -- --plan" valida os metadados; "npm run check" termina com código 0; "git status -sb" sem mudanças e sem "ahead". Commit e push a cada etapa. No fim, mostre as decisões que mais mudam o jogo e a lista de modelos, e pare: não comece o M1. Se faltar o GDD ou as referências, pare e peça. Ou pare após 25 turnos.
 ```
 
 </details>
@@ -144,7 +144,7 @@ Whoever judges the goal reads only the conversation: it runs no commands and ope
 <summary><b>M1 · One scene at final quality</b></summary>
 
 ```text
-/goal Marco M1 do README.md, seguindo o CLAUDE.md. Eu aprovei o M0: escreva "Status: approved" nas etapas 1 a 5 e mostre que "node .claude/skills/game-director/scripts/stage.mjs start 6" aceita. Construa uma única cena com a qualidade final, só com .glb PBR validados: primeiro os modelos desta cena, depois a cena. Se faltar um .glb que só se resolva pagando, liste com o preço e pare. Não reduza textura, malha, público nem resolução sem o meu OK. Pronto quando a conversa mostrar: "npm run assets" sem pendência nos modelos desta cena; "ls src/render/provisorio.ts" diz que o arquivo não existe; "npm run check" com código 0; "npm run captura" com ok em cada câmera listada em 02-art-direction.md; o visual-gate com "Verdict: PASS"; "npm run peso" com o tamanho real; "git status -sb" sem mudanças e sem "ahead". Commit e push a cada etapa. No fim, mostre cada captura ao lado da referência, diga os três piores defeitos e PARE para eu aprovar o visual. Não comece o M2. Ou pare após 50 turnos.
+/goal Marco M1 do README.md, seguindo o CLAUDE.md. Eu aprovo o M0 e autorizo a autorrevisão apenas da etapa 6 neste marco. Escreva "Status: approved" nas etapas 1 a 5 e mostre que "node .claude/skills/game-director/scripts/stage.mjs start 6" aceita. Leia as skills selecionadas, implemente os controles de câmera e comparação da visual-gate e registre as provas no plano. Construa uma única cena com a qualidade final, só com .glb PBR validados: primeiro os modelos desta cena, depois a cena. Se faltar um .glb que só se resolva pagando, liste com o preço e pare. Não reduza textura, malha, público nem resolução sem o meu OK. Pronto quando a conversa mostrar: "npm run assets -- --first-scene" sem pendência nos modelos desta cena e nos créditos; "ls src/render/provisorio.ts" diz que o arquivo não existe; "npm run check" com código 0; "npm run captura" com ok em cada câmera listada em 02-art-direction.md; "npm run stage -- start 7 --unattended" com autorrevisão da etapa 6, seguido da visual-gate com revisão independente, movimento e "Verdict: PASS"; "npm run peso" com o tamanho real; "git status -sb" sem mudanças e sem "ahead". Commit e push a cada etapa. No fim, mostre cada captura ao lado da referência, diga os três piores defeitos e PARE para eu aprovar o visual. Não comece o M2. Ou pare após 50 turnos.
 ```
 
 </details>
@@ -153,7 +153,7 @@ Whoever judges the goal reads only the conversation: it runs no commands and ope
 <summary><b>M2 · The whole game in one scene</b></summary>
 
 ```text
-/goal Marco M2 do README.md, seguindo o CLAUDE.md. Eu aprovei o visual do M1: registre em PROGRESSO.md e marque as etapas 6 e 7 como approved. Implemente em src/sim o ciclo completo do GDD, com início, vitória, derrota e recomeço, e em src/render só a leitura do estado. Cada regra do GDD ganha um teste em tests/. Faça tools/sim.ts jogar partidas completas com as regras reais. Pronto quando a conversa mostrar: uma tabela com cada regra do GDD e o teste que a prova; "npm run check" com código 0, com as partidas terminando em vitória e em derrota; "npm run captura" com ok no início, no meio e no fim; "git status -sb" sem mudanças e sem "ahead". O visual aprovado não pode piorar: compare com as capturas do M1. Commit e push a cada etapa. No fim, diga como jogar e pare. Não comece o M3. Ou pare após 50 turnos.
+/goal Marco M2 do README.md, seguindo o CLAUDE.md. Eu aprovei o visual do M1: registre em PROGRESSO.md e marque as etapas 6 e 7 como approved. Preencha o resultado da visual-gate no plano e confirme "npm run stage -- start 8" antes de prosseguir. Implemente em src/sim o ciclo completo do GDD, com início, vitória, derrota e recomeço, e em src/render só a leitura do estado. Cada regra do GDD ganha um teste em tests/. Faça tools/sim.ts jogar partidas completas com as regras reais. Pronto quando a conversa mostrar: uma tabela com cada regra do GDD e o teste que a prova; "npm run check" com código 0, com as partidas terminando em vitória e em derrota; "npm run captura" com ok no início, no meio e no fim; "git status -sb" sem mudanças e sem "ahead". O visual aprovado não pode piorar: compare com as capturas do M1. Commit e push a cada etapa. No fim, diga como jogar e pare. Não comece o M3. Ou pare após 50 turnos.
 ```
 
 </details>
@@ -162,7 +162,7 @@ Whoever judges the goal reads only the conversation: it runs no commands and ope
 <summary><b>M3 · All the content</b></summary>
 
 ```text
-/goal Marco M3 do README.md, seguindo o CLAUDE.md. Eu aprovei o M2. Complete o conteúdo do GDD, uma fase ou item por vez, cada um com a qualidade aprovada no M1. Pronto quando a conversa mostrar: uma tabela com cada item do GDD, onde ele está e a prova; "npm run assets" diz "Tudo presente"; "npm run check" com código 0; "npm run captura" com ok em cada fase; "npm run peso" com o tamanho real e os arquivos mais pesados; docs/game/08-production.md escrito; "git status -sb" sem mudanças e sem "ahead". Se algo do GDD não couber, não corte: mostre a perda e pare. Commit e push a cada item. No fim, pare para eu jogar. Não comece o M4. Ou pare após 80 turnos.
+/goal Marco M3 do README.md, seguindo o CLAUDE.md. Eu aprovei o M2. Confirme "npm run stage -- start 8". Atualize as provas das skills, inclusive playtest-qa, ao concluir a etapa 8. Complete o conteúdo do GDD, uma fase ou item por vez, cada um com a qualidade aprovada no M1. Pronto quando a conversa mostrar: uma tabela com cada item do GDD, onde ele está e a prova; "npm run assets" diz "Tudo presente"; "npm run check" com código 0; "npm run captura" com ok em cada fase; "npm run peso" com o tamanho real e os arquivos mais pesados; docs/game/08-production.md escrito e "npm run stage -- check 8" validando a entrega em rascunho; "git status -sb" sem mudanças e sem "ahead". Se algo do GDD não couber, não corte: mostre a perda e pare. Commit e push a cada item. No fim, pare para eu jogar. Não comece o M4. Ou pare após 80 turnos.
 ```
 
 </details>
@@ -171,12 +171,16 @@ Whoever judges the goal reads only the conversation: it runs no commands and ope
 <summary><b>M4 · Final proof</b></summary>
 
 ```text
-/goal Marco M4 do README.md, seguindo o CLAUDE.md. Eu joguei e aprovei o M3. Corrija o que eu anotei em PROGRESSO.md, um defeito por vez, com um teste que falhava antes e passa depois. Pronto quando a conversa mostrar: cada anotação com o teste ou a captura que prova o conserto; "npm run check" com código 0 num clone limpo do repositório; "npm run captura" com ok em cada fase; CREDITS.md com autor e licença de cada arquivo de terceiros; "git status -sb" sem mudanças e sem "ahead". Não publique: deixe pronto, diga o que falta para publicar e pare. Preencha "Lições para o starter" em PROGRESSO.md. Ou pare após 40 turnos.
+/goal Marco M4 do README.md, seguindo o CLAUDE.md. Eu joguei e aprovei o M3. Marque a etapa 8 como aprovada e confirme "npm run stage -- start 9". Registre em docs/game/09-playtest.md as observações reais de três pessoas conforme playtest-qa. Se faltarem participantes, sinalize a pendência e conclua os testes possíveis. Corrija o que eu anotei em PROGRESSO.md, um defeito por vez, com um teste que falhava antes e passa depois. Pronto quando a conversa mostrar: cada anotação com o teste ou a captura que prova o conserto; "npm run check" com código 0 num clone limpo do repositório; "npm run captura" com ok em cada fase; CREDITS.md com autor e licença de cada arquivo de terceiros; "npm run stage -- check 9" validando o relatório antes da aprovação; "git status -sb" sem mudanças e sem "ahead". Não publique: deixe pronto, diga o que falta para publicar e pare. Preencha "Lições para o starter" em PROGRESSO.md. Ou pare após 40 turnos.
 ```
 
 </details>
 
 ---
+
+## Agent workflow
+
+After editing a skill header, run `npm run skills:sync` and commit both directories. The local [stage guide](.claude/skills/game-director/references/stages.md) defines the evidence in `docs/game/skills-plan.json`. Run `npm run skills:plan` at stage 3. For a single fix use `npm run skills:plan -- --task "wet road"`. Check [visual evidence requirements](.claude/skills/visual-gate/references/realism.md) before making the scene. For projects started with an older template, review the new decisions and recapture missing evidence before advancing.
 
 ## 🔊 Sounds
 

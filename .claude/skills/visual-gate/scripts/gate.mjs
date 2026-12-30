@@ -1,24 +1,12 @@
 #!/usr/bin/env node
 // Judges docs/game/visual-gate.json and writes docs/game/07-visual-gate.md. Exit code: 0 pass, 1 fail, 2 the review is not valid.
-import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { TECHNIQUES } from './techniques.mjs';
+import { verifyEvidence } from './evidence.mjs';
 
 const CRITERIA = ['composition', 'silhouette', 'materials', 'lighting', 'people', 'ground', 'depth', 'colour', 'motion', 'readability'];
-const TECHNIQUES = [
-  'proceduralNoise',
-  'normalMapping',
-  'roughnessMap',
-  'ambientOcclusion',
-  'softShadows',
-  'subsurfaceScattering',
-  'planarReflection',
-  'waterCaustics',
-  'fresnelRim',
-  'volumetricFog',
-  'emissiveBloom',
-  'acesToneMapping',
-];
 const AVERAGE = 2.3;
 
 const { values } = parseArgs({ options: { dir: { type: 'string', default: '.' }, verify: { type: 'boolean' } } });
@@ -27,8 +15,7 @@ const problems = [];
 let sheet;
 try { sheet = JSON.parse(readFileSync(file, 'utf8')); } catch (e) { console.error(`Cannot read ${file}: ${e.message}`); process.exit(2); }
 
-const isFile = (path) => typeof path === 'string' && path !== '' && existsSync(join(folder, path)) && statSync(join(folder, path)).isFile();
-if (!isFile(sheet.reference)) problems.push(`reference: no such image in docs/game: ${sheet.reference ?? '(not given)'}`);
+if (!sheet || typeof sheet !== 'object') { console.error('Invalid review sheet'); process.exit(2); }
 const scores = sheet.scores ?? {};
 for (const name of Object.keys(scores)) if (!CRITERIA.includes(name)) problems.push(`${name}: not one of the ten criteria`);
 for (const name of CRITERIA) {
@@ -36,7 +23,6 @@ for (const name of CRITERIA) {
   if (!entry) { problems.push(`${name}: not scored`); continue; }
   if (!Number.isInteger(entry.score) || entry.score < 0 || entry.score > 3) problems.push(`${name}: the score must be 0, 1, 2 or 3`);
   if (typeof entry.evidence !== 'string' || entry.evidence.trim().length < 15) problems.push(`${name}: evidence is missing: say what differs from the reference`);
-  if (!isFile(entry.capture)) problems.push(`${name}: no such capture in docs/game: ${entry.capture ?? '(not given)'}`);
 }
 const realism = sheet.realism ?? {};
 const failures = [];
@@ -58,14 +44,20 @@ for (const key of TECHNIQUES) {
   if (entry.status === 'fail') failures.push(key);
   for (const mode of ['webgpu', 'webgl2']) {
     const pair = entry[mode];
-    if (!Array.isArray(pair) || pair.length !== 2 || !pair.every(isFile) ||
-        resolve(folder, pair[0]) === resolve(folder, pair[1])) {
+    if (!Array.isArray(pair) || pair.length !== 2 || pair[0] === pair[1]) {
       problems.push(`${key}: supply two distinct ${mode} captures`);
     }
   }
 }
 if (!applicable) problems.push('Evaluate at least one applicable technique');
 if (problems.length) { console.error(`Not a valid review:\n- ${problems.join('\n- ')}`); process.exit(2); }
+let evidenceDigest;
+try {
+  evidenceDigest = await verifyEvidence(folder, sheet);
+} catch (error) {
+  console.error(`Invalid visual evidence: ${error.message}`);
+  process.exit(2);
+}
 
 const total = CRITERIA.reduce((sum, name) => sum + scores[name].score, 0), zeros = CRITERIA.filter((name) => scores[name].score === 0);
 const pass = total / 10 >= AVERAGE - 1e-9 && !zeros.length && !failures.length;
@@ -80,7 +72,12 @@ const realismRows = TECHNIQUES.map((key) => {
 const summary = failures.length ? `Failed realism: ${failures.join(', ')}` : `Realism: ${applicable} passed, ${TECHNIQUES.length - applicable} excluded`;
 const report = `# Visual gate
 
-Reference: ${sheet.reference}
+Reference: ${cell(sheet.reference)}
+Author: ${cell(sheet.author)}
+Reviewer: ${cell(sheet.reviewer)}
+Views: ${sheet.views.map(cell).join(', ')}
+Motion: ${sheet.motion.map(cell).join(', ')}
+Evidence SHA-256: ${evidenceDigest}
 
 | Criterion | Score | Capture | Evidence |
 | --- | --- | --- | --- |

@@ -48,6 +48,56 @@ test('lista de modelos: PARE quando falta arquivo, licença ou OK para gastar', 
   assert.equal(list('| a.glb | própria | US$ 5 | sim |').code, 0); assert.equal(list().code, 1);
 });
 
+test('a primeira cena reutiliza a malha e restaura o material ao liberar o piso', async () => {
+  const { Mesh, PlaneGeometry, Scene } = await import('three/webgpu');
+  const { createWetFloor } = await import('../.claude/skills/water-wet-surfaces/assets/wet-floor.js');
+  const scene = new Scene();
+  const surface = new Mesh(new PlaneGeometry(4, 4).rotateX(-Math.PI / 2));
+  const original = surface.material;
+  scene.add(surface);
+  const floor = createWetFloor({ surface, width: 4, depth: 4 });
+  assert.equal(floor.mesh, surface);
+  assert.notEqual(surface.material, original);
+  floor.dispose();
+  assert.equal(surface.material, original);
+  assert.equal(surface.parent, scene);
+  assert.equal(surface.children.length, 0);
+});
+
+test('assets por marco exigem procedência, créditos e CC0 para áudio', async () => {
+  const cwd = join(dir, 'campanha');
+  mkdirSync(join(cwd, 'docs/game'), { recursive: true });
+  mkdirSync(join(cwd, 'public/models'), { recursive: true });
+  mkdirSync(join(cwd, 'public/audio/passos'), { recursive: true });
+  const assets = (...args) => spawnSync(process.execPath, [join(process.cwd(), 'tools/kit/assets.mjs'), ...args], { cwd, encoding: 'utf8' });
+  const list = (owner, scene = 'sim') => writeFileSync(join(cwd, 'docs/game/05-assets.md'), [
+    '| Arquivo | Origem | Autor | Licença | Custo | OK | Primeira cena |',
+    '| --- | --- | --- | --- | --- | --- | --- |',
+    `| a.glb | original | ${owner} | CC0 | 0 | | ${scene} |`,
+    '| b.glb | original | artista | CC0 | 0 | | depois |',
+  ].join('\n'));
+  const credits = (license) => writeFileSync(join(cwd, 'CREDITS.md'), [
+    '| Arquivo | Origem | Autor | Licença |',
+    '| --- | --- | --- | --- |',
+    '| public/models/a.glb | original | artista | CC0 |',
+    `| public/audio/passos/a.ogg | biblioteca | artista | ${license} |`,
+  ].join('\n'));
+  list('');
+  assert.match(assets('--plan').stderr, /sem autor/);
+  list('artista', 'depois');
+  assert.match(assets('--plan').stderr, /primeira cena/);
+  list('artista');
+  assert.equal(assets('--plan').status, 0);
+  await strip(join(cwd, 'public/models/a.glb'), 2);
+  writeFileSync(join(cwd, 'public/audio/passos/a.ogg'), 'fixture');
+  assert.match(assets('--first-scene').stderr, /sem crédito/);
+  credits('CC-BY');
+  assert.match(assets('--first-scene').stderr, /deve ser CC0/);
+  credits('CC0');
+  assert.equal(assets('--first-scene').status, 0);
+  assert.match(assets().stderr, /b.glb.*FALTA/);
+});
+
 test('skills inteiras, sem limite de peso nem corte automático', () => {
   for (const name of SKILLS) {
     const root = join('.claude/skills', name);

@@ -3,7 +3,8 @@
 Jogo 3D realista para navegador: Three.js 0.188, TypeScript, Vite e Rapier. Responda em português do Brasil, curto e com o resultado primeiro.
 
 ## Antes de começar
-- O jogo está em `docs/GDD.md` e as referências visuais em `docs/referencias`. Se o GDD ainda tiver o texto de espera ou a pasta estiver vazia, pare e peça. Não invente o conteúdo.
+- Para corrigir um jogo existente ou manter o starter, use o escopo da tarefa. Consulte `npm run skills:plan -- --task "descrição"` e leia os guias locais pertinentes. O GDD e as referências são pré-requisitos para iniciar um jogo completo.
+- Ao iniciar um jogo completo, o jogo está em `docs/GDD.md` e as referências visuais em `docs/referencias`. Se o GDD ainda tiver o texto de espera ou a pasta estiver vazia, pare e peça. Não invente o conteúdo.
 - O `README.md` traz o checklist de partida e um `/goal` por marco. Um marco por vez: no fim de cada um, pare e espere o OK do usuário.
 - Leia `PROGRESSO.md` ao abrir a sessão e atualize ao fechar cada etapa: marco, tarefa, evidência, falha e próximo comando.
 
@@ -17,9 +18,10 @@ Jogo 3D realista para navegador: Three.js 0.188, TypeScript, Vite e Rapier. Resp
 - **Git:** commit e push numa branch ao fim de cada etapa, porque a máquina pode ser descartada. Só uma sessão por vez envia para a `main`.
 
 ## Comandos
+- `npm run assets -- --plan` confere o planejamento no M0. Use `npm run assets -- --first-scene` no M1 e `npm run assets` no M3. Confira os créditos dos modelos e sons.
 - `npm run check` verifica tipos, testes, simulação, build e gráficos em WebGPU e WebGL 2. Rode antes de dizer que algo está pronto.
 - `npm run sim`: joga partidas inteiras sem navegador.
-- `npm run captura -- nome` salva `nome.png` (WebGPU) e `nome-webgl.png` (WebGL 2) em `docs/game/capturas`.
+- `npm run captura -- nome "camera=play"` salva `nome.png` (WebGPU) e `nome-webgl.png` (WebGL 2) com metadados em `docs/game/capturas`. Use `--motion` para movimento e siga a `visual-gate` para as comparações.
 - `sh tools/preparar-nuvem.sh`, em segundo plano: Blender 5.3.1 com Draco e MeshOptimizer (`~/blender`) e Rocketbox (`~/rocketbox`). Ficam fora do repositório: se sumirem, rode de novo.
 
 ## De onde vem cada coisa
@@ -40,7 +42,7 @@ Use `sound-sources` para busca, seleção, criação de efeitos e sincronizaçã
 Na cena do M1, consulte `realistic-skin`, `ambient-occlusion`, `volumetric-atmosphere`, `realistic-water`. A visual-gate exige os dez critérios e as doze técnicas de realismo com comparações nos dois modos ou justificativa de inaplicabilidade.
 
 ## Skills
-São 25, em `.claude/skills`. Comece pela `game-director`. Se não aparecerem, leia cada `SKILL.md`; `${CLAUDE_SKILL_DIR}` é a pasta da própria skill.
+São 25, em `.claude/skills`. Em projetos completos comece pela `game-director`. Na etapa 3 execute `npm run skills:plan` e siga [as regras do plano](.claude/skills/game-director/references/stages.md). Registre justificativa, artefato e teste por especialidade e valide cada transição com `npm run stage -- start N`. Se não aparecerem, leia cada `SKILL.md` pertinente; `${CLAUDE_SKILL_DIR}` é a pasta da própria skill.
 
 As skills deste projeto mandam em processo, direção de arte, luz, água, pessoas, peso, visual gate, gameplay e feel, HUD, áudio e QA/playtest. Em conflito com skills globais (`~/.claude/skills`), a skill do projeto sempre vence.
 

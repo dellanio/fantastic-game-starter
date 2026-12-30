@@ -13,7 +13,7 @@ thing on screen first. Scores without captures do not count, including scores gi
 1. The reference image from `02-art-direction.md`, saved in `docs/game/`.
 2. At least three captures of the running game at 1920 × 1080, from play and not from a menu: the usual view, the most crowded moment, the worst
    angle you can find. Same field of view and same hour as the reference in at least one.
-3. Something that shows motion: a short recording, or six frames taken 100 ms apart. A still says nothing about motion.
+3. Six ordered gameplay frames from one capture, at least 100 ms apart. A still says nothing about motion.
 
 If the captures do not exist and you can run the game, take them. If neither is possible, say so: there is no verdict.
 
@@ -41,13 +41,27 @@ Complete [references/realism.md](references/realism.md) independently with the s
 
 ## Record
 
-Write `docs/game/visual-gate.json`, paths relative to `docs/game/`, all ten criteria and the realism object. Partial score example:
+Build the game. Implement named cameras and the variant controls described in [references/realism.md](references/realism.md) in the game before capturing. Verify the images actually respond to the controls. Run these from the repository root:
+
+```bash
+npm run captura -- play "camera=play" --motion
+npm run captura -- crowded "camera=crowded"
+npm run captura -- side "camera=side"
+```
+
+Keep every PNG and its adjacent `.png.json` metadata together. The motion command records six frames in each mode. A capture can serve as a view and as evidence for several criteria. Use three distinct camera IDs. Store a separate reference image.
+
+Write `docs/game/visual-gate.json`, paths relative to `docs/game/`, with the builder and independent reviewer's identifiers, all ten criteria and the realism object. Partial example:
 
 ```json
 {
   "reference": "reference.jpg",
+  "author": "scene-builder",
+  "reviewer": "independent-reviewer",
+  "views": ["capturas/play-0.png", "capturas/crowded.png", "capturas/side.png"],
+  "motion": ["capturas/play-0.png", "capturas/play-1.png", "capturas/play-2.png", "capturas/play-3.png", "capturas/play-4.png", "capturas/play-5.png"],
   "scores": {
-    "composition": { "score": 2, "capture": "captures/play.png", "evidence": "Station clock is centred as in the reference, but the left third is empty." }
+    "composition": { "score": 2, "capture": "capturas/play-0.png", "evidence": "Station clock is centred as in the reference, but the left third is empty." }
   }
 }
 ```
@@ -57,7 +71,7 @@ node "${CLAUDE_SKILL_DIR}/scripts/gate.mjs" --dir .
 ```
 
 It refuses incomplete reviews (exit 2), computes the verdict (0 pass, 1 fail) and writes `docs/game/07-visual-gate.md`. Do not
-edit the verdict by hand.
+edit the verdict by hand. The director rechecks the review, plan and evidence digest on stage advancement. Regenerate the report and renew approval after changes. When upgrading older scorecards, retain the scores only where the new captures support them. Recapture any missing metadata.
 
 ## After a fail
 

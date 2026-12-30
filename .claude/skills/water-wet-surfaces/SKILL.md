@@ -21,12 +21,15 @@ Reasons: water in the pores traps light, so porous stone darkens. Metal and glas
 
 ## The floor
 
-Copy `${CLAUDE_SKILL_DIR}/assets/wet-floor.js` to `src/render/`.
+Copy `${CLAUDE_SKILL_DIR}/assets/wet-floor.js` to `src/render/`. In production supply a flat, single-material mesh from the validated GLB already in the scene. Bake scale and rotation, centre the pivot and map UVs across the floor from (0,0) at minimum X and maximum Z to (1,1) at maximum X and minimum Z. Reserve the generated plane for isolated tests.
 
 ```js
 import { createWetFloor } from './wet-floor.js';
 
+const surface = level.getObjectByName('Paving');
+if (!surface?.isMesh) throw new Error('Missing Paving mesh');
 const floor = createWetFloor({
+  surface,
   width: 40, depth: 120, // metres
   maps: { map, normalMap, roughnessMap: arm, aoMap: arm, heightMap }, // map in sRGB, the others linear
   tile: 2,               // metres per repeat
@@ -34,7 +37,6 @@ const floor = createWetFloor({
   puddles: 0.3,          // a mask puts 30% of the floor under water; puddleMask: (x, z) => 0..1 places them by hand
   resolutionScale: 1,    // the only mirror in the game, at full resolution
 });
-scene.add(floor.mesh);
 
 if (floor.isPuddle(player.x - floor.mesh.position.x, player.z - floor.mesh.position.z)) playSplash();
 ```
@@ -50,7 +52,9 @@ if (floor.isPuddle(player.x - floor.mesh.position.x, player.z - floor.mesh.posit
 Do not edit the module. Make one floor for each, side by side, and leave the mirror only in the one the player looks at most:
 
 ```js
-const road = createWetFloor({ width: 8, depth: 120, maps: asphaltMaps, wetness: 0.85, puddles: 0.2 });
+const asphalt = level.getObjectByName('Asphalt');
+if (!asphalt?.isMesh) throw new Error('Missing Asphalt mesh');
+const road = createWetFloor({ surface: asphalt, width: 8, depth: 120, maps: asphaltMaps, wetness: 0.85, puddles: 0.2 });
 road.reflection.enabled = false; // its puddles, placed by the same kind of mask, reflect the sky
 road.mesh.position.x = 24;       // beside the other floor, never on top of it
 ```
@@ -61,7 +65,7 @@ The mirror draws the whole scene a second time. So:
 
 1. **One mirror in the game**, on the surface the player looks at most. Benches, cars and steps get low roughness and the sky, nothing else.
 2. Full resolution. Half draws a quarter of the pixels and blurs the puddle: only with the user's yes.
-3. Leave small things out: `prop.layers.set(1); camera.layers.enable(1); floor.reflection.hide(camera, 1);`. Lights and shadows are not affected.
+3. Only with approval, leave small things out: `prop.layers.set(1); camera.layers.enable(1); floor.reflection.hide(camera, 1);`. Lights and shadows are not affected.
 4. `floor.reflection.resolutionScale` and `floor.reflection.enabled` exist for a cut the user asks for. Without the mirror the floor keeps the reflection of the sky.
 
 If the sun has cascaded shadows, use `createSun` from `lighting-final-image`:
@@ -76,5 +80,5 @@ Still ponds, wet car paint, drops and glass, rain in the air: [references/other-
 - Bright windows and people appear upside down in puddles, feet meeting feet.
 - From above the puddle is dark and nearly clear; far away, at a low angle, it is a mirror.
 - Squint: the damp area and the puddle are two different tones.
-- Switch the mirror off and on with the same camera: if you cannot tell, keep it off.
+- Compare the mirror off and on at the same camera. Ask before disabling it in the game.
 - Open with `?webgl`: same picture, no error.

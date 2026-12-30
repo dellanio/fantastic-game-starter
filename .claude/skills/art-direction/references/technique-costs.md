@@ -23,4 +23,4 @@ it, one more time.
 | Mirrors everywhere | none that fits | 1 pass each | cut |
 | Real-time global illumination | too heavy beside the rest; bake it | light maps, download size | static light only |
 | Simulated cloth, hair strands | none that fits for more than one figure | - | cut, or animate in the clip |
-| True volumetric fog | ray march | full-screen, many steps | replace by haze and light shafts |
+| True volumetric fog | bounded ray march | multiple samples per pixel | check banding and light leaks with volumetric-atmosphere |

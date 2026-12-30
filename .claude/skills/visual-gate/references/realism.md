@@ -1,6 +1,13 @@
 # Twelve realism checks
 
-Decide applicability from the art direction and actual camera before scoring. Record every key below in the top-level realism object. For existing sheets keep reference and scores and add realism. A missing required effect is a failure. Use na only for a justified artistic or scene exclusion such as a dry interior without water, or an approved AgX look instead of ACES.
+Decide applicability from the art direction and actual camera before scoring. In `docs/game/02-art-direction.md` include one table row per key with a specific reason of at least 15 characters. Use `required` or `na`. Explain each exclusion separately. For example:
+
+| Technique | Decision | Reason |
+| --- | --- | --- |
+| softShadows | required | The low sun casts long shadows over the station platform. |
+| waterCaustics | na | The reference and playable area are entirely dry. |
+
+Record every key below in the top-level realism object. For na, copy the reason verbatim into evidence. A missing required effect is a failure. Resolve changes in the plan before scoring.
 
 | Key | Inspect |
 | --- | --- |
@@ -17,7 +24,14 @@ Decide applicability from the art direction and actual camera before scoring. Re
 | emissiveBloom | Compare bright emitters with nearby white surfaces. Preserve detail. |
 | acesToneMapping | Compare ACES with the chosen baseline at fixed exposure. Inspect highlights and skin tones. |
 
-For each applicable technique, isolate the effect and keep camera, time, light and exposure fixed. Record relative paths to baseline and final frames for WebGPU and WebGL 2. Compare motion separately using the required sequence. Explain what changed and where, including any backend discrepancy. If an effect is missing, compare the reference crop against actual gameplay and mark fail. Pass only when both modes meet the target. Judge each technique independently of the ten scores.
+For each applicable technique, isolate the effect and keep camera, time, light and exposure fixed. Implement the URL parameters in the game, using a deterministic scene. Capture the two variants with identical parameters except for variant. Each command captures both backends:
+
+```bash
+npm run captura -- hard "camera=play&technique=softShadows&variant=before"
+npm run captura -- soft "camera=play&technique=softShadows&variant=after"
+```
+
+Record relative paths to baseline and final frames for WebGPU and WebGL 2. Compare motion separately using the required sequence. Explain what changed and where, including any backend discrepancy. If the controls show no change for a required effect, mark fail. Pass only when both modes meet the target. Judge each technique independently of the ten scores.
 
 Example entries inside realism:
 
@@ -25,8 +39,8 @@ Example entries inside realism:
 {
   "softShadows": {
     "status": "pass",
-    "webgpu": ["captures/gpu-hard.png", "captures/gpu-soft.png"],
-    "webgl2": ["captures/gl-hard.png", "captures/gl-soft.png"],
+    "webgpu": ["capturas/hard.png", "capturas/soft.png"],
+    "webgl2": ["capturas/hard-webgl.png", "capturas/soft-webgl.png"],
     "evidence": "Both views soften the far edge while the heel stays grounded."
   },
   "waterCaustics": {
@@ -36,4 +50,4 @@ Example entries inside realism:
 }
 ```
 
-The script checks completeness and distinct files. The reviewer judges visual quality and verifies the actual backend. Use fail for a visible defect and na only with a reason. At least one technique must be evaluated.
+The script checks decoded pixels, parameters, recorded backend and file integrity. The reviewer confirms that each switch actually changed the intended effect and that the captures represent gameplay. Author and reviewer names are declarations. At least one technique must be evaluated.

@@ -5,7 +5,7 @@ description: Shrinks 3D models and textures for realistic web games with gltfpac
 
 # Light assets
 
-A complete answer has four things: the `gltfpack` command, `-kn` with the reason (or why it is not needed), textures to KTX2, and loader code with
+A complete answer has four things: the project packing command, named node preservation, textures to KTX2, and loader code with
 `setMeshoptDecoder` and `KTX2Loader.detectSupport(renderer)`.
 
 ## First question: does the code touch a part by name?
@@ -17,7 +17,7 @@ with no error, and `getObjectByName` returns `undefined` in play. If the code lo
 ## The command
 
 In this project use `node tools/kit/pack.mjs in.glb out.glb`: it keeps names, texture size and precision, and says on screen when an option cuts
-something. `gltfpack` below is for what it does not cover.
+something. Keep the `gltfpack` examples below for standalone projects. If the project tool fails, report the cause before changing compression.
 
 The `gltfpack` package from npm packs geometry only: it stops with "built without BasisU support" when asked for
 KTX2. Fetch the official build once per project (MIT, fingerprint checked, about 3 MB):
@@ -62,7 +62,7 @@ if (!door) throw new Error('door_L is gone: repack train.glb with -kn');
 ```
 
 `./basis/` must contain `basis_transcoder.js` and `basis_transcoder.wasm`, copied from
-`node_modules/three/examples/jsm/libs/basis`. The base project does it in `vite.config.js`. Create one loader and reuse it.
+`node_modules/three/examples/jsm/libs/basis`. The base project does it in `vite.config.ts`. Create one loader and reuse it.
 
 The check for the missing part is deliberate. Write one for every name the code uses.
 
@@ -75,7 +75,7 @@ node "${CLAUDE_SKILL_DIR}/scripts/weigh.mjs" dist
 It lists every file with its size and share, heaviest first. There is no megabyte limit: when the weight grows, tell the user the real
 size and which files hold it, and do not lower visible quality to make it smaller. Files loaded later can be left
 out of the count: `--later models/level2,music`. The list of models lives in
-`docs/game/05-assets.md` and `npm run assets` checks it: it stops when a file, a licence, a PBR material or a yes for spending is missing.
+`docs/game/05-assets.md`. Run `npm run assets -- --plan` for metadata at M0, `npm run assets -- --first-scene` for the M1 scene and `npm run assets` for all models at M3. Match each shipped model to its credits row.
 
 ## Where the weight usually is
 

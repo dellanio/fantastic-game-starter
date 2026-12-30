@@ -1,24 +1,29 @@
 # What each stage leaves
 
-Every file ends with `Status: draft`, `approved` or, only unattended, `self-approved`. Short is better: decisions and numbers, not reasoning.
+Use the English headings and field labels in the templates. Write the actual observations in the project language. Every file ends with `Status: draft`, `approved` or, only unattended, `self-approved`. Keep a single Status line. Short is better: decisions and numbers, not reasoning.
 
 ## 1. `01-gdd.md`
 The page of `one-page-gdd`. At most 60 lines; `stage.mjs` counts them.
 
 ## 2. `02-art-direction.md`
-The reference image, saved in `docs/game/`, and the table element, technique, cost. What has no technique left the game.
+The reference image, saved in `docs/game/`, and the table element, technique, cost. Propose alternatives for missing techniques and obtain approval. Include one row per technique from the visual-gate realism guide, for example `| softShadows | required | The pier casts long shadows at dusk | `. Use required or na with a specific reason of at least 15 characters. Each exclusion needs a different explanation.
 
 ## 3. `03-scenes.md`
-What enters each scene: characters, vehicles, props and effects. No speed targets.
+List the characters, vehicles, props and effects visible in each scene. Generate `docs/game/skills-plan.json` with `npm run skills:plan`. Suggestions come from the design, scene list and twelve decisions. Review all entries.
+
+- Set use for optional specialists. A required skill cannot be disabled. Read the selected local SKILL.md. Set reason for every entry, including a distinct scene or camera reason per exclusion.
+- For each selected skill by its numbered stage, fill artifact (existing nonempty file relative to project root) and test (what was checked and the actual observed result). Both reason and test need at least 15 characters. When reusing an artifact, give distinct observations for each skill. Example for one-page-gdd: artifact `docs/game/01-gdd.md`, test "Checked five exclusions and the timed defeat rule against the brief". Record stages 1 to 3 before starting stage 4.
+- Keep source, version, required and stage as generated. Rerun after a skill changes and repeat its checks. For design changes archive the previous plan, regenerate it and reassess each decision. Never copy stale evidence. The version identifies the local SKILL.md.
+- Run `npm run stage -- start N` for every transition. Use `npm run stage -- check N` to verify a draft before requesting approval. Earlier stages still require approval. A PASS verifies evidence structure. Review the actual work before approval.
 
 ## 4. `04-prototype.md`
 - The question, copied from the design page.
-- `Answer: yes` or `Answer: no`, and what a player did that shows it.
+- Use the exact line `Answer: yes` or `Answer: no` and a separate `Evidence: ...` line with the observed action (15 characters minimum). A no returns to design.
 - Numbers worth keeping: speeds, distances, times.
 - Where the prototype is, and that it will not be reused.
 
 ## 5. `05-assets.md`
-One row per `.glb`, in the columns already in the file. `npm run assets` checks it and prints the real size of each. Files without
+One row per `.glb`, in the columns already in the file. `npm run assets -- --plan` checks metadata. At stage 6 use `npm run assets -- --first-scene` and at stage 8 run `npm run assets` for all files. Match public model and audio paths and credits in CREDITS.md. Files without
 a clear licence are not in the table and not in the game. Sound files follow `game-audio`: CC0, `public/audio`, credits written.
 
 ## 6. `06-vertical-slice.md`
@@ -28,7 +33,7 @@ The loop and the feel numbers follow `gameplay-feel`. The HUD and the pause flow
 and effects follow `game-audio`.
 
 ## 7. `07-visual-gate.md`
-Written by the script of `visual-gate`. The user approves it after looking at the captures.
+Written by the script of `visual-gate`. An independent reviewer must examine the captures. Record the report path and result for visual-gate, get user approval and run `npm run stage -- start 8` before production.
 
 ## 8. `08-production.md`
 What was built against the design page, item by item; what was cut and why;
