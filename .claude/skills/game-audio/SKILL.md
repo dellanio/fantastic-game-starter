@@ -11,7 +11,7 @@ module beside it plays the file.
 
 ## Where the files come from
 
-Search before you make a sound. On this machine:
+Use `sound-sources` to find, audition or create effects and sync video cues. Search before you make a sound. On this machine:
 
 ```bash
 sh tools/arte.sh search "footstep stone" --kind sound

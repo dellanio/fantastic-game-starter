@@ -31,8 +31,12 @@ Jogo 3D realista para navegador: Three.js 0.188, TypeScript, Vite e Rapier. Resp
 - Autor e licença de tudo em `CREDITS.md`. O `photo.mjs` só registra o que ele baixa, e o game-assets grava os dele em `ASSET_CREDITS.md`.
 - No game-assets só entra CC0. Arte que pede crédito (CC-BY) ou feita por IA depende do OK do usuário. Nunca peça chave de API na conversa.
 
+## Sons
+
+Use `sound-sources` para busca, seleção, criação de efeitos e sincronização em vídeo. Use `game-audio` para tocar os sons no jogo.
+
 ## Skills
-São 20, em `.claude/skills`. Comece pela `game-director`. Se não aparecerem, leia cada `SKILL.md`; `${CLAUDE_SKILL_DIR}` é a pasta da própria skill.
+São 21, em `.claude/skills`. Comece pela `game-director`. Se não aparecerem, leia cada `SKILL.md`; `${CLAUDE_SKILL_DIR}` é a pasta da própria skill.
 
 As skills deste projeto mandam em processo, direção de arte, luz, água, pessoas, peso, visual gate, gameplay e feel, HUD, áudio e QA/playtest. Em conflito com skills globais (`~/.claude/skills`), a skill do projeto sempre vence.
 

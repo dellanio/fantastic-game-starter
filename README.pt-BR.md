@@ -9,7 +9,7 @@
 [![Build](https://img.shields.io/badge/Build-Vite%208-646CFF.svg?style=flat&logo=vite)](vite.config.ts)
 [![Física](https://img.shields.io/badge/F%C3%ADsica-Rapier%200.21-F2A33A.svg?style=flat)](package.json)
 [![Node](https://img.shields.io/badge/Node-22.18%2B-5FA04E.svg?style=flat&logo=nodedotjs)](package.json)
-[![Skills](https://img.shields.io/badge/Skills-20-8A63D2.svg?style=flat)](.claude/skills)
+[![Skills](https://img.shields.io/badge/Skills-21-8A63D2.svg?style=flat)](.claude/skills)
 
 *Do GDD ao jogo pronto em cinco marcos, com provas na tela e o seu OK entre um e outro.*
 
@@ -34,7 +34,7 @@ Começar do zero um jogo 3D realista com um agente custa caro e costuma falhar n
 
 Este repositório é o ponto de partida, não um jogo. Você cria um repositório novo a partir dele, cola o seu GDD e as suas referências, e conduz o Claude Code por cinco marcos. Cada marco só termina quando a saída dos comandos aparece na conversa, e o seguinte espera o seu OK.
 
-O que você recebe é uma base que já compila, com a simulação separada do desenho, 20 skills, as ferramentas de modelos e um `/goal` pronto para cada marco.
+O que você recebe é uma base que já compila, com a simulação separada do desenho, 21 skills, as ferramentas de modelos e um `/goal` pronto para cada marco.
 
 ---
 
@@ -49,7 +49,7 @@ O que você recebe é uma base que já compila, com a simulação separada do de
 - ☁️ **Máquina da nuvem num comando:** Blender, Rocketbox e pacotes, com a lista do que ficou pronto e do que falhou.
 - 🎧 **Arte e som livres:** busca com o plugin game-assets, preso a um commit auditado. Só entra CC0; o resto depende do seu OK.
 
-### As 20 skills
+### As 21 skills
 
 | Fase | Skills |
 | --- | --- |
@@ -57,7 +57,7 @@ O que você recebe é uma base que já compila, com a simulação separada do de
 | Visual | `art-direction`, `lighting-final-image`, `water-wet-surfaces`, `realistic-humans`, `light-assets`, `visual-gate` |
 | Humanos sob medida | `humanoit-character-modeling` (fluxo opcional do Humanoit, da modelagem ao GLB validado) |
 | WebGPU e TSL | `threejs-aaa-graphics-builder`, `threejs-aaa-vfx-builder`, `threejs-materials`, `threejs-lighting`, `threejs-shaders`, `threejs-postprocessing` |
-| Jogo | `gameplay-feel`, `realistic-hud`, `game-audio`, `playtest-qa` |
+| Jogo | `gameplay-feel`, `realistic-hud`, `sound-sources`, `game-audio`, `playtest-qa` |
 
 Em conflito com skills globais, as do projeto vencem. As regras completas estão no [`CLAUDE.md`](CLAUDE.md).
 
@@ -85,7 +85,7 @@ flowchart LR
 | `tools` | `preparar-nuvem.sh`, `sim.ts` (partidas sem navegador), `captura.mjs` (fotos do jogo) e `arte.sh` (busca arte e som livres) |
 | `tools/kit` | `photo.mjs` (fotos do Poly Haven), `person.py` (pessoas do Rocketbox), `pack.mjs` (compacta) e `assets.mjs` (confere os modelos) |
 | `docs` | `GDD.md`, `referencias` e `game`, onde fica a lista de modelos e cada etapa deixa o seu arquivo |
-| `.claude/skills` | As 20 skills, sem limite de peso e sem corte automático |
+| `.claude/skills` | As 21 skills, sem limite de peso e sem corte automático |
 | `tests` | Provas da simulação, das ferramentas e das skills |
 
 ---
@@ -177,6 +177,10 @@ Quem julga a meta lê só a conversa: não roda comandos nem abre arquivos. Por 
 </details>
 
 ---
+
+## 🔊 Sons
+
+Use a skill [sound-sources](.claude/skills/sound-sources/SKILL.md) para buscar efeitos no Openverse, comparar ou criar variações com Earshot e sincronizar trailers e cinemáticas com Real SFX. Para gameplay, entregue arquivos CC0 e eventos à `game-audio`. As ferramentas externas são opcionais.
 
 ## 🎨 Arte e som livres (game-assets)
 
