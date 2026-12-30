@@ -4,6 +4,8 @@ Use as regras do projeto em [CLAUDE.md](CLAUDE.md). A fonte das skills deste rep
 
 Para cenas e efeitos, use `threejs-aaa-graphics-builder` e `threejs-aaa-vfx-builder`. Para materiais, iluminação, shaders e pós-processamento, use `threejs-materials`, `threejs-lighting`, `threejs-shaders` e `threejs-postprocessing`.
 
+Para realismo, consulte `realistic-skin`, `ambient-occlusion`, `volumetric-atmosphere`, `realistic-water` em `.claude/skills`. Aplique a revisão das doze técnicas da `visual-gate`.
+
 Para sons, leia [sound-sources](.claude/skills/sound-sources/SKILL.md) e use `game-audio` para integrar os efeitos ao jogo.
 
 Para criar um personagem humano sob medida, leia [humanoit-character-modeling](.claude/skills/humanoit-character-modeling/SKILL.md). Para avaliar o resultado no jogo ou montar multidões, leia [realistic-humans](.claude/skills/realistic-humans/SKILL.md).

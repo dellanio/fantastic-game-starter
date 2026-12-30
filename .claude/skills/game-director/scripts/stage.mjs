@@ -4,6 +4,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 const STAGES = ['01-gdd', '02-art-direction', '03-scenes', '04-prototype', '05-assets', '06-vertical-slice', '07-visual-gate', '08-production', '09-playtest', '10-release'];
 let args;
@@ -19,6 +21,11 @@ function problem(name) {
   if (!body.length) return `${label} is empty`;
   if (name === '01-gdd' && text.split('\n').length > 60) return `${label} has more than 60 lines`;
   if (name === '07-visual-gate' && !/^Verdict: PASS$/m.test(text)) return `${label} has no "Verdict: PASS": fix the picture and run the visual gate again`;
+  if (name === '07-visual-gate') {
+    const gate = fileURLToPath(new URL('../../visual-gate/scripts/gate.mjs', import.meta.url));
+    const check = spawnSync(process.execPath, [gate, '--dir', values.dir, '--verify'], { encoding: 'utf8' });
+    if (check.status !== 0) return check.stderr?.trim() || 'Run the visual gate again with all twelve realism checks';
+  }
   if (status === 'approved') return null;
   if (status !== 'self-approved') return `${label} is not approved (Status: ${status ?? 'none'})`;
   if (!values.unattended) return `${label} is self-approved, which counts only in the unattended mode the user asked for`;

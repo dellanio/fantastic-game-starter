@@ -1,11 +1,11 @@
 ---
 name: visual-gate
-description: Judges whether a 3D web game looks good enough by comparing captures from the running game with the reference in ten criteria scored 0 to 3, and passes it only with an average of 2.3 or more and no zero. Use when someone asks whether a Three.js game's look passes, wants a visual review, scorecard or comparison with a reference, gives their own scores, or is about to start full production. Not for code review, performance numbers or website design.
+description: Judges whether a 3D web game looks good enough by comparing captures from the running game with the reference in ten criteria scored 0 to 3, and twelve realism checks, and passes it only with an average of 2.3 or more and no zero. Use when someone asks whether a Three.js game's look passes, wants a visual review, scorecard or comparison with a reference, gives their own scores, or is about to start full production. Not for code review, performance numbers or website design.
 ---
 
 # Visual gate
 
-**Pass: average of 2.3 or more, and no zero.** One zero fails the game whatever the average is, because players see the worst
+**Pass: average of 2.3 or more, and no zero. Every applicable realism check must pass in both modes.** One zero fails the game whatever the average is, because players see the worst
 thing on screen first. Scores without captures do not count, including scores given by the user or by whoever built the scene.
 
 ## What you need, or stop and ask
@@ -35,9 +35,13 @@ Put the reference and the capture side by side, look at both, then score with [r
 - Ten 3s means you did not look. Find the three worst things before you give any 3.
 - The person or agent that built the scene does not judge it alone. Give a fresh agent the images and the rubric, without your scores.
 
+## Realism
+
+Complete [references/realism.md](references/realism.md) independently with the same reviewer. Include the twelve checks even when updating an older scorecard.
+
 ## Record
 
-Write `docs/game/visual-gate.json`, paths relative to `docs/game/`, all ten criteria:
+Write `docs/game/visual-gate.json`, paths relative to `docs/game/`, all ten criteria and the realism object. Partial score example:
 
 ```json
 {
@@ -57,7 +61,7 @@ edit the verdict by hand.
 
 ## After a fail
 
-Fix the lowest criterion first, at most three at a time, then take **new** captures from the same places and score again. Usual causes:
+Route skin, AO, shafts and underwater defects to realistic-skin, ambient-occlusion, volumetric-atmosphere and realistic-water respectively. Fix the lowest criterion first, at most three at a time, then take **new** captures from the same places and score again. Usual causes:
 
 | Low in | Go to |
 | --- | --- |

@@ -26,6 +26,6 @@ to hide edges; the interface covering the path; a camera angle used only in the 
 Prompt for a fresh agent, with the images attached and nothing else said about the work:
 
 > Compare these captures of a game with the reference. Score the ten criteria of the rubric from 0 to 3, whole numbers, lower in
-> doubt. For each: which capture, and what differs from the reference, in one sentence. List the three worst things first.
+> doubt. For each: which capture, and what differs from the reference, in one sentence. List the three worst things first. Also judge all twelve checks in [realism.md](realism.md) from the supplied pairs and explain each exclusion.
 
 If its score and yours differ by 2 or more, look again together with the user. If they differ by 1, use the lower.
