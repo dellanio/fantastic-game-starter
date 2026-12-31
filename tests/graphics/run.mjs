@@ -15,20 +15,19 @@ function difference(a, b) {
 }
 
 const baselines = new Map();
-function compare(name, mode, image) {
-  if (mode === 'webgpu') {
+function compare(name, image) {
+  if (!baselines.has(name)) {
     baselines.set(name, image);
     return;
   }
   // Small differences in rasterization at edges are expected on different backends.
   const reference = baselines.get(name);
-  assert.ok(reference, `No WebGPU reference for ${name}`);
   const delta = difference(reference, image);
   console.log(`${name} mean WebGPU/WebGL 2 difference: ${delta.toFixed(3)} / 255`);
   assert.ok(delta < 3, `${name} images diverged by ${delta.toFixed(2)} / 255`);
 }
 
-await runGraphics({ fixture: true, viewport: { width: 384, height: 216 } }, async (page, mode, frame) => {
+await runGraphics({ fixture: true, viewport: { width: 384, height: 216 } }, async (page, mode, frame, profile) => {
   const draw = async (time, coat) => {
     const info = await page.evaluate(([t, c]) => window.drawTestFrame(t, c), [time, coat]);
     assert.equal(info.mode, mode === 'webgpu' ? 'compute' : 'texture');
@@ -42,7 +41,7 @@ await runGraphics({ fixture: true, viewport: { width: 384, height: 216 } }, asyn
   assert.ok(difference(dry, coated) > 0.02, 'The coating had no visible effect');
   assert.ok(difference(coated, hit) > 0.1, 'The impact had no visible effect');
   assert.ok(difference(coated, recovered) < 0.05, 'The impact left a persistent change');
-  compare('Impact', mode, hit);
+  if (profile.compareBackends) compare('Impact', hit);
 
   const example = async (wetness, power) => {
     await page.evaluate(([wet, rim]) => window.drawExamples(wet, rim), [wetness, power]);
@@ -53,6 +52,6 @@ await runGraphics({ fixture: true, viewport: { width: 384, height: 216 } }, asyn
   const lit = await example(1, 4);
   assert.ok(difference(bare, wet) > 0.1, 'The wet material did not respond');
   assert.ok(difference(wet, lit) > 0.1, 'The rim shader did not respond');
-  compare('Material', mode, lit);
+  if (profile.compareBackends) compare('Material', lit);
   return 'shadows, bloom, reflections, crowd, coating, impact, environment, stone and rim';
 });

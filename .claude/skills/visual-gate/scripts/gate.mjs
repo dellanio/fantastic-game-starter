@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { backends, webProfile } from '../../game-director/scripts/rendering.mjs';
 import { TECHNIQUES } from './techniques.mjs';
 import { verifyEvidence } from './evidence.mjs';
 
@@ -12,6 +13,10 @@ const AVERAGE = 2.3;
 const { values } = parseArgs({ options: { dir: { type: 'string', default: '.' }, verify: { type: 'boolean' } } });
 const folder = join(resolve(values.dir), 'docs/game'), file = join(folder, 'visual-gate.json');
 const problems = [];
+let profile;
+try { profile = webProfile(values.dir); }
+catch (error) { console.error(error.message); process.exit(2); }
+const { modes } = profile;
 let sheet;
 try { sheet = JSON.parse(readFileSync(file, 'utf8')); } catch (e) { console.error(`Cannot read ${file}: ${e.message}`); process.exit(2); }
 
@@ -42,7 +47,10 @@ for (const key of TECHNIQUES) {
   if (entry.status === 'na') continue;
   applicable++;
   if (entry.status === 'fail') failures.push(key);
-  for (const mode of ['webgpu', 'webgl2']) {
+  for (const mode of backends) {
+    if (!modes.includes(mode) && mode in entry) problems.push(`${key}: unexpected backend ${mode}`);
+  }
+  for (const mode of modes) {
     const pair = entry[mode];
     if (!Array.isArray(pair) || pair.length !== 2 || pair[0] === pair[1]) {
       problems.push(`${key}: supply two distinct ${mode} captures`);
@@ -53,7 +61,7 @@ if (!applicable) problems.push('Evaluate at least one applicable technique');
 if (problems.length) { console.error(`Not a valid review:\n- ${problems.join('\n- ')}`); process.exit(2); }
 let evidenceDigest;
 try {
-  evidenceDigest = await verifyEvidence(folder, sheet);
+  evidenceDigest = await verifyEvidence(folder, sheet, profile);
 } catch (error) {
   console.error(`Invalid visual evidence: ${error.message}`);
   process.exit(2);
@@ -67,7 +75,7 @@ const reason = zeros.length ? `zero in ${zeros.join(', ')}` : `average ${(total 
 const realismRows = TECHNIQUES.map((key) => {
   const entry = realism[key];
   const frames = (mode) => entry.status === 'na' ? '-' : entry[mode].map(cell).join(' -> ');
-  return `| ${key} | ${entry.status} | ${frames('webgpu')} | ${frames('webgl2')} | ${cell(entry.evidence)} |`;
+  return `| ${key} | ${entry.status} | ${modes.map(frames).join(' | ')} | ${cell(entry.evidence)} |`;
 });
 const summary = failures.length ? `Failed realism: ${failures.join(', ')}` : `Realism: ${applicable} passed, ${TECHNIQUES.length - applicable} excluded`;
 const report = `# Visual gate
@@ -87,8 +95,10 @@ Average: ${(total / 10).toFixed(2)}. Zeros: ${zeros.length ? zeros.join(', ') : 
 ${worst.length ? `Fix first: ${worst.join(', ')}.\n` : ''}
 ## Realism
 
-| Technique | Status | WebGPU | WebGL 2 | Evidence |
-| --- | --- | --- | --- | --- |
+Primary: ${profile.primary}. Compare: ${profile.compareBackends}.
+
+| Technique | Status | ${modes.join(' | ')} | Evidence |
+| --- | --- | ${modes.map(() => '---').join(' | ')} | --- |
 ${realismRows.join('\n')}
 
 ${summary}

@@ -6,7 +6,7 @@ import { readTechniques } from './techniques.mjs';
 
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
-export async function verifyEvidence(folder, sheet) {
+export async function verifyEvidence(folder, sheet, profile) {
   const root = realpathSync(folder);
   function read(name) {
     const path = realpathSync(resolve(root, name));
@@ -44,7 +44,7 @@ export async function verifyEvidence(folder, sheet) {
     const query = new URLSearchParams(data.params);
     const camera = query.get('camera');
     if (file.pixels === reference.pixels || file.sha256 !== data.sha256 ||
-        !camera?.trim() || !['webgpu', 'webgl2'].includes(data.mode) ||
+        !camera?.trim() || !profile.modes.includes(data.mode) ||
         typeof data.session !== 'string' || !data.session || !Number.isInteger(data.index) ||
         !Number.isFinite(data.elapsedMs)) {
       throw new Error(`${name}: inconsistent capture or missing camera, recapture with npm run captura`);
@@ -86,7 +86,8 @@ export async function verifyEvidence(folder, sheet) {
     if (plan[key] !== 'required') throw new Error(`${key}: resolve applicability in art direction`);
     let controls;
     const sessions = [];
-    for (const mode of ['webgpu', 'webgl2']) {
+    for (const mode of profile.modes) {
+      if (!profile.compareBackends) controls = undefined;
       const [before, after] = review[mode];
       const baseline = await capture(before);
       const final = await capture(after);
@@ -102,12 +103,12 @@ export async function verifyEvidence(folder, sheet) {
         params.delete('variant');
         controls ??= params.toString();
         sessions[index] ??= frame.data.session;
-        if (params.toString() !== controls || frame.data.session !== sessions[index]) {
+        if (params.toString() !== controls || (profile.compareBackends && frame.data.session !== sessions[index])) {
           throw new Error(`${key}: mismatched camera, parameters or capture sessions`);
         }
       }
     }
   }
   // Bind approval to the review, plan, reference and every verified file, including motion.
-  return digest(JSON.stringify({ sheet, plan, reasons, reference, captures: [...records].map(([name, frame]) => [name, frame.data]) }));
+  return digest(JSON.stringify({ primary: profile.primary, modes: profile.modes, compare: profile.compareBackends, sheet, plan, reasons, reference, captures: [...records].map(([name, frame]) => [name, frame.data]) }));
 }

@@ -7,6 +7,7 @@
     "node": ">=22.18"
   },
   "scripts": {
+    "skills:architecture": "node .claude/skills/game-director/scripts/rendering.mjs",
     "skills:sync": "node tools/sync-skills.mjs",
     "skills:plan": "node .claude/skills/game-director/scripts/plan.mjs",
     "stage": "node .claude/skills/game-director/scripts/stage.mjs",

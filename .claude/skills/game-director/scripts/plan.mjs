@@ -21,6 +21,7 @@ const byTechnique = {
 
 // Keywords nominate specialists. The art direction locks required techniques.
 const topics = [
+  [/rendering.profile|arquitetura (grafica|do jogo)|rendering architecture|detectar backend|discover backend/, 'game-director', 'playtest-qa'],
   [/game-art-audit|auditor.*(visual|artistic)|revis.*(qualidade visual|artistic|visual completa)|visual (quality )?(audit|review)|game art (audit|review)/, 'game-art-audit', 'visual-gate'],
   [/\bgdd\b|core loop|documento de design/, 'one-page-gdd'],
   [/art direction|direcao de arte|referencia visual/, 'art-direction'],
@@ -158,7 +159,7 @@ function main() {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   try {
     main();
   } catch (error) {

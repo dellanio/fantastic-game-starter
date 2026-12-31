@@ -32,7 +32,7 @@ await runGraphics({ extra }, async (page, mode, frame) => {
   return motion ? `${prefix}-[0-5].png` : `${prefix}.png`;
 });
 
-// Only replace evidence after both backends have completed without console errors.
+// Only replace evidence after all required backends have completed without console errors.
 for (const { file, frame, metadata } of captures) {
   writeFileSync(file, frame);
   writeFileSync(file + '.json', JSON.stringify(metadata) + '\n');

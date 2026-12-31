@@ -5,9 +5,14 @@ description: Runs smoke, bot and human playtest checks on a realistic Three.js b
 
 # Playtest and QA
 
+## First — discover the target architecture
+
+Before scoring, capture, smoke or a stage decision, read the rendering guide (rendering.md under the sibling game-director references directory). Run `npm run skills:architecture` in this starter or invoke rendering.mjs from the installed game-director scripts directory via Node with the absolute **game** root. Inspect the actual entry point, device branches and profile. Record engine/version, build, canvas, requested and observed backend, fallback and evidence per device. Static results are candidates only. Honor project and owner restrictions. If ambiguous, conflicting or unconfirmed, report gaps and withhold the verdict. Never run the starter suite blindly in another engine.
+
+
 An agent finds errors. A person finds confusion. Stage 9 needs both, and neither replaces the other.
 
-This machine has no GPU. Do not measure or announce frames per second. A still picture that never changes is a freeze;
+Check whether the adapter is hardware or software. Do not measure or announce frames per second. A still picture that never changes is a freeze;
 a moving picture is not a speed claim.
 
 ## 1. Automated smoke
@@ -19,7 +24,7 @@ npm run build
 npm run test:graphics
 ```
 
-The smoke script opens the production build twice. It checks the actual canvas context on the default URL (WebGPU) and with `?webgl` (WebGL 2). A silent fallback fails. A separate scene exercises the skill modules, checks that coating and impact change pixels, checks recovery and compares the two backends. The full `npm run check` includes both tests.
+The starter smoke script checks the active canvas for each selected backend. Its dual configuration uses the default URL for WebGPU and `?webgl` for WebGL 2. A silent fallback fails. A separate scene exercises the skill modules, checks that coating and impact change pixels, checks recovery and compares the two backends when requested. The full `npm run check` includes both tests.
 
 The smoke script fails on `pageerror` or `console.error`, checks that animation frames keep coming,
 that the picture is not blank, and that the move key is received. If idle frames already differ, it also fails when
@@ -33,7 +38,7 @@ npm run sim
 npm run captura -- playtest
 ```
 
-`npm run sim` proves the rules still repeat. `npm run captura -- playtest` saves `playtest.png` (WebGPU) and `playtest-webgl.png` (WebGL 2) for visual review. Human playtesting remains a separate step.
+`npm run sim` proves the rules still repeat. `npm run captura -- playtest` saves only selected outputs, `playtest.png` (WebGPU) and `playtest-webgl.png` (WebGL 2) for visual review. Human playtesting remains a separate step.
 
 ## 2. Bot pass
 

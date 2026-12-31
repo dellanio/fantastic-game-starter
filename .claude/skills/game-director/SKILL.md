@@ -5,6 +5,11 @@ description: Runs a realistic 3D web game project from idea to release in ten ga
 
 # Game director
 
+## First — discover the target architecture
+
+Before scoring, capture, smoke or a stage decision, read [the rendering guide](references/rendering.md). Run `npm run skills:architecture` in this starter or invoke `node <skill-dir>/scripts/rendering.mjs` with the absolute **game** root. Inspect the actual entry point, device branches and profile. Record engine/version, build, canvas, requested and observed backend, fallback and evidence per device. Static results are candidates only. Honor project and owner restrictions. If ambiguous, conflicting or unconfirmed, report gaps and withhold the verdict. Never run the starter suite blindly in another engine.
+
+
 Ten stages, one at a time. **A stage does not start without the approved file of every stage before it.** Files in `docs/game/` are the
 memory of the project: a new session reads them and continues.
 

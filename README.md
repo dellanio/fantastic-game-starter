@@ -271,3 +271,5 @@ Bring the "Lições para o starter" (lessons for the starter) from the game's `P
 ## 📄 License
 
 The repository is private and has no licence of its own at the root yet. The skills and tools in `.claude` were adapted from the realistic-web-games plugin, under MIT, with third-party notices in [`.claude/licencas-plugin`](.claude/licencas-plugin). Library credits are in [`CREDITS.md`](CREDITS.md).
+
+Before a review run `npm run skills:architecture`. Check the actual game renderer and [profile rules](.claude/skills/game-director/references/rendering.md).

@@ -15,3 +15,5 @@ Para criar um personagem humano sob medida, leia [humanoit-character-modeling](.
 Prefira WebGPU e TSL. Mantenha o mesmo `WebGPURenderer` e o mesmo grafo no modo WebGL 2. Ao consultar outras skills do Three.js, use a seção *WebGPU and TSL*. Valide com `npm run check`. A verificação do WebGPU precisa confirmar que o navegador realmente o usou.
 
 Para auditoria de qualidade visual por fase ou atlas, use `game-art-audit` e entregue o HTML antes de implementar melhorias. Mantenha o parecer da `visual-gate` separado.
+
+Antes de auditar, identificar a arquitetura com `npm run skills:architecture`, ler o perfil e verificar o backend ativo. As recomendações WebGPU/TSL deste starter dependem da arquitetura e das restrições do jogo alvo.

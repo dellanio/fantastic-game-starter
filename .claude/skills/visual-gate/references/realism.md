@@ -24,14 +24,14 @@ Record every key below in the top-level realism object. For na, copy the reason 
 | emissiveBloom | Compare bright emitters with nearby white surfaces. Preserve detail. |
 | acesToneMapping | Compare ACES with the chosen baseline at fixed exposure. Inspect highlights and skin tones. |
 
-For each applicable technique, isolate the effect and keep camera, time, light and exposure fixed. Implement the URL parameters in the game, using a deterministic scene. Capture the two variants with identical parameters except for variant. Each command captures both backends:
+For each applicable technique, isolate the effect and keep camera, time, light and exposure fixed. Implement the URL parameters in the game, using a deterministic scene. Capture the two variants with identical parameters except for variant. Each starter command captures the selected modes. For other games use verified project capture controls:
 
 ```bash
 npm run captura -- hard "camera=play&technique=softShadows&variant=before"
 npm run captura -- soft "camera=play&technique=softShadows&variant=after"
 ```
 
-Record relative paths to baseline and final frames for WebGPU and WebGL 2. Compare motion separately using the required sequence. Explain what changed and where, including any backend discrepancy. If the controls show no change for a required effect, mark fail. Pass only when both modes meet the target. Judge each technique independently of the ten scores.
+Record relative paths to baseline and final frames for each required mode using its exact key. Omit excluded modes. The example below is dual-mode. Compare motion separately using the required sequence. Explain what changed and where, including any backend discrepancy. If the controls show no change for a required effect, mark fail. Pass only when all required modes meet the target. Judge each technique independently of the ten scores.
 
 Example entries inside realism:
 

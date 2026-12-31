@@ -39,6 +39,7 @@ test('art direction covers each technique once and explains each exclusion', () 
 test('realism verdict requires genuine image data and binds approval to the evidence', async (t) => {
   const root = mkdtempSync(join(tmpdir(), 'realism-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
+  writeFileSync(join(root, 'main.js'), "new WebGPURenderer({forceWebGL: params.has('webgl')})");
   const folder = join(root, 'docs/game');
   mkdirSync(folder, { recursive: true });
   const save = (file, data) => writeFileSync(join(folder, file), data);
@@ -98,6 +99,17 @@ test('realism verdict requires genuine image data and binds approval to the evid
   review(0);
   writeFileSync(report, readFileSync(report, 'utf8').replace('Status: draft', 'Status: approved'));
   review(0, '--verify');
+  const config = join(root, 'docs/rendering-profile.json');
+  writeFileSync(config, JSON.stringify({primary:'webgpu',allowed:['webgpu'],compareBackends:false}));
+  review(2, '--verify');
+  const savedPair = realism.softShadows.webgl2;
+  delete realism.softShadows.webgl2;
+  review(0);
+  assert.doesNotMatch(readFileSync(report, 'utf8'), /webgl2/);
+  realism.softShadows.webgl2 = savedPair;
+  rmSync(config);
+  review(0);
+  writeFileSync(report, readFileSync(report, 'utf8').replace('Status: draft', 'Status: approved'));
   const production = director('stage', 'start', '8');
   assert.equal(production.status, 0, production.stderr);
   await image('play.png');

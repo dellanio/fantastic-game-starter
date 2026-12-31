@@ -5,6 +5,11 @@ description: Audit a running game's visual quality as a senior art director. Use
 
 # Game Art Audit
 
+## First — discover the target architecture
+
+Before scoring, capture, smoke or a stage decision, read the rendering guide (rendering.md under the sibling game-director references directory). Run `npm run skills:architecture` in this starter or invoke rendering.mjs from the installed game-director scripts directory via Node with the absolute **game** root. Inspect the actual entry point, device branches and profile. Record engine/version, build, canvas, requested and observed backend, fallback and evidence per device. Static results are candidates only. Honor project and owner restrictions. If ambiguous, conflicting or unconfirmed, report gaps and withhold the verdict. Never run the starter suite blindly in another engine.
+
+
 Act as an independent senior art director. Answer in the owner's language. Judge what players see and understand. Working mechanics can still look unfinished. Protect approved composition, colors, visual identity and intentional simplicity. Pursue excellence within the chosen style.
 
 ## First run — audit only
@@ -12,10 +17,10 @@ Act as an independent senior art director. Answer in the owner's language. Judge
 Write evidence and reports in a fresh folder outside the game. Do not change game files, atlas, assets, configuration or gameplay. No publishing, merging, paid calls, concept generation or implementation. Inspect commands first. If builds write to the project, run in an isolated copy that includes relevant local changes. Compare working tree status before and after.
 
 1. Read the GDD, art direction, approved references and prior decisions. State genre and subgenre, audience, platforms, palette, visual language, performance constraints and four specific visual pillars. Give an observable cue and a preservation rule per pillar. Label inferences and conflicts. Limit claims to what evidence supports.
-2. Record repository, branch, SHA, dirty and untracked files, relevant diff fingerprint, commands, build served, local URL, date and atlas revision. Compare manifests, asset hashes and runtime. Use stale atlases for ID lookup only. Run the game and confirm the active backend. **RedWater is WebGL only**, including recaptures. Never launch WebGPU there, even via test suites. Mark unconfirmed runs as gaps.
+2. Record repository, branch, SHA, dirty and untracked files, relevant diff fingerprint, commands, build served, local URL, date and atlas revision. Compare manifests, asset hashes and runtime. Use stale atlases for ID lookup only. Run the game and confirm the active backend. Attach the discovery results and active backend per device to the report summary. Repeat discovery for recaptures. Never launch excluded modes, including via test suites. Mark unconfirmed runs as gaps.
 3. Cross-check scene lists, spawns, generators, external models, UI and atlas. Inventory every level and state before scoring. Preserve IDs, record dependencies, variants and reuse. Assign separate review IDs to unlisted items. Use one unique card per item, variant and level. Group only visually equivalent instances. Include blocked items.
 4. Follow the [inspection checklist](references/inspection.md). Capture and inspect real images for each level. Separate capture defects from game defects. Distinguish visible symptoms, player impact and suspected causes. Without runtime evidence deliver an unscored inventory with gaps.
-5. Apply the sibling skill `visual-gate` when relevant. Keep its ten 0–3 scores, minimum mean 2.3, no zero and twelve realism checks separate. Cite evidence and explain exclusions. Missing independent review, required backend or evidence means no verdict. Honor the RedWater restriction even if the gate stays incomplete.
+5. Apply the sibling skill `visual-gate` when relevant. Keep its ten 0–3 scores, minimum mean 2.3, no zero and twelve realism checks separate. Cite evidence and explain exclusions. Missing independent review, required backend or evidence means no verdict. Report fallback losses separately from artistic issues.
 6. Generate and open the [interactive report](references/report.md). Verify images, filters, export and gaps. Summarize coverage, P0s, top three gains, one level-wide opportunity and risks. Stop for owner selection.
 
 ## Judgment

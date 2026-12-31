@@ -271,3 +271,5 @@ Leve as "Lições para o starter" do `PROGRESSO.md` do jogo para este repositór
 ## 📄 Licença
 
 O repositório é privado e ainda não tem uma licença própria na raiz. As skills e ferramentas em `.claude` foram adaptadas do plugin realistic-web-games, sob MIT, com os avisos de terceiros em [`.claude/licencas-plugin`](.claude/licencas-plugin). Os créditos das bibliotecas estão em [`CREDITS.md`](CREDITS.md).
+
+Antes da auditoria rode `npm run skills:architecture`. Confira o renderer ativo e as [regras do perfil](.claude/skills/game-director/references/rendering.md).

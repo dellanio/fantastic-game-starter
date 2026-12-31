@@ -5,7 +5,12 @@ description: Judges whether a 3D web game looks good enough by comparing capture
 
 # Visual gate
 
-**Pass: average of 2.3 or more, and no zero. Every applicable realism check must pass in both modes.** One zero fails the game whatever the average is, because players see the worst
+## First — discover the target architecture
+
+Before scoring, capture, smoke or a stage decision, read the rendering guide (rendering.md under the sibling game-director references directory). Run `npm run skills:architecture` in this starter or invoke rendering.mjs from the installed game-director scripts directory via Node with the absolute **game** root. Inspect the actual entry point, device branches and profile. Record engine/version, build, canvas, requested and observed backend, fallback and evidence per device. Static results are candidates only. Honor project and owner restrictions. If ambiguous, conflicting or unconfirmed, report gaps and withhold the verdict. Never run the starter suite blindly in another engine.
+
+
+**Pass: average of 2.3 or more, and no zero. Every applicable realism check must pass on every required backend.** One zero fails the game whatever the average is, because players see the worst
 thing on screen first. Scores without captures do not count, including scores given by the user or by whoever built the scene.
 
 ## What you need, or stop and ask

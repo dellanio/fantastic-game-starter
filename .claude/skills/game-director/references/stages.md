@@ -47,7 +47,7 @@ Smoke, `npm run sim` and `npm run captura` run first. Do not measure or announce
 
 ## 10. `10-release.md`
 - `npm run build`, and the build opened from a server, not from the development one.
-- Opened without cache on WebGPU and again with `?webgl` on WebGL 2.
+- Opened without cache on each permitted backend and verified the live context. Record selectors and fallback behavior per device.
 - Smoke of `playtest-qa` on that build.
 - Credits: every author of `05-assets.md` and of `public/audio`, visible in the game or on its page.
 - Title, description and image for sharing.

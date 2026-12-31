@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Check the production build in both backends, including controls and HTML overlays.
+// Check the production build in all required backends, including controls and HTML overlays.
 import sharp from 'sharp';
 import { runGraphics } from '../../../../tools/graphics.mjs';
 
