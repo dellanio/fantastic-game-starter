@@ -4,7 +4,7 @@ export const SKILLS = [
   'realistic-skin', 'ambient-occlusion', 'volumetric-atmosphere', 'realistic-water',
   'game-director', 'studio-setup', 'one-page-gdd', 'art-direction',
   'light-assets', 'realistic-humans', 'humanoit-character-modeling',
-  'water-wet-surfaces', 'lighting-final-image', 'visual-gate',
+  'water-wet-surfaces', 'lighting-final-image', 'visual-gate', 'game-art-audit',
   'gameplay-feel', 'realistic-hud', 'sound-sources', 'game-audio', 'playtest-qa',
   'threejs-aaa-graphics-builder', 'threejs-aaa-vfx-builder',
   'threejs-materials', 'threejs-lighting', 'threejs-shaders', 'threejs-postprocessing',

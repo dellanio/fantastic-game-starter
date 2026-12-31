@@ -1,0 +1,87 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{label0}}</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1300px;background:#10151b;color:#eef4ff;font:16px/1.5 system-ui;padding:3vw}
+h1,h2,p{margin:.5em 0}h1{font-size:clamp(28px,5vw,60px)}small,strong{color:#85e2cb}p{white-space:pre-wrap}
+nav,#gallery,.views{display:flex;flex-wrap:wrap;gap:14px}nav{margin:24px 0}
+article,header{background:#1c2530;border-radius:14px;padding:20px;overflow-wrap:anywhere}
+article{flex:1 1 470px;min-width:0;border-top:4px solid #42615f}.critical{border-color:coral}#alerts{color:#ffab90}
+input,textarea,select,button{padding:10px;background:#111820;color:inherit;border:1px solid #506474;border-radius:6px;font:inherit;max-width:100%}
+button{background:#85e2cb;color:#10151b;font-weight:bold}button,img{cursor:pointer}textarea{width:100%;margin-top:12px}
+figure{margin:0;flex:1 1 42%;min-width:125px}img{width:100%;object-fit:contain}dialog{background:#111;color:white;max-width:98vw}dialog img{max-height:85vh}
+</style>
+<small>{{label1}}</small><h1></h1><header></header>
+<p id="alerts"></p><nav><input type="search" placeholder="{{label12}}" aria-label="{{label12}}"></nav>
+<button id="save">{{label8}}</button> <span role="status"></span><p id="count"></p><main id="gallery"></main>
+<dialog><button>{{label13}}</button><img alt="{{label9}}"></dialog>
+<script>
+const {audit,images}=AUDIT_DATA;
+const hash='AUDIT_HASH', storage='art-audit:'+hash, {items,phases}=audit;
+const $=q=>document.querySelector(q);
+function el(parent,tag,text){
+ const node=document.createElement(tag);node.textContent=text;parent.append(node);return node
+}
+const criteria={{criteria}};
+const choices=['{{label2}}','{{label14}}','{{label3}}','{{label4}}','{{label15}}'];
+const decisions=new Map(items.map(i=>[i.key,{choice:choices[0],notes:''}]));
+try{for(const [k,v] of JSON.parse(localStorage.getItem(storage)||'[]'))if(decisions.has(k)&&choices.includes(v.choice))decisions.set(k,v)}
+catch{$('[role=status]').textContent='{{label5}}'}
+function persist(){
+ try{localStorage.setItem(storage,JSON.stringify([...decisions]));$('[role=status]').textContent='{{label16}}'}
+ catch{$('[role=status]').textContent='{{label10}}'}
+}
+$('#save').onclick=()=>{
+ const payload={hash,game:audit.game,build:audit.build,decisions:[...decisions].map(([key,v])=>({key,...v}))};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+ a.download='decisoes-'+hash.slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+};
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+function score(n){
+ if(n==null)return '{{label17}}';
+ const v=Number(n.toFixed(1));return v.toFixed(1)+' · '+(v<4?'{{label18}}':v<6?'{{label19}}':v<7.5?'{{label20}}':v<9?'{{label21}}':'{{label22}}')
+}
+$('h1').textContent=audit.game;
+const head=$('header');el(head,'small',audit.build+' · '+hash.slice(0,10));
+el(head,'p',audit.summary);
+const totals=[];
+for(const phase of phases){
+ const all=items.filter(i=>i.phase===phase), rated=all.filter(i=>i.grade!=null);
+ const value=rated.length?mean(rated.map(i=>i.grade)):null;
+ if(value!=null)totals.push(value);
+ el(head,'p',phase+' · '+score(value)+' · '+rated.length+'/'+all.length+'{{label23}}'+(!all.length?'{{label24}}':all.some(i=>i.gap)?'{{label25}}':''));
+}
+const partial=totals.length!==phases.length||items.some(i=>i.gap);
+el(head,'h2','{{label26}}'+(partial?'{{label27}}':'')+score(totals.length?mean(totals):null)+' · '+totals.length+'/'+phases.length+'{{label28}}');
+el(head,'p','Visual gate · '+audit.gate);
+const critical=items.filter(i=>i.critical);
+$('#alerts').textContent=critical.length?'{{label29}}'+critical.map(i=>i.phase+' / '+i.id+' '+i.name+' '+i.priority).join(' • '):'{{label30}}';
+function select(parent,title,values){
+ const s=el(parent,'select','');s.setAttribute('aria-label',title);
+ for(const v of values)s.add(new Option(v,v));return s
+}
+const filters=['phase','category','priority'].map((k,j)=>select($('nav'),k,[['{{label31}}','{{label32}}','{{label33}}'][j],...new Set(items.map(i=>i[k]))]));
+function draw(){
+ const gallery=$('main');gallery.replaceChildren();
+ for(const i of items){
+ if(!(i.id+' '+i.name).toLowerCase().includes($('input').value.toLowerCase())||
+ filters.some(s=>s.selectedIndex&&i[s.getAttribute('aria-label')]!==s.value))continue;
+ const card=el(gallery,'article','');if(i.critical)card.className='critical';
+ el(card,'small',[i.phase,i.category,i.priority,i.id].join(' / '));el(card,'h2',i.name+' · '+score(i.grade));
+ const row=el(card,'div','');row.className='views';
+ for(const view of i.images){
+ const fig=el(row,'figure',''),img=el(fig,'img','');img.src=images[view.file];img.alt=view.label;
+ img.onclick=()=>{$('dialog img').src=img.src;$('dialog').showModal()};
+ el(fig,'figcaption',view.kind+' · '+view.label)
+ }
+ for(const [k,v] of Object.entries(i.scores||{}))el(card,'span',(criteria[k]||k)+' '+v+' · ');
+ for(const [title,value] of Object.entries({'{{label34}}':i.gap,'{{label35}}':i.proof,'{{label36}}':i.diagnosis,'{{label11}}':i.action,'{{label37}}':i.effort,'{{label38}}':i.acceptance})){
+ if(value){el(card,'strong',title);el(card,'p',value)}
+ }
+ const d=decisions.get(i.key),s=select(card,'{{label6}}',choices);s.value=d.choice;
+ s.onchange=()=>{d.choice=s.value;persist()};
+ const t=el(card,'textarea','');t.value=d.notes;t.placeholder='{{label7}}';t.oninput=()=>{d.notes=t.value;persist()}
+ }
+ $('#count').textContent=gallery.children.length+'{{label39}}'+items.length+'{{label40}}'
+}
+$('dialog button').onclick=()=>$('dialog').close();$('nav').oninput=draw;draw();
+</script></html>

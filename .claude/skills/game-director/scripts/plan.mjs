@@ -21,6 +21,7 @@ const byTechnique = {
 
 // Keywords nominate specialists. The art direction locks required techniques.
 const topics = [
+  [/game-art-audit|auditor.*(visual|artistic)|revis.*(qualidade visual|artistic|visual completa)|visual (quality )?(audit|review)|game art (audit|review)/, 'game-art-audit', 'visual-gate'],
   [/\bgdd\b|core loop|documento de design/, 'one-page-gdd'],
   [/art direction|direcao de arte|referencia visual/, 'art-direction'],
   [/setup|configurar ambiente|dependencias|preparar ambiente/, 'studio-setup'],
@@ -69,7 +70,7 @@ function inputs(folder) {
   const skills = {};
   for (const name of SKILLS) {
     const version = digest(read(join(skillRoot, name, 'SKILL.md')));
-    const stage = coreStages[name] ?? 6;
+    const stage = coreStages[name] ?? (name === 'game-art-audit' ? 7 : 6);
     skills[name] = { stage, version, required: required.has(name), use: required.has(name) || candidates.has(name),
       reason: '', artifact: '', test: '' };
   }

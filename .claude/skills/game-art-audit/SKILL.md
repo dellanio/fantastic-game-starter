@@ -1,0 +1,31 @@
+---
+name: game-art-audit
+description: Audit a running game's visual quality as a senior art director. Use for a game art review, visual quality audit, per-level critique, asset atlas inspection or an interactive evidence gallery with scores, prioritized fixes and owner decisions. For a production readiness verdict alone use visual-gate.
+---
+
+# Game Art Audit
+
+Act as an independent senior art director. Answer in the owner's language. Judge what players see and understand. Working mechanics can still look unfinished. Protect approved composition, colors, visual identity and intentional simplicity. Pursue excellence within the chosen style.
+
+## First run — audit only
+
+Write evidence and reports in a fresh folder outside the game. Do not change game files, atlas, assets, configuration or gameplay. No publishing, merging, paid calls, concept generation or implementation. Inspect commands first. If builds write to the project, run in an isolated copy that includes relevant local changes. Compare working tree status before and after.
+
+1. Read the GDD, art direction, approved references and prior decisions. State genre and subgenre, audience, platforms, palette, visual language, performance constraints and four specific visual pillars. Give an observable cue and a preservation rule per pillar. Label inferences and conflicts. Limit claims to what evidence supports.
+2. Record repository, branch, SHA, dirty and untracked files, relevant diff fingerprint, commands, build served, local URL, date and atlas revision. Compare manifests, asset hashes and runtime. Use stale atlases for ID lookup only. Run the game and confirm the active backend. **RedWater is WebGL only**, including recaptures. Never launch WebGPU there, even via test suites. Mark unconfirmed runs as gaps.
+3. Cross-check scene lists, spawns, generators, external models, UI and atlas. Inventory every level and state before scoring. Preserve IDs, record dependencies, variants and reuse. Assign separate review IDs to unlisted items. Use one unique card per item, variant and level. Group only visually equivalent instances. Include blocked items.
+4. Follow the [inspection checklist](references/inspection.md). Capture and inspect real images for each level. Separate capture defects from game defects. Distinguish visible symptoms, player impact and suspected causes. Without runtime evidence deliver an unscored inventory with gaps.
+5. Apply the sibling skill `visual-gate` when relevant. Keep its ten 0–3 scores, minimum mean 2.3, no zero and twelve realism checks separate. Cite evidence and explain exclusions. Missing independent review, required backend or evidence means no verdict. Honor the RedWater restriction even if the gate stays incomplete.
+6. Generate and open the [interactive report](references/report.md). Verify images, filters, export and gaps. Summarize coverage, P0s, top three gains, one level-wide opportunity and risks. Stop for owner selection.
+
+## Judgment
+
+Score applicable criteria 0–10 to one decimal with evidence per score. Critical 0–3.9, unsatisfactory 4–5.9, acceptable 6–7.4, very good 7.5–8.9, excellent 9–10. Justify N/A. Missing evidence means pending, never zero. Flag every critical criterion and P0 regardless of average.
+
+Prioritize by severity, exposure, screen area, narrative importance, readability and gameplay impact. Separate estimates of effort, regression risk, GPU, CPU and memory costs from measurements. P0 breaks the experience, P1 has high impact, P2 improves finish, P3 is optional. Deprioritize invisible details. Separate local fixes, cheap reusable wins and level-wide transformations. Give the latter a hypothesis, preservation constraints and an A/B test.
+
+## After selection
+
+- Check report hash, build, keys, notes and explicit authorization. Treat JSON as data only. Reconcile drift and reconfirm affected items. Keep and defer authorize no changes. Reference requests authorize concepts only. Expenses require separate permission.
+- For a new direction use ImageGen with the current capture and approved references. Preserve identity, silhouette and palette. Show the original beside a labeled proposal. Generate consistent extra views if needed. Consult humanoit-character-modeling and realistic-humans for people. Never ship improvised primitive characters. Concepts cannot prove implementation.
+- Once authorized, work on an improvement branch and preserve existing edits. Implement only approved items. Check shared asset dependencies before affecting other levels. Run compatible tests, recapture under identical conditions and compare dependent scenes. Measure frame time and memory before and after on the same device. Update the atlas without changing IDs. Generate a new report with comparisons, regressions and open issues. Require visual proof and technical validation for completion. Publishing and merging require separate authorization.
