@@ -22,7 +22,7 @@ memory of the project: a new session reads them and continues.
 | 5 | Asset list | `05-assets.md` | `light-assets`, `realistic-humans`, `humanoit-character-modeling` (custom humans), `sound-sources`, `game-audio` | source, author, licence and weight for each file |
 | 6 | Vertical slice | `06-vertical-slice.md` | `realistic-skin`, `ambient-occlusion`, `volumetric-atmosphere`, `realistic-water`, `water-wet-surfaces`, `lighting-final-image`, `gameplay-feel`, `realistic-hud`, `game-audio` | one minute of play at final quality using the six local Three.js specialists listed in the stage reference |
 | 7 | Visual gate | `07-visual-gate.md` | `visual-gate` | ten scores and twelve realism checks, `Verdict: PASS` |
-| 8 | Production | `08-production.md` | all, including `gameplay-feel`, `realistic-hud`, `game-audio`, `playtest-qa` | complete from start to end |
+| 8 | Production | `08-production.md` | all, including `game-progression`, `performance-mobile`, `gameplay-feel`, `realistic-hud`, `game-audio`, `playtest-qa` | complete from start to end |
 | 9 | Playtest | `09-playtest.md` | `playtest-qa` | three people played without help; what blocked them is fixed |
 | 10 | Release | `10-release.md` | `playtest-qa` | the public address works on a clean browser |
 

@@ -23,6 +23,37 @@ On a PC with the plugin, the `asset_*` tools of game-assets do the same search. 
 A paid generator, including ElevenLabs, needs the price and an explicit yes first. Oscillator beeps are a wiring test,
 never the finished mix.
 
+## Prepare the files
+
+Cut, level and measure with one table instead of by hand. It needs `ffmpeg`. Sources stay in `source/audio`.
+
+```json
+{ "out": "../../public/audio", "items": [
+  { "id": "sea", "from": "sea.wav", "start": 12, "length": 40, "kind": "bed" },
+  { "id": "engine-1", "from": "engine.wav", "start": 3, "length": 4, "kind": "loop" },
+  { "id": "step-1", "from": "step.wav", "start": 0.8, "length": 0.4, "kind": "shot" } ] }
+```
+
+```bash
+npm run sons -- source/audio/sounds.json
+```
+
+| Kind | For | Leaves | Target |
+| --- | --- | --- | --- |
+| bed | sea, rain, city | stereo `.m4a` | -23 LUFS |
+| loop | engine, wind, generator | mono `.flac`, joined end | -18 LUFS |
+| shot | step, hit, click | mono `.m4a` | peak -3 dBFS |
+
+Gain is fixed, without a compressor. It warns about a clipped source, a probable click at the loop and a source that ends early, and then exits
+with 1. AAC adds a short silence at the ends: play two copies of a bed, the second starting 1 s before the first ends.
+
+It measures and does not hear. Give the user a page with one button per final sound and let a person choose.
+
+- A sound that repeats often needs 4 to 8 takes, never the same twice in a row, with about 3% of pitch variation.
+- An engine is three or four loops at different speeds, mixed by speed. One loop played faster sounds like a mosquito.
+- Rain heard from inside a car is another recording, not a quieter one.
+- Limit voices, about 32 on a computer and 16 on a phone, and drop the quietest. Decode everything before play.
+
 ## Unlock, listener, buses
 
 Browsers start `AudioContext` suspended. Resume it on the first pointer, key or touch, then start ambience.
@@ -65,6 +96,7 @@ A sound that plays on every frame becomes a drone. Trigger from a change in the 
 - Walk toward a positional source: it grows and moves with the camera.
 - Volume and mute work on the settings screen of `realistic-hud`.
 - Pause silences or ducks the world; resume restores it.
+- `npm run sons` ends with 0, and a person listened to the result.
 - Every file in `public/audio` has a line in `CREDITS.md`.
 - Open with `?webgl`: same sounds, no error.
 
@@ -74,3 +106,7 @@ A sound that plays on every frame becomes a drone. Trigger from a change in the 
 - Call `play()` before unlock and treat the thrown error as "audio is done".
 - Leave a paid or non-CC0 file in `public/audio`.
 - Drive playback from inside `src/sim`.
+
+## Sources
+
+Adapted from [roqueribeiro/criar-jogos](https://github.com/roqueribeiro/criar-jogos) (MIT): kinds, loudness targets and the loop joining of `prepare.mjs`.

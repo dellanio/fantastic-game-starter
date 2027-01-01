@@ -1,6 +1,6 @@
 ---
 name: playtest-qa
-description: Runs smoke, bot and human playtest checks on a realistic Three.js browser game built with this starter - empty console, controls that change the picture, HUD type of at least 14 px, contrast, no overlap, npm run sim, npm run captura, and a short human report. Use when a build must be proven before a person plays, when stage 9 needs docs/game/09-playtest.md, or when a HUD, freeze, or silent input is suspected. Not for the visual-gate score, and not for measuring frames per second.
+description: Runs smoke, bot and human playtest checks on a realistic Three.js browser game built with this starter - empty console, controls that change the picture, HUD type of at least 14 px, contrast, no overlap, npm run sim, npm run captura, and a short human report. Use when a build must be proven before a person plays, when stage 9 needs docs/game/09-playtest.md, or when a HUD, freeze, or silent input is suspected. Not for the visual-gate score, and not for frame time (performance-mobile).
 ---
 
 # Playtest and QA
@@ -12,7 +12,7 @@ Before scoring, capture, smoke or a stage decision, read the rendering guide (re
 
 An agent finds errors. A person finds confusion. Stage 9 needs both, and neither replaces the other.
 
-Check whether the adapter is hardware or software. Do not measure or announce frames per second. A still picture that never changes is a freeze;
+Check whether the adapter is hardware or software. Frame time comes only from `npm run perf` of `performance-mobile`, on a graphics card. A still picture that never changes is a freeze;
 a moving picture is not a speed claim.
 
 ## 1. Automated smoke
@@ -29,7 +29,7 @@ The starter smoke script checks the active canvas for each selected backend. Its
 The smoke script fails on `pageerror` or `console.error`, checks that animation frames keep coming,
 that the picture is not blank, and that the move key is received. If idle frames already differ, it also fails when
 the picture does not change after that key. It measures every visible HTML string: under 14 px, contrast under 4.5:1,
-or two HUD boxes that overlap, and the run fails. Exit 0 prints `ok`.
+text cut or outside the screen, or two HUD boxes that overlap, and the run fails. It repeats this at ten window sizes. Phone sizes also require targets of 44 px. Pass an address parameter to check another screen: `smoke.mjs "screen=settings"`. Exit 0 prints `ok`.
 
 Also run, from the project root:
 
@@ -46,6 +46,8 @@ After smoke is `ok`, play the built game with the same keys a person would use: 
 win, restart. Note only facts: a key that does nothing, a screen with no way out, a console line, a HUD that covers
 the path. A bot does not count as one of the three people of stage 9.
 
+For a game with levels also run `npm run bots` of `game-progression`.
+
 If a rule changed, add or keep a test in `tests/` that would have failed before the fix.
 
 ## 3. Human report
@@ -59,7 +61,7 @@ Then fix what blocked them, one item at a time, and run smoke again.
 
 - Smoke `ok`, `npm run sim` repeats, `npm run captura` prints `ok`.
 - `docs/game/09-playtest.md` has three people and what changed after.
-- No frames-per-second number in the report.
+- Any frame time in the report names the device and comes from `npm run perf`.
 
 ## Do not
 

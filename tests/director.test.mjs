@@ -17,6 +17,10 @@ test('task routing keeps unrelated work outside the graphics pipeline', () => {
     ['Perspectiva atmosférica', 'lighting-final-image'], ['reflexos planares', 'water-wet-surfaces'],
     ['DOF cinematográfico', 'threejs-postprocessing'], ['feixes de luz', 'volumetric-atmosphere']
   ]) assert.ok(selectTask(task).includes(skill), task);
+  for (const task of ['Salvar progresso', 'Medalhas por fase', 'difficulty curve', 'missões']) assert.ok(selectTask(task).includes('game-progression'), task);
+  for (const task of ['O jogo está lento', 'Versão para celular', 'níveis gráficos', 'draw calls']) assert.ok(selectTask(task).includes('performance-mobile'), task);
+  for (const task of ['gamepad', 'Acessibilidade', 'tela de opções']) assert.ok(selectTask(task).includes('realistic-hud'), task);
+  assert.ok(!selectTask('Uma frase no cartaz').includes('game-progression'));
   assert.ok(!selectTask('terrain').includes('realistic-rain'));
   for (const task of ['ThreeJSCrackedScreen', 'glass-break', 'Quebrar garrafas', 'Tela trincada', 'Vidro']) assert.ok(selectTask(task).includes('glass'));
   assert.ok(!selectTask('grass').includes('glass'));
@@ -56,7 +60,7 @@ test('the director requires a design-based plan and rejects obsolete or unsuppor
   assert.equal(run('plan').status, 0);
   const path = join(folder, 'skills-plan.json');
   const plan = JSON.parse(readFileSync(path, 'utf8'));
-  assert.equal(Object.keys(plan.skills).length, 33);
+  assert.equal(Object.keys(plan.skills).length, 35);
   assert.equal(plan.skills['game-audio'].use, false);
   assert.equal(plan.skills['realistic-water'].required, true);
   assert.equal(plan.skills['volumetric-atmosphere'].use, false);

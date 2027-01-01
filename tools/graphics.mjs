@@ -67,7 +67,7 @@ async function checkPage(page, url, mode, run, profile) {
 }
 
 // Serve the production build for smoke and capture. Only the isolated skill test needs source modules.
-export async function runGraphics({ extra, fixture = false, viewport = { width: 1920, height: 1080 } }, run) {
+export async function runGraphics({ extra, fixture = false, hardware = false, viewport = { width: 1920, height: 1080 } }, run) {
   const profile = webProfile();
   if (profile.modes.includes('webgl') || (profile.renderer?.includes('WebGPU') &&
       profile.modes.includes('webgl2') && !profile.selector && profile.detected.includes('webgpu'))) {
@@ -87,7 +87,9 @@ export async function runGraphics({ extra, fixture = false, viewport = { width: 
       '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/local/bin/google-chrome'].find((p) => p && existsSync(p));
     browser = await chromium.launch({
       ...(executablePath ? { executablePath } : { channel: 'chrome' }),
-      args: [profile.modes.includes('webgpu') ? '--enable-unsafe-webgpu' : '--disable-webgpu', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--use-angle=swiftshader',
+      // hardware: let the browser use the graphics card. Every other check keeps the software renderer, which repeats on any machine.
+      args: hardware ? [profile.modes.includes('webgpu') ? '--enable-unsafe-webgpu' : '--disable-webgpu', '--ignore-gpu-blocklist', '--force-high-performance-gpu']
+        : [profile.modes.includes('webgpu') ? '--enable-unsafe-webgpu' : '--disable-webgpu', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--use-angle=swiftshader',
         ...(process.platform === 'linux' ? ['--enable-features=Vulkan', '--use-vulkan=swiftshader'] : [])],
     });
     for (const mode of profile.modes) {

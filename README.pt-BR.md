@@ -9,7 +9,7 @@
 [![Build](https://img.shields.io/badge/Build-Vite%208-646CFF.svg?style=flat&logo=vite)](vite.config.ts)
 [![Física](https://img.shields.io/badge/F%C3%ADsica-Rapier%200.21-F2A33A.svg?style=flat)](package.json)
 [![Node](https://img.shields.io/badge/Node-22.18%2B-5FA04E.svg?style=flat&logo=nodedotjs)](package.json)
-[![Skills](https://img.shields.io/badge/Skills-33-8A63D2.svg?style=flat)](.claude/skills)
+[![Skills](https://img.shields.io/badge/Skills-35-8A63D2.svg?style=flat)](.claude/skills)
 
 *Do GDD ao jogo pronto em cinco marcos, com provas na tela e o seu OK entre um e outro.*
 
@@ -34,7 +34,7 @@ Começar do zero um jogo 3D realista com um agente custa caro e costuma falhar n
 
 Este repositório é o ponto de partida, não um jogo. Você cria um repositório novo a partir dele, cola o seu GDD e as suas referências, e conduz o Claude Code por cinco marcos. Cada marco só termina quando a saída dos comandos aparece na conversa, e o seguinte espera o seu OK.
 
-O que você recebe é uma base que já compila, com a simulação separada do desenho, 33 skills, as ferramentas de modelos e um `/goal` pronto para cada marco.
+O que você recebe é uma base que já compila, com a simulação separada do desenho, 35 skills, as ferramentas de modelos e um `/goal` pronto para cada marco.
 
 ---
 
@@ -49,7 +49,7 @@ O que você recebe é uma base que já compila, com a simulação separada do de
 - ☁️ **Máquina da nuvem num comando:** Blender, Rocketbox e pacotes, com a lista do que ficou pronto e do que falhou.
 - 🎧 **Arte e som livres:** busca com o plugin game-assets, preso a um commit auditado. Só entra CC0; o resto depende do seu OK.
 
-### As 33 skills
+### As 35 skills
 
 | Fase | Skills |
 | --- | --- |
@@ -57,7 +57,7 @@ O que você recebe é uma base que já compila, com a simulação separada do de
 | Visual | `art-direction`, `lighting-final-image`, `water-wet-surfaces`, `realistic-humans`, `character-movements`, `light-assets`, `visual-gate`, `game-art-audit`, `realistic-skin`, `ambient-occlusion`, `volumetric-atmosphere`, `realistic-water`, `realistic-fire`, `realistic-vegetation`, `realistic-rain`, `dynamic-weather`, `cloud-atlas`, `glass` |
 | Humanos sob medida | `humanoit-character-modeling` (fluxo opcional do Humanoit, da modelagem ao GLB validado) |
 | WebGPU e TSL | `threejs-aaa-graphics-builder`, `threejs-aaa-vfx-builder`, `threejs-materials`, `threejs-lighting`, `threejs-shaders`, `threejs-postprocessing` |
-| Jogo | `gameplay-feel`, `realistic-hud`, `sound-sources`, `game-audio`, `playtest-qa` |
+| Jogo | `gameplay-feel`, `game-progression`, `performance-mobile`, `realistic-hud`, `sound-sources`, `game-audio`, `playtest-qa` |
 
 Em conflito com skills globais, as do projeto vencem. As regras completas estão no [`CLAUDE.md`](CLAUDE.md).
 
@@ -85,7 +85,7 @@ flowchart LR
 | `tools` | `preparar-nuvem.sh`, `sim.ts` (partidas sem navegador), `captura.mjs` (fotos do jogo) e `arte.sh` (busca arte e som livres) |
 | `tools/kit` | `photo.mjs` (fotos do Poly Haven), `person.py` (pessoas do Rocketbox), `pack.mjs` (compacta) e `assets.mjs` (confere os modelos) |
 | `docs` | `GDD.md`, `referencias` e `game`, onde fica a lista de modelos e cada etapa deixa o seu arquivo |
-| `.claude/skills` | As 33 skills, sem limite de peso e sem corte automático |
+| `.claude/skills` | As 35 skills, sem limite de peso. O Alto nunca é cortado; Baixo e Médio são escolha do jogador ou padrão no celular |
 | `tests` | Provas da simulação, das ferramentas e das skills |
 
 ---
@@ -223,7 +223,7 @@ As opções `--etc1s` e `--max` cortam qualidade e dependem do seu OK. Para muit
 ## ⚠️ Limitações honestas
 
 - **Os cinco marcos ainda não foram provados,** nem os limites de turnos, que são um chute inicial. O starter nasceu da preparação de um jogo, antes de ele ficar pronto.
-- **Desempenho não é medido.** Nenhuma ferramenta daqui mede fps, e a máquina da nuvem não tem placa de vídeo. Meça no seu PC.
+- **Desempenho exige placa de vídeo.** O `npm run perf` mede o tempo de quadro no seu PC e não dá o número na nuvem, que desenha por software. Celular só se mede no aparelho.
 - **A cena de partida é só uma prova:** uma cápsula num piso cinza, que anda com WASD ou as setas. O Rapier vem instalado e testado, mas essa cena não o usa.
 - **A busca de arte na nuvem ainda não foi provada:** o `arte.sh` está pronto, mas falta uma busca de verdade.
 - **Já foram provados:** a preparação da máquina, os tipos, os testes, a simulação sem navegador, o build, a captura, a compactação e a lista de modelos.

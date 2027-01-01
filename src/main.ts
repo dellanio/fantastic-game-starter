@@ -8,6 +8,9 @@ const view = createProvisorio();
 fitToWindow(renderer, view.camera);
 const read = createKeyboard();
 
+// npm run perf reads what the last frame cost.
+Object.assign(window, { __perf: () => ({ drawCalls: renderer.info.render.drawCalls, triangles: renderer.info.render.triangles }) });
+
 const now = createState();
 let before = structuredClone(now), last = performance.now(), debt = 0, frames = 0;
 renderer.setAnimationLoop((time) => {

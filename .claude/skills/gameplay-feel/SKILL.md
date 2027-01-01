@@ -64,4 +64,6 @@ Pick the row that matches the design page. Do not import a second genre's camera
 - Put `three`, the canvas, or audio inside `src/sim`.
 - Use hitstop to hide a late input.
 - Change `STEP` to match a monitor.
-- Measure or announce frames per second on a machine with no GPU.
+- Measure or announce frames per second on a machine with no GPU. Use `performance-mobile` on one that has it.
+
+For levels, medals, difficulty across the game and saved progress use `game-progression`.

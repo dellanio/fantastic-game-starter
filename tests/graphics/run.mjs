@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
 import { runGraphics, checkFrame } from '../../tools/graphics.mjs';
+import { auditSizes } from '../../.claude/skills/playtest-qa/scripts/hud.mjs';
 
 async function pixels(png) {
   await checkFrame(png);
@@ -63,5 +64,22 @@ await runGraphics({ fixture: true, viewport: { width: 384, height: 216 } }, asyn
     assert.ok(difference(a,b) > 0.025, kind + ' is static');
     assert.ok(difference(a,await sample(0.2)) < 0.05, kind + ' did not rewind');
   }
-  return 'rain, fire, grass, waves, bottle, cracks, shadows, bloom, reflections, crowd, coating, impact, environment, stone and rim';
+  const quality = async level => ({ ...await page.evaluate(l => window.drawQuality(l), level), image: await pixels(await page.screenshot()) });
+  const high = await quality('high');
+  assert.ok(high.hidden, 'warmUp left a hidden effect visible');
+  assert.equal(high.map, 4096);
+  assert.equal((await quality('low')).map, 1024);
+  const again = await quality('high');
+  assert.equal(again.map, 4096);
+  assert.ok(difference(high.image, again.image) < 0.05, 'High did not return to the approved picture');
+
+  // The audit must accept a readable menu and name each defect of a bad one.
+  const hud = async html => { await page.evaluate(h => { document.querySelector('#hud')?.remove(); document.body.insertAdjacentHTML('beforeend', `<div id="hud" style="position:fixed;inset:0">${h}</div>`); }, html); return auditSizes(page); };
+  const button = 'font:16px sans-serif;color:#fff;background:#111;border:0;height:48px;width:120px;display:block;margin:8px';
+  assert.deepEqual(await hud(`<div style="background:#111;color:#fff;width:200px">Menu<button style="${button}">Play</button><button style="${button}">Settings</button></div>`), []);
+  const bad = (await hud(`<p style="font-size:10px;color:#222;background:#111">tiny</p><button style="${button};height:20px">Low</button>
+    <b style="position:absolute;left:500px;top:300px;color:#fff;background:#111">Far</b><b style="position:absolute;left:505px;top:300px;color:#fff;background:#111">Over</b>`)).join('\n');
+  for (const defect of [/type 10px/, /contrast/, /under 44 px: "Low"/, /393x659: outside the screen: "Far"/, /overlap: "Far" and "Over"/]) assert.match(bad, defect);
+  await page.evaluate(() => document.querySelector('#hud').remove());
+  return 'graphics levels, compilation, HUD sizes, rain, fire, grass, waves, bottle, cracks, shadows, bloom, reflections, crowd, coating, impact, environment, stone and rim';
 });

@@ -9,12 +9,12 @@ Jogo 3D realista para navegador: Three.js 0.188, TypeScript, Vite e Rapier. Resp
 - Leia `PROGRESSO.md` ao abrir a sessão e atualize ao fechar cada etapa: marco, tarefa, evidência, falha e próximo comando.
 
 ## Regras
-- **Qualidade:** não corte nada visível em silêncio (textura, malha, público, céu, resolução). Se algo não couber, mostre o que se perde e espere o OK.
+- **Qualidade:** não corte nada visível em silêncio (textura, malha, público, céu, resolução). Se algo não couber, mostre o que se perde e espere o OK. Exceção aprovada: os níveis gráficos Baixo e Médio da `performance-mobile`, escolhidos pelo jogador ou padrão no celular. O Alto fica intacto e nenhum nível esconde informação do jogo.
 - **Peso:** não há limite de MB. Avise o tamanho real e onde ele está: `npm run peso`.
 - **Dinheiro:** nada pago sem o OK do usuário, com o preço antes. Publicar ou tornar público também depende do OK.
 - **Modelos:** todo objeto visível é `.glb` com material PBR, listado em `docs/game/05-assets.md`. `npm run assets` diz PARE quando falta arquivo, licença ou OK: pare e mostre a lista. Só `src/render/provisorio.ts` usa formas feitas por código, e ele sai no M1.
 - **Simulação:** as regras do jogo ficam em `src/sim`, sem three nem navegador, com passo fixo e sorteio por semente. O desenho em `src/render` só lê o estado.
-- **Desempenho:** esta máquina não tem placa de vídeo. Não meça nem anuncie fps.
+- **Desempenho:** só vale o número do `npm run perf` numa máquina com placa de vídeo. A nuvem desenha por software: lá não meça nem anuncie fps. Celular só se mede no aparelho.
 - **Git:** commit e push numa branch ao fim de cada etapa, porque a máquina pode ser descartada. Só uma sessão por vez envia para a `main`.
 
 ## Comandos
@@ -22,6 +22,8 @@ Jogo 3D realista para navegador: Three.js 0.188, TypeScript, Vite e Rapier. Resp
 - `npm run check` verifica tipos, testes, simulação, build e gráficos em WebGPU e WebGL 2. Rode antes de dizer que algo está pronto.
 - `npm run sim`: joga partidas inteiras sem navegador.
 - `npm run captura -- nome "camera=play"` salva `nome.png` (WebGPU) e `nome-webgl.png` (WebGL 2) com metadados em `docs/game/capturas`. Use `--motion` para movimento e siga a `visual-gate` para as comparações.
+- `npm run perf -- nome "camera=play" --budget desktop` mede tempo de quadro, desenhos e download. `npm run bots` prova que as fases são vencíveis.
+- `npm run sons -- source/audio/sounds.json` corta e nivela os sons.
 - `sh tools/preparar-nuvem.sh`, em segundo plano: Blender 5.3.1 com Draco e MeshOptimizer (`~/blender`) e Rocketbox (`~/rocketbox`). Ficam fora do repositório: se sumirem, rode de novo.
 
 ## De onde vem cada coisa
@@ -42,7 +44,7 @@ Use `sound-sources` para busca, seleção, criação de efeitos e sincronizaçã
 Na cena do M1, consulte `realistic-skin`, `ambient-occlusion`, `volumetric-atmosphere`, `realistic-water`. A visual-gate exige os dez critérios e as doze técnicas de realismo com comparações nos dois modos ou justificativa de inaplicabilidade.
 
 ## Skills
-São 31, em `.claude/skills`. Em projetos completos comece pela `game-director`. Na etapa 3 execute `npm run skills:plan` e siga [as regras do plano](.claude/skills/game-director/references/stages.md). Registre justificativa, artefato e teste por especialidade e valide cada transição com `npm run stage -- start N`. Se não aparecerem, leia cada `SKILL.md` pertinente; `${CLAUDE_SKILL_DIR}` é a pasta da própria skill.
+São 35, em `.claude/skills`. Em projetos completos comece pela `game-director`. Na etapa 3 execute `npm run skills:plan` e siga [as regras do plano](.claude/skills/game-director/references/stages.md). Registre justificativa, artefato e teste por especialidade e valide cada transição com `npm run stage -- start N`. Se não aparecerem, leia cada `SKILL.md` pertinente; `${CLAUDE_SKILL_DIR}` é a pasta da própria skill.
 
 As skills deste projeto mandam em processo, direção de arte, luz, água, pessoas, peso, visual gate, gameplay e feel, HUD, áudio e QA/playtest. Em conflito com skills globais (`~/.claude/skills`), a skill do projeto sempre vence.
 
@@ -75,3 +77,5 @@ Para nuvens volumétricas e céus HDR use `cloud-atlas`. Para ciclos de clima e 
 Para movimentos de corpos humanos, gestos, locomoção e retargeting use `character-movements`. Confira o esqueleto de destino e valide contatos e transições com `realistic-humans`.
 
 Para vidro, tela rachada e quebra de garrafas em 3D use `glass`. Verifique a posição do impacto, os estilhaços e a leitura do HUD.
+
+Para objetivos, fases, medalhas, dificuldade e progresso salvo use `game-progression`. Para tempo de quadro, celular e níveis gráficos use `performance-mobile`. Opções, controle e acessibilidade ficam na `realistic-hud`.

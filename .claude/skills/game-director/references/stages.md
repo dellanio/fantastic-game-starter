@@ -37,13 +37,14 @@ Written by the script of `visual-gate`. An independent reviewer must examine the
 
 ## 8. `08-production.md`
 What was built against the design page, item by item; what was cut and why;
-errors in the console (none). Run the smoke of `playtest-qa` before calling the stage done. Feel, HUD and audio stay
+errors in the console (none). Levels, medals and saved progress follow `game-progression`: `npm run bots` passes.
+Graphics levels and frame time follow `performance-mobile`. Run the smoke of `playtest-qa` before calling the stage done. Feel, HUD and audio stay
 under `gameplay-feel`, `realistic-hud` and `game-audio`.
 
 ## 9. `09-playtest.md`
 The report of `playtest-qa`. For each person: machine, browser, where they stopped, what they did not understand, whether they tried again. Do not help while they
 play. Then what was changed. An agent that plays the game finds errors, not fun: it does not count as a person.
-Smoke, `npm run sim` and `npm run captura` run first. Do not measure or announce frames per second.
+Smoke, `npm run sim` and `npm run captura` run first. Quote a frame time only from `npm run perf` on a graphics card.
 
 ## 10. `10-release.md`
 - `npm run build`, and the build opened from a server, not from the development one.

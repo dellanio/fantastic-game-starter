@@ -1,6 +1,6 @@
 ---
 name: realistic-hud
-description: Builds a HUD, start, pause, game-over and settings screens, and desktop or touch controls that sit on a realistic 3D picture without looking like a different product. Use when adding menus, a HUD, pause, retry, volume, fullscreen, on-screen sticks or buttons, or when text is small, low-contrast, overlapping, or covering the play. Not for art direction of the 3D scene, audio files, or website chrome.
+description: Builds a HUD, start, pause, game-over and settings screens, accessibility options, key remapping, and desktop, touch or gamepad controls that sit on a realistic 3D picture without looking like a different product. Use when adding menus, a HUD, pause, retry, volume, graphics options, gamepad, reduced motion, subtitles, fullscreen, on-screen sticks or buttons, or when text is small, low-contrast, overlapping, or covering the play. Not for art direction of the 3D scene, audio files, or website chrome.
 ---
 
 # Realistic HUD
@@ -34,7 +34,10 @@ resource that runs out. Score, lore, key lists and logos wait on the pause or th
 | Start | the fantasy in one line, Play, Settings | a wall of keys |
 | Pause | Resume, Restart, Settings, and the keys or touch map | a frozen picture with no way out |
 | Game over | why it ended, Restart, and the time until retry from the GDD | a dead end that needs a reload |
-| Settings | volume, mute, and `?webgl` is not a setting: it is the address | options that change the approved look |
+| Settings | volume, mute, graphics level, controls, accessibility, each with its effect and a reset | change the approved look of High, or offer `?webgl`, which belongs to the address |
+| Result | what was reached, what was missing, the next step | restart on a stray key |
+
+For the full flow, settings, gamepad, accessibility and screen sizes read [references/menus.md](references/menus.md).
 
 Pause stops the simulation and the picture together. Resume continues from the same state. Restart builds a new state
 from the same seed rules as a first run. Escape or a named pause control opens pause; the same control resumes.
@@ -58,7 +61,9 @@ Touch: a stick or a pad of at least 44 px, on the side the thumbs rest, never ov
 
 - Start, play, pause, resume, fail, restart, without reloading.
 - `playtest-qa` smoke: type size, contrast, overlap, and the picture still changes under the HUD.
-- Desktop and a narrow window: nothing clipped, nothing overlapping.
+- Every screen at the sizes of [references/menus.md](references/menus.md): nothing clipped, nothing overlapping.
+- Start, pause and settings with only the keyboard, only touch and only a gamepad.
+- Each setting changes something, survives a reload and returns to its default.
 
 ## Do not
 
@@ -66,3 +71,7 @@ Touch: a stick or a pad of at least 44 px, on the side the thumbs rest, never ov
 - Put tutorial text over the first threat.
 - Use type under 14 px "because the scene is busy".
 - Hide a missing 3D read with arrows that never leave.
+
+## Sources
+
+Adapted from [roqueribeiro/criar-jogos](https://github.com/roqueribeiro/criar-jogos) (MIT): menu flow, anatomy of a setting and the list of screen sizes. The modules are original.

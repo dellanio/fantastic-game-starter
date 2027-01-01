@@ -129,4 +129,26 @@ window.drawNature = async (kind, seconds) => {
   renderer.render(nature, camera);
   await new Promise(requestAnimationFrame);
 };
+import { createQuality, warmUp } from '../../.claude/skills/performance-mobile/assets/quality.js';
+let lab;
+window.drawQuality = async (level) => {
+  if (!lab) {
+    const world = new THREE.Scene(), light = new THREE.DirectionalLight(0xffffff, 3);
+    light.position.set(3, 5, 2); light.castShadow = true; light.shadow.mapSize.set(4096, 4096);
+    Object.assign(light.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, far: 15 });
+    const plane = new THREE.Mesh(new THREE.PlaneGeometry(8, 8).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial());
+    plane.receiveShadow = true;
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.6), new THREE.MeshStandardMaterial({ color: 0x885533 }));
+    ball.position.y = 0.8; ball.castShadow = true;
+    const spark = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardNodeMaterial({ color: 0xff2200 }));
+    spark.visible = false; spark.position.x = 2;
+    world.add(light, new THREE.HemisphereLight(), plane, ball, spark);
+    await warmUp({ renderer, scene: world, camera });
+    lab = { world, light, spark, quality: createQuality({ lights: [light] }) };
+  }
+  lab.quality.set(level);
+  renderer.render(lab.world, camera);
+  await new Promise(requestAnimationFrame);
+  return { map: lab.light.shadow.map.width, hidden: !lab.spark.visible };
+};
 document.body.dataset.ready = '';
