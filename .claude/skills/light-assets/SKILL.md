@@ -93,4 +93,4 @@ text, and moving parts. Then run the game with an empty console on both backends
 
 Only assets whose licence allows it, and write down author and licence the day you download them. Poly Haven (CC0) and
 Microsoft Rocketbox (MIT) are free. Meshy, Tripo and Higgsfield are paid and optional: quote the price, wait for a yes,
-and always offer the free route.
+and always offer the free route. To create a missing model, use `object-modeling`.

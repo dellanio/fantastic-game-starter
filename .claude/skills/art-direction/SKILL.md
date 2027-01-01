@@ -12,8 +12,9 @@ The result is `docs/game/02-art-direction.md`.
 
 ## 1. Read the reference before thinking of technique
 
-Look at the full picture, then region by region at high zoom. With no image, ask for one or write down the
-description you were given and treat it as the reference. Never invent a detail and call it reference.
+Look at the full picture, then region by region at high zoom. With no image, ask for one. If the user has none,
+make it: `npm run referencia -- main-street "description" --views scene` uses Codex or agy when the machine has them (see `object-modeling`), and the user approves it.
+If that fails too, write down the description you were given and treat it as the reference. Never invent a detail and call it reference.
 
 1. What each thing physically is: material, how it was built, what it touches, its real size in metres.
 2. The light: where the sun is (from shadow direction and length), sky against sun strength, what is in shade.

@@ -23,6 +23,7 @@ List the characters, vehicles, props and effects visible in each scene. Generate
 - Where the prototype is, and that it will not be reused.
 
 ## 5. `05-assets.md`
+An object without a ready model follows `object-modeling`: approved picture, model, comparison.
 One row per `.glb`, in the columns already in the file. `npm run assets -- --plan` checks metadata. At stage 6 use `npm run assets -- --first-scene` and at stage 8 run `npm run assets` for all files. Match public model and audio paths and credits in CREDITS.md. Files without
 a clear licence are not in the table and not in the game. Sound files follow `game-audio`: CC0, `public/audio`, credits written.
 

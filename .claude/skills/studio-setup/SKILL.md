@@ -17,6 +17,8 @@ It prints one line per tool: `ok`, `MISSING` (required, with the command that fi
 Before `npm install` the packages show as missing; that is expected. Tell the user what is missing in
 plain words. Install project packages yourself; ask before installing anything on the system.
 
+`npm run referencia -- --check` lists the optional tools that make objects: Codex or agy for the reference picture, Blender, Meshy or Tripo for the model.
+
 When commands cannot run in this session, give the user the commands below and say what each tells them:
 
 | Command | What it answers |

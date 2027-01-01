@@ -19,6 +19,8 @@
     "sim": "node tools/sim.ts",
     "check": "npm run typecheck && npm test && npm run sim && npm run build && npm run test:graphics",
     "test:graphics": "node .claude/skills/playtest-qa/scripts/smoke.mjs && node tests/graphics/run.mjs",
+    "referencia": "node .claude/skills/object-modeling/scripts/reference.mjs",
+    "modelo": "node .claude/skills/object-modeling/scripts/compare.mjs",
     "assets": "node tools/kit/assets.mjs",
     "captura": "node tools/captura.mjs",
     "perf": "node .claude/skills/performance-mobile/scripts/measure.mjs",

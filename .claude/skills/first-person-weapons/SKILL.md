@@ -21,6 +21,7 @@ Fix in this order. A later step does not hide an earlier one.
 ## Model
 
 Look for a licensed model first with `light-assets` and the sources in the project rules. Invented maker, no real brand or engraving.
+Nothing fits? Start with a picture: `object-modeling` makes the four-view reference, with the moving parts described, then the model is built and compared with it.
 Start from 20 to 45 thousand triangles and 2048 textures for what fills the screen, then measure. Keep hammer, cylinder,
 trigger, slide or lever, magazine and each loose cartridge as named parts with the pivot in the right place, plus an empty
 called `muzzle`. Real size in metres. Model bevels: a sharp edge catches no light. Hands and sleeves come as one rigged mesh with

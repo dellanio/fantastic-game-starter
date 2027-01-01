@@ -62,7 +62,7 @@ bottle.update(hitTime == null ? -1 : simulationSeconds - hitTime);
 // On removal call bottle.dispose().
 ```
 
-Select beer, soda or whiskey. Use metres, upright local Y and a support plane at local zero. Precompute during loading for staged impacts. For aimed hits convert the hit point and incoming direction into bottle space, use atan2(x,z) and local y, then prepare the matching fracture in a worker or choose a cached variant. The example computes one pattern at construction. Negative time restores the intact mesh. Disable its collider once on impact and route audio via game-audio.
+Select beer, soda or whiskey. For another shape, get an approved picture with `object-modeling` and trace its profile. Use metres, upright local Y and a support plane at local zero. Precompute during loading for staged impacts. For aimed hits convert the hit point and incoming direction into bottle space, use atan2(x,z) and local y, then prepare the matching fracture in a worker or choose a cached variant. The example computes one pattern at construction. Negative time restores the intact mesh. Disable its collider once on impact and route audio via game-audio.
 
 Light with an environment and a readable background. Check transmission against overlapping glass and reduce it on tight budgets. The adapter batches shards into one mesh, rotates normals and stops pieces at the floor. It approximates ballistic motion without wall or shard collisions. For interactive debris use the host physics system for large pieces. Stop updates after settling, cap simultaneous breaks and recycle or dispose.
 

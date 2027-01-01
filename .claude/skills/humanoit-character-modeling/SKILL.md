@@ -5,7 +5,7 @@ description: Model one custom person - hero, villain or specific NPC with a chos
 
 # Model human characters with Humanoit
 
-Read the GDD, visual references and game camera. Decide on the silhouette, clothing, camera distance and required motions before editing. Use `realistic-humans` for in-game review, Rocketbox characters and crowds.
+Read the GDD, visual references and game camera. Decide on the silhouette, clothing, camera distance and required motions before editing. Without a picture of this person, make one first: `npm run referencia -- sheriff "description" --views character` gives front, side, back and face (see `object-modeling`). Get a yes before sculpting. Do not use the likeness of a real person without permission. Use `realistic-humans` for in-game review, Rocketbox characters and crowds.
 
 ## Author the character
 

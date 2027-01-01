@@ -108,6 +108,13 @@
     ["A arma na mão do jogador aparece torta e fora do lugar na tela.", "first-person-weapons"],
     ["Quero que a pistola fique firme nas mãos quando olho pela câmera do personagem.", "first-person-weapons"]
   ],
+  "objects": [
+    ["Preciso de uma carroça velha para colocar na rua da cidade.", "object-modeling"],
+    ["Quero criar os móveis do saloon a partir de uma imagem.", "object-modeling"],
+    ["Os objetos da loja são só blocos sem detalhe nenhum.", "object-modeling"],
+    ["Transforme esta foto em um modelo 3D para o jogo.", "object-modeling"],
+    ["Make a wooden cart for the market scene.", "object-modeling"]
+  ],
   "none": [
     "Corrija a ortografia do título",
     "Uma frase no cartaz",
