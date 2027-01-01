@@ -39,3 +39,15 @@ The glTF loader sets colour spaces and UV conventions. For replacement maps on g
 - Change uniform values per frame. Mark a material for recompilation only when its graph changes. Dispose replaced materials when no other mesh needs them. Dispose shared maps at the owner's teardown.
 
 Use a fixed camera, sun and exposure to compare roughness, grazing reflection and shadow detail. Inspect both backends with `npm run check` and a paired capture.
+
+## Stop unrelated surfaces reading as plastic
+
+Build a reference strip under the game's environment and a moving grazing light. Treat the following as starting hypotheses, then match approved references at actual world scale.
+
+| Surface | Metalness | Roughness starting range | Evidence |
+| --- | --- | --- | --- |
+| Bare steel | 1 | 0.2 to 0.55 | Environment details move across scratches |
+| Dry stone | 0 | 0.65 to 0.95 | Broad highlight and grain at grazing angles |
+| Leather | 0 | 0.35 to 0.7 | Soft creases, polished contact areas |
+
+Use sRGB for base colour and linear data for normal, roughness and metalness. Keep paint, rust and wet films dielectric. Mask exposed metal separately. Place wear at real contacts, avoid uniform edge noise. Match texel density, verify tangent orientation and inspect mip shimmer in motion. Compare dry and wet samples without changing exposure.

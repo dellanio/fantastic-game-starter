@@ -83,3 +83,9 @@ scene is too heavy; go back to assets.
 - Same view with `?webgl`: same picture, no error.
 
 More: [references/skies-and-extras.md](references/skies-and-extras.md): choosing a sky, evenings, ambient occlusion, fog, antialiasing.
+
+## Atmospheric perspective
+
+Choose near, middle and distant landmarks. Match horizon radiance to the sky and weather. Cool blue-grey is a daylight option, not a universal tint. In linear HDR use positive view distance d, clear foreground distance d0 and transmittance T = exp(-density * max(d - d0, 0)). Mix horizon radiance toward scene colour with weight T. Contrast and chroma should naturally approach the horizon. Calibrate density with -log(targetT)/(d - d0) at a distant landmark.
+
+Use the existing fog or scattering pass once. Keep UI outside it. Compare the same composition with and without haze. Check that near enemies remain readable and the skyline separates from mid-ground buildings. Distance haze alone cannot pass volumetricFog.

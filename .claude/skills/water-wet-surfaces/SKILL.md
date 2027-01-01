@@ -82,3 +82,9 @@ Still ponds, wet car paint, drops and glass, rain in the air: [references/other-
 - Squint: the damp area and the puddle are two different tones.
 - Compare the mirror off and on at the same camera. Ask before disabling it in the game.
 - Open with `?webgl`: same picture, no error.
+
+## Verify a real reflection
+
+Identify a building edge, sky gap and moving plant across the waterline. Use one reflected camera per dominant plane with the receiver excluded, a clip plane and no recursive capture. Map the render target by projected coordinates. Distort those coordinates using the same wave normals and time as realistic-water. Attenuate distortion near invalid borders and foreground discontinuities. Gate intensity by Fresnel, wetness and roughness. Keep the sky contribution single.
+
+Pan past a landmark until it leaves the main camera but stays in the mirror frustum. Confirm it still reflects. Freeze wave phase and check alignment, then restart waves and watch the reflected plant. Reject inverted edges, stale frames and reflections crossing dry banks. Record extra passes and cost.

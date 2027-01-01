@@ -96,3 +96,7 @@ Raising a score without a new capture is not a fix. Bloom, fog and darkness that
 ## Sources
 
 Adapted from [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) (MIT): the 0 to 3 scale, ten categories and thresholds.
+
+## Weather and lens review
+
+When applicable, replay the same route from open street to shelter and back. Compare foreground threats, intermediate facades and skyline. Check moving canopy occlusion, distinct stone/leather/steel, mirrored landmarks under waves, dry interiors and eye focus across cuts. Inspect rain against bright and dark backgrounds. Record atmospheric perspective and DOF as supplementary observations. Do not change the twelve keys, require cinematic blur in gameplay or count distance haze as volumetric scattering.

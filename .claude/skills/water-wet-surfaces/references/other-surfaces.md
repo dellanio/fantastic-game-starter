@@ -24,8 +24,7 @@ different directions, with strength under 0.05. Refraction needs a copy of the f
 
 ## Rain in the air
 
-Instanced thin quads, 0.5 to 1 m long, falling at 8 to 9 m/s in a box that follows the camera, additive, opacity under 0.15. One
-draw. Rings in puddles are a flipbook or two animated circles in the normal, only within 15 m.
+Use realistic-rain for world-anchored precipitation, shelter tests and masked impact rings. Keep the wet surface independent of airborne drops so it persists after rain ends.
 
 ## After the rain, late afternoon
 

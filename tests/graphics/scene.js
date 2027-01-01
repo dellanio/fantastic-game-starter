@@ -11,6 +11,7 @@ import { makeRim } from '../../.claude/skills/threejs-shaders/assets/rim.js';
 import { lightEnvironment } from '../../.claude/skills/threejs-lighting/assets/environment.js';
 import { makePicture } from '../../.claude/skills/threejs-postprocessing/assets/picture.js';
 
+import { createRain } from '../../.claude/skills/realistic-rain/assets/rain.js';
 import { createFire } from '../../.claude/skills/realistic-fire/assets/fire.js';
 import { createMeadow } from '../../.claude/skills/realistic-vegetation/assets/meadow.js';
 import { riverWaves } from '../../.claude/skills/realistic-water/assets/waves.js';
@@ -81,6 +82,9 @@ window.drawExamples = async (wetness, power) => {
 
 const nature = new THREE.Scene();
 nature.background = new THREE.Color(0x182535);
+const rain = createRain({ width: 8, top: 5, puddleAt: x => x < 0, surfaceAt: x => x > 1 ? 1.2 : 0 });
+rain.group.position.z = 3;
+nature.add(rain.group);
 const flame = createFire();
 flame.mesh.scale.setScalar(2);
 const grass = createMeadow();
@@ -91,6 +95,8 @@ const key = new THREE.DirectionalLight(0xfff3de, 3);
 key.position.set(2, 3, 1);
 nature.add(key, new THREE.HemisphereLight(), flame.mesh, grass.mesh, river);
 window.drawNature = async (kind, seconds) => {
+  rain.group.visible = kind === 'rain';
+  if (rain.group.visible) rain.update(seconds);
   flame.mesh.visible = kind === 'fire';
   grass.mesh.visible = kind === 'grass';
   river.visible = kind === 'water';

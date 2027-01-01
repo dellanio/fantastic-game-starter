@@ -18,3 +18,9 @@ Start with uniform low density and a shadow-casting spotlight. Set scatteringNod
 ## Verify
 
 Capture the same view with scattering disabled and enabled in both modes. Move a blocker through the beam and cross the volume boundary. Check occlusion behind a wall, stable density during camera motion, readable hazards and transitions at the boundary. Reject leaking shafts or visible stepping. Record the moving blocker sequence alongside volumetricFog.
+
+## Sun through a canopy
+
+Trace the sun vector through actual holes in the leaf cards. Match their shadow alpha cutoff to the visible canopy. For each view-ray sample use light visibility from a compatible shadow map, the light colour, scattering density and a phase function. Integrate front to back with transmittance exp(-extinction * stepLength), ending at opaque depth. Keep density independent of step count. Test support for the directional light on the installed renderer before promising sunlight. If unsupported, document a bounded approximation and its limitations.
+
+Sweep a branch across the sun. The shadowed region must interrupt the beam and the beam must fade through mist without painting stripes on the sky or HUD. Compare a clear day and a rainy day from one locked exposure.

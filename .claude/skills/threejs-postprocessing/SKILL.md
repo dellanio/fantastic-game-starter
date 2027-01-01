@@ -45,3 +45,19 @@ const pipeline = new RenderPipeline(renderer, hdr.rgb.add(glow.rgb));
 - Configure MSAA when creating the renderer. For a temporal technique, check the node's jitter and sample requirements before enabling it. Test camera cuts and history resets.
 
 Update uniforms for parameter changes. If replacing the output graph, assign `pipeline.outputNode` and set `pipeline.needsUpdate = true`. Dispose abandoned resources. Verify both backends with `npm run check` in the starter.
+
+## Cinematic eye focus
+
+Reserve shallow depth of field for approved portraits, inspections and cinematics. Keep aiming, hazards, reticles and text sharp. For a perspective camera update world matrices, get the eye midpoint in world space and transform it by camera.matrixWorldInverse. The positive focus distance is minus its camera-space Z, not Euclidean range. Hold focus on invalid targets and reset tracking at cuts.
+
+In r188 import dof from three/addons/tsl/display/DepthOfFieldNode.js and uniform from three/tsl. In the existing world pass, before output conversion:
+
+```js
+const focus = uniform(3);
+const portrait = dof(world.getTextureNode('output'), world.getViewZNode(), focus, 1.5, 0.6);
+// After updating camera and eye transforms each frame:
+const depth = -eyeWorld.clone().applyMatrix4(camera.matrixWorldInverse).z;
+if (depth > camera.near && depth < camera.far) focus.value = depth;
+```
+
+Feed portrait into the existing output graph for this shot. The last two inputs control the transition distance in scene units and bokeh scale, not physical lens millimetres or f-stops. Compare eyes, hair edges, foreground hats, glass and rain against the sharp frame. Reject halos and focus hunting. Restore sharp rendering on gameplay return.

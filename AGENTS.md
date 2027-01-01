@@ -19,3 +19,5 @@ Para auditoria de qualidade visual por fase ou atlas, use `game-art-audit` e ent
 Antes de auditar, identificar a arquitetura com `npm run skills:architecture`, ler o perfil e verificar o backend ativo. As recomendações WebGPU/TSL deste starter dependem da arquitetura e das restrições do jogo alvo.
 
 Para fogo e brasas use `realistic-fire`, para rios e ondas use `realistic-water` e para vegetação use `realistic-vegetation`. Confira a câmera de jogo e o movimento em cada backend exigido.
+
+Para chuva use `realistic-rain` e `water-wet-surfaces`. Verifique oclusão por telhados, impactos e leitura do HUD no jogo.
