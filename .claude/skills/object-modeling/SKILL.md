@@ -10,6 +10,9 @@ and it is what the finished model is compared with. Other skills that create thi
 
 Skip the picture when a generic piece is enough: a plain crate, a loose stone, anything ready in the catalogue that nobody will look at twice.
 
+`npm run referencia` and `npm run modelo` exist in the starter. In any other project run the same scripts from the root of the game:
+`node "${CLAUDE_SKILL_DIR}/scripts/reference.mjs"` and `node "${CLAUDE_SKILL_DIR}/scripts/compare.mjs"`, with the same arguments. Step 5 then follows the tools and lists of that project.
+
 ## 1. What this machine has
 
 ```bash

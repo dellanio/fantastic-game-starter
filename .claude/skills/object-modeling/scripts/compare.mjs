@@ -2,13 +2,18 @@
 // Puts the model beside its reference, view by view:  node compare.mjs source/barrel.glb barrel [--out sheet.png]
 // The percentages say where to look. They never approve a model: generated pictures are not exact drawings.
 import { spawnSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import sharp from 'sharp';
 import { FOLDER, findBlender } from './reference.mjs';
+
+// As a global plugin this file lives away from the game: then sharp comes from the game's own packages.
+const sharp = await import('sharp').then((m) => m.default).catch(() => {
+  try { return createRequire(join(process.cwd(), 'package.json'))('sharp'); } catch { return null; }
+});
 
 export const VIEWS = ['front', 'left', 'back', 'top'];
 const CELL = 560, GRID = 96;
@@ -55,6 +60,7 @@ async function main() {
   if (!existsSync(record)) throw new Error(`There is no reference called ${name}. Make it first with reference.mjs`);
   const reference = JSON.parse(readFileSync(record, 'utf8'));
   if (!reference.approved) throw new Error('The user has not approved this reference yet');
+  if (!sharp) throw new Error('This project has no sharp package. Run: npm install --save-dev sharp');
   const blender = findBlender();
   if (!blender) throw new Error('Blender was not found. Install it or set BLENDER to its executable');
   const dir = mkdtempSync(join(tmpdir(), 'views-'));

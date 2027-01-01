@@ -2,7 +2,7 @@
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import sharp from 'sharp';
@@ -68,4 +68,13 @@ test('the outline ignores position and scale and notices a different shape', asy
   assert.equal(await overlap(a, await shape('')), null);
   const sheet = join(dir, 'sheet.png'); writeFileSync(sheet, await shape('<rect x="450" y="450" width="100" height="200" fill="#000"/>', 800, 800));
   const four = await cells(sheet); assert.equal(await overlap(four[0], a), null); assert.ok(Math.abs((await overlap(four[3], a)).reference - 0.5) < 0.02);
+});
+
+test('as a global plugin, away from the game, it starts and says which package is missing', () => {
+  const plugin = join(dir, 'plugin'), game = join(dir, 'game'); cpSync(SCRIPTS, plugin, { recursive: true }); mkdirSync(join(game, FOLDER), { recursive: true });
+  writeFileSync(join(game, FOLDER, 'cart.json'), JSON.stringify({ file: 'cart.png', views: 'object', size: '', origin: 'given by the user', approved: true })); writeFileSync(join(game, 'cart.glb'), 'x');
+  const compare = () => spawnSync(process.execPath, [join(plugin, 'compare.mjs'), 'cart.glb', 'cart'], { cwd: game, encoding: 'utf8', env: { ...process.env, PATH: dir, Path: dir, PROGRAMFILES: dir, BLENDER: '' } }).stderr;
+  assert.match(compare(), /npm install --save-dev sharp/);
+  mkdirSync(join(game, 'node_modules/sharp'), { recursive: true }); writeFileSync(join(game, 'node_modules/sharp/index.js'), 'module.exports = () => {}');
+  assert.doesNotMatch(compare(), /sharp/);
 });
