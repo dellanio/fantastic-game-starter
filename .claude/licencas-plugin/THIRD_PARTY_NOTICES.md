@@ -5,6 +5,13 @@ The adapted text was rewritten; the licences of the originals still apply to wha
 
 | Source | Author | Licence | Commit | Used in |
 | --- | --- | --- | --- | --- |
+| [SUDARSHANCHAUDHARI/ThreeJSCrackedScreen](https://github.com/SUDARSHANCHAUDHARI/ThreeJSCrackedScreen) | Copyright (c) 2026 Sudarshan Kishor Chaudhari (SudarshanTechLabs) | MIT | 01991eb2e294ee710c198fc0081e6b4c84eddf3e | glass (crack geometry and seeded generator) |
+| [StarKnightt/glass-break](https://github.com/StarKnightt/glass-break) | Copyright (c) 2026 StarKnightt | MIT | 14a6c3a01c3e869b6aa7eccd34e850e2e975b42a | glass (bottle profiles, sampling and fracture kernel) |
+| [IanCadle/Ultra-Water](https://github.com/IanCadle/Ultra-Water) | Copyright (c) 2026 Humpalumps | MIT | 30ea65ecb0a66b137aa200d099965634bdd84d51 | realistic-water (water modules, fullscreen, floaterShadow and TSL adaptation) |
+| [maxliebscher/FireyJS](https://github.com/maxliebscher/FireyJS) | Copyright (c) 2026 Max Liebscher and FireyJS contributors | MIT | 0.2.0 runtime | realistic-fire (single emitter and dependencies) |
+| [maxliebscher/AllWeatherJS](https://github.com/maxliebscher/AllWeatherJS) | Copyright (c) 2026 Max Liebscher and AllWeatherJS contributors | MIT | bca2e117d276cdf463dfffa5fab5d84a6aaf4c1d | dynamic-weather (0.3.0 source and cloud forms) |
+| [Michalogene/cloud-atlas](https://github.com/Michalogene/cloud-atlas) | Copyright (c) 2026 Cloud Atlas Contributors | MIT | e0efbc899cf996c4cdf45708d9039d5cec9cf498 | cloud-atlas (2.0.0 engine, shaders, weather, recipes and export) |
+| [Ajian-Motion/ajian-motion](https://github.com/Ajian-Motion/ajian-motion) | Copyright (c) 2026 Ajian Motion contributors | MIT | f2fcfedcf6abe4a17a82ee0635134a606dac328e | character-movements (authoring workflow and portable skeleton, no character) |
 | [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) | Copyright (c) 2026 Majid Manzarpour | MIT | def2d5b | game-director (phase order, evidence rules), visual-gate (score scale, ten-category structure, thresholds) |
 | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors | Apache-2.0 | 2edd54a | one-page-gdd (question-first brief, keep and kill signals), game-director (throwaway prototype) |
 | [scottstts/Threejs-Awesome-Graphics-Agent-Skills](https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills) | Copyright (c) 2026 Scott Sun | MIT | 9384ecd | art-direction (reference decoding order, element table) |

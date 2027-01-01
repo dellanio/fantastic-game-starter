@@ -11,9 +11,9 @@ export function createMeadow({ count = 2900, seed = 42, size = 4, height = () =>
   const phases = new Float32Array(count);
   geo.setAttribute('gustPhase', new InstancedBufferAttribute(phases, 1));
   const mat = new MeshStandardNodeMaterial({ side: DoubleSide, roughness: 0.86 });
-  const clock = uniform(0);
+  const clock = uniform(0), breeze = uniform(1);
   const bend = sin(clock.mul(2).add(attribute('gustPhase', 'float'))).mul(0.07).add(0.08);
-  mat.positionNode = positionLocal.add(vec3(bend.mul(positionLocal.y.pow(2)), 0, 0));
+  mat.positionNode = positionLocal.add(vec3(bend.mul(breeze).mul(positionLocal.y.pow(2)), 0, 0));
   const mesh = new InstancedMesh(geo, mat, count);
   const transform = new Object3D();
   let n = 0;
@@ -30,7 +30,7 @@ export function createMeadow({ count = 2900, seed = 42, size = 4, height = () =>
   }
   mesh.count = n;
   mesh.computeBoundingSphere();
-  mesh.boundingSphere.radius += 0.16;
-  return { mesh, update(seconds) { clock.value = seconds; },
+  mesh.boundingSphere.radius += 0.5;
+  return { mesh, update(seconds, strength = 1) { clock.value = seconds; breeze.value = strength; },
     dispose() { mesh.removeFromParent(); mesh.dispose(); geo.dispose(); mat.dispose(); } };
 }

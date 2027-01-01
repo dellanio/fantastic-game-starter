@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 
 export const SKILLS = [
-  'realistic-rain', 'realistic-fire', 'realistic-vegetation', 'realistic-skin', 'ambient-occlusion', 'volumetric-atmosphere', 'realistic-water',
+  'glass', 'character-movements', 'cloud-atlas', 'dynamic-weather', 'realistic-rain', 'realistic-fire', 'realistic-vegetation', 'realistic-skin', 'ambient-occlusion', 'volumetric-atmosphere', 'realistic-water',
   'game-director', 'studio-setup', 'one-page-gdd', 'art-direction',
   'light-assets', 'realistic-humans', 'humanoit-character-modeling',
   'water-wet-surfaces', 'lighting-final-image', 'visual-gate', 'game-art-audit',

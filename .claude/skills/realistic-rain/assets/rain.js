@@ -30,7 +30,7 @@ export function createRain({ seed = 21, width = 12, top = 7, wind = 0.9,
     return { mesh, drops };
   });
   const rings = batch(new RingGeometry(0.89, 1, 16), 128, 0.32);
-  function update(seconds, intensity = 1) {
+  function update(seconds, intensity = 1, drift = wind) {
     let hits = 0;
     for (const { mesh, drops } of layers) {
       let visible = 0;
@@ -51,11 +51,11 @@ export function createRain({ seed = 21, width = 12, top = 7, wind = 0.9,
         const remaining = travel - age;
         const len = Math.min(d.length, age * d.speed);
         const y = d.floor + remaining * d.speed;
-        const x = d.x - wind * remaining;
-        if (surfaceAt(x,d.z) > y || surfaceAt(x - wind * len / d.speed,d.z) > y + len) continue;
-        pose.position.set(x - wind * len / (2 * d.speed), y + len / 2, d.z);
-        pose.rotation.set(0, 0, Math.atan2(wind, d.speed));
-        pose.scale.set(0.016, len * Math.hypot(1, wind / d.speed), 1);
+        const x = d.x - drift * remaining;
+        if (surfaceAt(x,d.z) > y || surfaceAt(x - drift * len / d.speed,d.z) > y + len) continue;
+        pose.position.set(x - drift * len / (2 * d.speed), y + len / 2, d.z);
+        pose.rotation.set(0, 0, Math.atan2(drift, d.speed));
+        pose.scale.set(0.016, len * Math.hypot(1, drift / d.speed), 1);
         pose.updateMatrix();
         mesh.setMatrixAt(visible++, pose.matrix);
       }

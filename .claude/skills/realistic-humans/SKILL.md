@@ -79,3 +79,5 @@ Behaviour that sells it: people slow down before they turn, keep about 0.6 m fro
 
 Adapted from [MengTo/Skills](https://github.com/MengTo/Skills) (MIT): what carries realism in a character, contact checks.
 Adapted from [ch-bas/rocketbox-threejs](https://github.com/ch-bas/rocketbox-threejs) (MIT): file levels, skeleton and clip conventions. `crowd.js` is original.
+
+For body animation, locomotion or hand gestures use character-movements. Validate rest pose and contact on the final rig before baking clips.

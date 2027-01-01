@@ -21,3 +21,5 @@ If the session already has the Humanoit MCP, follow the [pairing guide](https://
 2. Check metre scale, +Z facing, planted feet, rig, clips, PBR materials and which clothing and hair actually exported. Consult the [materials guide](https://github.com/azakhary/humanoit/blob/main/docs/game-engines.md) for skin, eyes and hair. Adjust in Blender if needed. Export without Draco.
 3. Pack with `node tools/kit/pack.mjs source/character.glb public/models/character.glb` and run `npm run assets`. Load the packed model with the game loader and check the materials and clips. Run `npm run peso` after the build to report asset size.
 4. Review a still pose and movement at game distance in WebGPU and WebGL 2. Check foot contact, joint deformation and hair or clothing intersections. Before using the model in a crowd, verify the mesh and clip requirements in `realistic-humans`.
+
+For body animation, locomotion or hand gestures use character-movements. Validate rest pose and contact on the final rig before baking clips.

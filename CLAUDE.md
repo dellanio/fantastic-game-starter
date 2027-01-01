@@ -42,7 +42,7 @@ Use `sound-sources` para busca, seleção, criação de efeitos e sincronizaçã
 Na cena do M1, consulte `realistic-skin`, `ambient-occlusion`, `volumetric-atmosphere`, `realistic-water`. A visual-gate exige os dez critérios e as doze técnicas de realismo com comparações nos dois modos ou justificativa de inaplicabilidade.
 
 ## Skills
-São 29, em `.claude/skills`. Em projetos completos comece pela `game-director`. Na etapa 3 execute `npm run skills:plan` e siga [as regras do plano](.claude/skills/game-director/references/stages.md). Registre justificativa, artefato e teste por especialidade e valide cada transição com `npm run stage -- start N`. Se não aparecerem, leia cada `SKILL.md` pertinente; `${CLAUDE_SKILL_DIR}` é a pasta da própria skill.
+São 31, em `.claude/skills`. Em projetos completos comece pela `game-director`. Na etapa 3 execute `npm run skills:plan` e siga [as regras do plano](.claude/skills/game-director/references/stages.md). Registre justificativa, artefato e teste por especialidade e valide cada transição com `npm run stage -- start N`. Se não aparecerem, leia cada `SKILL.md` pertinente; `${CLAUDE_SKILL_DIR}` é a pasta da própria skill.
 
 As skills deste projeto mandam em processo, direção de arte, luz, água, pessoas, peso, visual gate, gameplay e feel, HUD, áudio e QA/playtest. Em conflito com skills globais (`~/.claude/skills`), a skill do projeto sempre vence.
 
@@ -69,3 +69,9 @@ Antes de auditar, identificar a arquitetura com `npm run skills:architecture`, l
 Para fogo e brasas use `realistic-fire`, para rios e ondas use `realistic-water` e para vegetação use `realistic-vegetation`. Confira a câmera de jogo e o movimento em cada backend exigido.
 
 Para chuva use `realistic-rain` e `water-wet-surfaces`. Verifique oclusão por telhados, impactos e leitura do HUD no jogo.
+
+Para nuvens volumétricas e céus HDR use `cloud-atlas`. Para ciclos de clima e sincronização entre chuva, vento, iluminação, superfícies e trovões use `dynamic-weather`.
+
+Para movimentos de corpos humanos, gestos, locomoção e retargeting use `character-movements`. Confira o esqueleto de destino e valide contatos e transições com `realistic-humans`.
+
+Para vidro, tela rachada e quebra de garrafas em 3D use `glass`. Verifique a posição do impacto, os estilhaços e a leitura do HUD.

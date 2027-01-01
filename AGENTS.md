@@ -21,3 +21,9 @@ Antes de auditar, identificar a arquitetura com `npm run skills:architecture`, l
 Para fogo e brasas use `realistic-fire`, para rios e ondas use `realistic-water` e para vegetação use `realistic-vegetation`. Confira a câmera de jogo e o movimento em cada backend exigido.
 
 Para chuva use `realistic-rain` e `water-wet-surfaces`. Verifique oclusão por telhados, impactos e leitura do HUD no jogo.
+
+Para nuvens volumétricas e céus HDR use `cloud-atlas`. Para ciclos de clima e sincronização entre chuva, vento, iluminação, superfícies e trovões use `dynamic-weather`.
+
+Para movimentos de corpos humanos, gestos, locomoção e retargeting use `character-movements`. Confira o esqueleto de destino e valide contatos e transições com `realistic-humans`.
+
+Para vidro, tela rachada e quebra de garrafas em 3D use `glass`. Verifique a posição do impacto, os estilhaços e a leitura do HUD.

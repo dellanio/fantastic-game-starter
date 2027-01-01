@@ -11,14 +11,20 @@ import { TECHNIQUES } from '../.claude/skills/visual-gate/scripts/techniques.mjs
 
 test('task routing keeps unrelated work outside the graphics pipeline', () => {
   for (const [task, skill] of [
-    ['Garoa e chuva', 'realistic-rain'], ['rain', 'realistic-rain'], ['PBR', 'threejs-materials'],
+    ['AllWeatherJS', 'dynamic-weather'], ['nuvens volumétricas','cloud-atlas'], ['cloud-atlas','cloud-atlas'],
+    ['character-movements','character-movements'], ['movimentos de personagens','character-movements'],
+    ['Clima dinâmico', 'dynamic-weather'], ['Garoa e chuva', 'realistic-rain'], ['rain', 'realistic-rain'], ['PBR', 'threejs-materials'],
     ['Perspectiva atmosférica', 'lighting-final-image'], ['reflexos planares', 'water-wet-surfaces'],
     ['DOF cinematográfico', 'threejs-postprocessing'], ['feixes de luz', 'volumetric-atmosphere']
   ]) assert.ok(selectTask(task).includes(skill), task);
   assert.ok(!selectTask('terrain').includes('realistic-rain'));
+  for (const task of ['ThreeJSCrackedScreen', 'glass-break', 'Quebrar garrafas', 'Tela trincada', 'Vidro']) assert.ok(selectTask(task).includes('glass'));
+  assert.ok(!selectTask('grass').includes('glass'));
+  assert.ok(selectTask('FireyJS').includes('realistic-fire'));
   assert.ok(selectTask('Fogo na rua').includes('realistic-fire'));
   assert.ok(!selectTask('Fogo').includes('volumetric-atmosphere'));
   assert.ok(selectTask('Vegetação e grama').includes('realistic-vegetation'));
+  assert.ok(selectTask('UltraWater JONSWAP').includes('realistic-water'));
   assert.ok(selectTask('Cachoeira').includes('realistic-water'));
   assert.ok(selectTask('A água está opaca').includes('realistic-water'));
   assert.ok(selectTask('O protagonista parece de cera').includes('realistic-skin'));
@@ -50,7 +56,7 @@ test('the director requires a design-based plan and rejects obsolete or unsuppor
   assert.equal(run('plan').status, 0);
   const path = join(folder, 'skills-plan.json');
   const plan = JSON.parse(readFileSync(path, 'utf8'));
-  assert.equal(Object.keys(plan.skills).length, 29);
+  assert.equal(Object.keys(plan.skills).length, 33);
   assert.equal(plan.skills['game-audio'].use, false);
   assert.equal(plan.skills['realistic-water'].required, true);
   assert.equal(plan.skills['volumetric-atmosphere'].use, false);

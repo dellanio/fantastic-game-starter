@@ -12,9 +12,9 @@ import { lightEnvironment } from '../../.claude/skills/threejs-lighting/assets/e
 import { makePicture } from '../../.claude/skills/threejs-postprocessing/assets/picture.js';
 
 import { createRain } from '../../.claude/skills/realistic-rain/assets/rain.js';
-import { createFire } from '../../.claude/skills/realistic-fire/assets/fire.js';
+import { createFire } from '../../.claude/skills/realistic-fire/assets/fireyjs/fire.js';
 import { createMeadow } from '../../.claude/skills/realistic-vegetation/assets/meadow.js';
-import { riverWaves } from '../../.claude/skills/realistic-water/assets/waves.js';
+import { ultraWater } from '../../.claude/skills/realistic-water/assets/ultra-water.js';
 
 const renderer = await createRenderer(document.querySelector('#view'));
 renderer.setSize(innerWidth, innerHeight);
@@ -80,27 +80,50 @@ window.drawExamples = async (wetness, power) => {
   await new Promise(requestAnimationFrame);
 };
 
+import { breakableBottle } from '../../.claude/skills/glass/assets/bottle.js';
+import { crackedScreen } from '../../.claude/skills/glass/assets/screen.js';
+const bottle = breakableBottle();
+bottle.group.scale.setScalar(7);
+const source = document.createElement('canvas');
+const target = document.createElement('canvas');
+source.width = target.width = 512;
+source.height = target.height = 512;
+const ctx = source.getContext('2d');
+for (let i=0; i<16; i++) {
+  ctx.fillStyle = i%2 ? '#345780' : '#b0ccdf';
+  ctx.fillRect(i*32,0,32,512);
+}
+const sheet = new THREE.CanvasTexture(target);
+const pane = new THREE.Mesh(new THREE.PlaneGeometry(4,3), new THREE.MeshBasicMaterial({map:sheet}));
+pane.position.y = .65;
 const nature = new THREE.Scene();
 nature.background = new THREE.Color(0x182535);
 const rain = createRain({ width: 8, top: 5, puddleAt: x => x < 0, surfaceAt: x => x > 1 ? 1.2 : 0 });
 rain.group.position.z = 3;
 nature.add(rain.group);
-const flame = createFire();
-flame.mesh.scale.setScalar(2);
+const flame = await createFire({renderer, preset: 'campfire', seed: 43});
+flame.object.scale.setScalar(1.3);
 const grass = createMeadow();
 const river = new THREE.Mesh(new THREE.PlaneGeometry(6, 5, 80, 70).rotateX(-Math.PI/2),
   new THREE.MeshStandardNodeMaterial({ color: 0x176699, roughness: 0.24 }));
-const waves = riverWaves(river.material);
+const waves = ultraWater(river.material);
 const key = new THREE.DirectionalLight(0xfff3de, 3);
 key.position.set(2, 3, 1);
-nature.add(key, new THREE.HemisphereLight(), flame.mesh, grass.mesh, river);
+nature.add(bottle.group, pane, key, new THREE.HemisphereLight(), flame.object, grass.mesh, river);
 window.drawNature = async (kind, seconds) => {
+  bottle.group.visible = kind === 'bottle';
+  if (bottle.group.visible) bottle.update((seconds-.3)*.22);
+  pane.visible = kind === 'cracks';
+  if (pane.visible) {
+    crackedScreen(512,512, seconds < 1 ? [] : [{u:.4,v:.5,seed:12}])(target.getContext('2d'),source);
+    sheet.needsUpdate = true;
+  }
   rain.group.visible = kind === 'rain';
   if (rain.group.visible) rain.update(seconds);
-  flame.mesh.visible = kind === 'fire';
+  flame.object.visible = kind === 'fire';
   grass.mesh.visible = kind === 'grass';
   river.visible = kind === 'water';
-  flame.update(camera, seconds);
+  if (flame.object.visible) flame.update(seconds);
   grass.update(seconds);
   waves.update(seconds);
   renderer.render(nature, camera);
