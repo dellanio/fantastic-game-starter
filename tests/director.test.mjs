@@ -10,6 +10,10 @@ import { review } from '../.claude/skills/game-director/scripts/review.mjs';
 import { TECHNIQUES } from '../.claude/skills/visual-gate/scripts/techniques.mjs';
 
 test('task routing keeps unrelated work outside the graphics pipeline', () => {
+  assert.ok(selectTask('Fogo na rua').includes('realistic-fire'));
+  assert.ok(!selectTask('Fogo').includes('volumetric-atmosphere'));
+  assert.ok(selectTask('Vegetação e grama').includes('realistic-vegetation'));
+  assert.ok(selectTask('Cachoeira').includes('realistic-water'));
   assert.ok(selectTask('A água está opaca').includes('realistic-water'));
   assert.ok(selectTask('O protagonista parece de cera').includes('realistic-skin'));
   assert.deepEqual(selectTask('Os passos parecem todos iguais'), ['sound-sources', 'game-audio']);
@@ -40,7 +44,7 @@ test('the director requires a design-based plan and rejects obsolete or unsuppor
   assert.equal(run('plan').status, 0);
   const path = join(folder, 'skills-plan.json');
   const plan = JSON.parse(readFileSync(path, 'utf8'));
-  assert.equal(Object.keys(plan.skills).length, 26);
+  assert.equal(Object.keys(plan.skills).length, 28);
   assert.equal(plan.skills['game-audio'].use, false);
   assert.equal(plan.skills['realistic-water'].required, true);
   assert.equal(plan.skills['volumetric-atmosphere'].use, false);

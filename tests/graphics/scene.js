@@ -11,6 +11,10 @@ import { makeRim } from '../../.claude/skills/threejs-shaders/assets/rim.js';
 import { lightEnvironment } from '../../.claude/skills/threejs-lighting/assets/environment.js';
 import { makePicture } from '../../.claude/skills/threejs-postprocessing/assets/picture.js';
 
+import { createFire } from '../../.claude/skills/realistic-fire/assets/fire.js';
+import { createMeadow } from '../../.claude/skills/realistic-vegetation/assets/meadow.js';
+import { riverWaves } from '../../.claude/skills/realistic-water/assets/waves.js';
+
 const renderer = await createRenderer(document.querySelector('#view'));
 renderer.setSize(innerWidth, innerHeight);
 const scene = new THREE.Scene();
@@ -72,6 +76,28 @@ window.drawExamples = async (wetness, power) => {
     await new Promise(requestAnimationFrame);
     examples.picture.render();
   }
+  await new Promise(requestAnimationFrame);
+};
+
+const nature = new THREE.Scene();
+nature.background = new THREE.Color(0x182535);
+const flame = createFire();
+flame.mesh.scale.setScalar(2);
+const grass = createMeadow();
+const river = new THREE.Mesh(new THREE.PlaneGeometry(6, 5, 80, 70).rotateX(-Math.PI/2),
+  new THREE.MeshStandardNodeMaterial({ color: 0x176699, roughness: 0.24 }));
+const waves = riverWaves(river.material);
+const key = new THREE.DirectionalLight(0xfff3de, 3);
+key.position.set(2, 3, 1);
+nature.add(key, new THREE.HemisphereLight(), flame.mesh, grass.mesh, river);
+window.drawNature = async (kind, seconds) => {
+  flame.mesh.visible = kind === 'fire';
+  grass.mesh.visible = kind === 'grass';
+  river.visible = kind === 'water';
+  flame.update(camera, seconds);
+  grass.update(seconds);
+  waves.update(seconds);
+  renderer.render(nature, camera);
   await new Promise(requestAnimationFrame);
 };
 document.body.dataset.ready = '';

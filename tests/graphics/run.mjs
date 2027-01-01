@@ -53,5 +53,15 @@ await runGraphics({ fixture: true, viewport: { width: 384, height: 216 } }, asyn
   assert.ok(difference(bare, wet) > 0.1, 'The wet material did not respond');
   assert.ok(difference(wet, lit) > 0.1, 'The rim shader did not respond');
   if (profile.compareBackends) compare('Material', lit);
-  return 'shadows, bloom, reflections, crowd, coating, impact, environment, stone and rim';
+  for (const kind of ['fire', 'grass', 'water']) {
+    const sample = async time => {
+      await page.evaluate(([k,t]) => window.drawNature(k,t), [kind,time]);
+      return pixels(await page.screenshot());
+    };
+    const a = await sample(0.2);
+    const b = await sample(1.2);
+    assert.ok(difference(a,b) > 0.025, kind + ' is static');
+    assert.ok(difference(a,await sample(0.2)) < 0.05, kind + ' did not rewind');
+  }
+  return 'fire, grass, waves, shadows, bloom, reflections, crowd, coating, impact, environment, stone and rim';
 });

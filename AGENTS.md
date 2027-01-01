@@ -17,3 +17,5 @@ Prefira WebGPU e TSL. Mantenha o mesmo `WebGPURenderer` e o mesmo grafo no modo 
 Para auditoria de qualidade visual por fase ou atlas, use `game-art-audit` e entregue o HTML antes de implementar melhorias. Mantenha o parecer da `visual-gate` separado.
 
 Antes de auditar, identificar a arquitetura com `npm run skills:architecture`, ler o perfil e verificar o backend ativo. As recomendações WebGPU/TSL deste starter dependem da arquitetura e das restrições do jogo alvo.
+
+Para fogo e brasas use `realistic-fire`, para rios e ondas use `realistic-water` e para vegetação use `realistic-vegetation`. Confira a câmera de jogo e o movimento em cada backend exigido.
