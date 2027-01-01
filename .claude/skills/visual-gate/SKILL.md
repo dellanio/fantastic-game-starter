@@ -44,6 +44,18 @@ Put the reference and the capture side by side, look at both, then score with [r
 
 Complete [references/realism.md](references/realism.md) independently with the same reviewer. Include the twelve checks even when updating an older scorecard.
 
+## Compare light in numbers
+
+Before scoring lighting and colour, compare captures with the reference from the same camera:
+
+```bash
+npm run luz -- docs/game/reference.jpg docs/game/capturas/play.png --sheet docs/game/capturas/light.jpg
+```
+
+It reports shadows, midtones, highlights, contrast, saturation and warmth, says what is far off, and joins each pair in one
+image. Use it to name a difference and to see whether a change helped. Close numbers are not a pass: the layout may
+be wrong. A different framing or a HUD in one image makes the numbers meaningless. Open the sheet and look.
+
 ## Record
 
 Build the game. Implement named cameras and the variant controls described in [references/realism.md](references/realism.md) in the game before capturing. Verify the images actually respond to the controls. Run these from the repository root:
@@ -96,6 +108,7 @@ Raising a score without a new capture is not a fix. Bloom, fog and darkness that
 ## Sources
 
 Adapted from [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) (MIT): the 0 to 3 scale, ten categories and thresholds.
+Adapted from [roqueribeiro/criar-jogos](https://github.com/roqueribeiro/criar-jogos) (MIT): the light measures and their tolerances.
 
 ## Weather and lens review
 

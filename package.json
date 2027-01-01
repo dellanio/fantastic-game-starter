@@ -23,6 +23,7 @@
     "captura": "node tools/captura.mjs",
     "perf": "node .claude/skills/performance-mobile/scripts/measure.mjs",
     "bots": "node .claude/skills/game-progression/scripts/bots.mjs",
+    "luz": "node .claude/skills/visual-gate/scripts/light.mjs",
     "sons": "node .claude/skills/game-audio/scripts/prepare.mjs",
     "peso": "node .claude/skills/light-assets/scripts/weigh.mjs dist"
   },

@@ -23,7 +23,7 @@ Jogo 3D realista para navegador: Three.js 0.188, TypeScript, Vite e Rapier. Resp
 - `npm run sim`: joga partidas inteiras sem navegador.
 - `npm run captura -- nome "camera=play"` salva `nome.png` (WebGPU) e `nome-webgl.png` (WebGL 2) com metadados em `docs/game/capturas`. Use `--motion` para movimento e siga a `visual-gate` para as comparações.
 - `npm run perf -- nome "camera=play" --budget desktop` mede tempo de quadro, desenhos e download. `npm run bots` prova que as fases são vencíveis.
-- `npm run sons -- source/audio/sounds.json` corta e nivela os sons.
+- `npm run luz -- referencia.jpg captura.png --sheet luz.jpg` compara luz e cor em números. `npm run sons -- source/audio/sounds.json` corta e nivela os sons.
 - `sh tools/preparar-nuvem.sh`, em segundo plano: Blender 5.3.1 com Draco e MeshOptimizer (`~/blender`) e Rocketbox (`~/rocketbox`). Ficam fora do repositório: se sumirem, rode de novo.
 
 ## De onde vem cada coisa
