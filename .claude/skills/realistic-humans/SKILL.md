@@ -1,6 +1,6 @@
 ---
 name: realistic-humans
-description: Makes believable people for Three.js web games, from one main character to a crowd. Orders the work as silhouette, clothing and walk before the face, picks free licensed avatars, stops feet from sliding, and ships a GPU crowd where everyone has a different pose (compute on WebGPU, texture lookup with the same population on WebGL 2). Use for pedestrians, passengers, NPCs, avatars, characters that look like clones, mannequins or marching robots, crowds that cost too much, or questions about MetaHuman in the browser. Not for creatures or for 2D sprites.
+description: "Fix people who look like clay dolls, mannequins, clones or robots - enemies, civilians, NPCs and crowds: body shape, clothes, different materials, variety, walk and contact. Use first when a character looks fake, or to add pedestrians and crowds. Not for close-up skin (realistic-skin) or sculpting one person (humanoit-character-modeling)."
 ---
 
 # Realistic humans
@@ -17,6 +17,14 @@ it fills more than about a sixth of the screen height. Work in that order and st
 | 5. Face | only for close shots: eyes with a highlight, skin less shiny than plastic | starting here |
 
 Show steps 1 to 4 in the game camera before anyone works on step 5.
+
+## When they look like clay dolls
+
+The usual cause is one colour and one roughness over skin, hat, coat, belt and gun. Separate the materials before touching
+the face: open the character in grey light and point at each kind. Use `makeSurface` of `threejs-materials` for cloth, leather and metal,
+and `realistic-skin` for the skin. Then add folds and seams to the normal map, contact shadows with `ambient-occlusion`, and a light that
+separates the outline from the background. Enemies and civilians must differ in silhouette and posture, not only in a written label. A hit flash
+tints for a moment and does not replace the material.
 
 ## Where the people come from
 

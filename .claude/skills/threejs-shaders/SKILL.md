@@ -1,6 +1,6 @@
 ---
 name: threejs-shaders
-description: "Write portable Three.js r188 shaders as TSL functions and node materials. Use for vertex deformation, flow, masks, Fresnel, uniforms, instancing, compute and conversion of older shader code to WebGPU with WebGL 2 fallback."
+description: Write or convert custom shaders as TSL for Three.js r188 - noise, flow, masks, Fresnel rim, vertex movement, instancing and compute, on WebGPU with WebGL 2. Use when GLSL or ShaderMaterial must become TSL, or no ready material does the effect.
 ---
 
 # Shaders with WebGPU and TSL

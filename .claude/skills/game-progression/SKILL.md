@@ -1,6 +1,6 @@
 ---
 name: game-progression
-description: Gives a 3D browser game goals, levels, medals, unlocks, difficulty, a useful defeat screen, saved progress and proof by bots that every level can be won. Use when a game is pretty but boring or has no objective, when adding levels, missions, medals, unlocks, a difficulty curve, checkpoints or saved progress, when progress disappears, or when a level may be impossible. Not for hitstop, camera or input feel (gameplay-feel), menu layout (realistic-hud) or server rankings.
+description: Fix a game that is boring, has no goal or loses progress - levels, missions, medals, unlocks, difficulty from level to level, result and defeat, saved game, and bots that prove each level can be won. Use when players leave early, a level may be impossible, or progress disappears. Not for how a shot or jump feels (gameplay-feel) or menu layout (realistic-hud).
 ---
 
 # Game progression

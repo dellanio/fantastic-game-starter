@@ -1,6 +1,6 @@
 ---
 name: lighting-final-image
-description: Sets up outdoor light and the final picture for realistic Three.js games - HDR sky, one main light with cascaded shadows, AgX or ACES tone mapping, locked exposure, restrained bloom, and the list of cuts only the user may order. Ships a tested sun and final image for WebGPU and WebGL 2. Use when a scene looks flat, washed out, plastic or too dark, when bloom covers everything, when shadows are blocky, missing or shimmer, or when choosing tone mapping, exposure or post effects. Not for stylised or 2D looks.
+description: Fix the light and mood of a scene - too dark, washed out, flat, all one colour, blocky or missing shadows, exposure, sun, sky light and final colour. Use first for any complaint about lighting, outdoors or indoors. Ships a tested sun and final image. For writing light code in TSL use threejs-lighting.
 ---
 
 # Lighting and the final image

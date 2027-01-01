@@ -1,6 +1,6 @@
 ---
 name: realistic-fire
-description: Use FireyJS to build, tune or review flames, torches, campfires, embers, smoke and multi-source fires for Three.js games. Use for FireyJS requests, repetitive flame silhouettes or a burning street that hides hazards.
+description: Create or fix fire - flames, torches, campfires, candles, embers, burning buildings and their smoke and light, with FireyJS. Use when fire looks flat, repetitive, like a sticker or hides dangers. Not for explosions and gunshots (threejs-aaa-vfx-builder).
 ---
 
 # FireyJS for games

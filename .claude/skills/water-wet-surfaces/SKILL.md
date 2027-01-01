@@ -1,6 +1,6 @@
 ---
 name: water-wet-surfaces
-description: Makes ground, stone and asphalt look wet after rain in Three.js games, with darker and smoother damp areas, puddles placed by a mask, and one mirror on the main surface only. Ships a ready wet floor for WebGPU and WebGL 2. Use for wet streets, plazas after rain, puddles, reflective floors, shallow still water, floors that look like plastic or like a full mirror, or reflections that cost too much. Not for open sea, rivers or swimming.
+description: Make ground, stone and asphalt look wet - puddles, damp dark patches and floor reflections after rain. Use when a wet street looks dry, like plastic or like a perfect mirror, or floor reflections cost too much. Not for seas and rivers (realistic-water), falling rain (realistic-rain) or wall mirrors (glass).
 ---
 
 # Water and wet surfaces

@@ -1,6 +1,6 @@
 ---
 name: gameplay-feel
-description: Builds the playable loop and game feel of a realistic 3D browser game on this starter - fixed-step simulation in src/sim, seeded chance, render that only reads state, hitstop, camera response, input, impact feedback and a difficulty curve. Use when a game feels late, floaty, unfair or empty, when wiring controls to src/sim, when adding hitstop, camera kick, impact or a difficulty curve, or when a genre needs feel numbers. Not for HUD layout, audio files, art direction or a WebGL scaffold.
+description: Fix controls and impact that feel late, heavy, floaty or weak - input, camera, jump, hit, hitstop, and rules in a fixed-step simulation. Use when playing feels wrong, hits have no weight, or controls must be wired. For boring levels, goals and difficulty use game-progression; for the gun on screen use first-person-weapons.
 ---
 
 # Gameplay feel

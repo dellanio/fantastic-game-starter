@@ -1,6 +1,6 @@
 ---
 name: light-assets
-description: Shrinks 3D models and textures for realistic web games with gltfpack and KTX2, keeps named parts the code moves, sets up the Three.js loaders with setMeshoptDecoder, and weighs every asset and says where the megabytes are. Use when a GLB, glTF or texture is too heavy, a Three.js game loads slowly, a compressed model fails to load or loses its named parts, or someone asks for a gltfpack, meshopt, KTX2 or Basis command. Not for images on ordinary websites.
+description: Shrink 3D models and textures that are too heavy or slow to download - GLB, glTF, KTX2, meshopt, gltfpack, and loaders. Use when the game takes long to load, files are huge, or a compressed model fails to open or loses parts. Not for low frame rate during play (performance-mobile).
 ---
 
 # Light assets

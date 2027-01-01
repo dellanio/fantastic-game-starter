@@ -29,3 +29,5 @@ Para movimentos de corpos humanos, gestos, locomoção e retargeting use `charac
 Para vidro, tela rachada e quebra de garrafas em 3D use `glass`. Verifique a posição do impacto, os estilhaços e a leitura do HUD.
 
 Para objetivos, fases, medalhas, dificuldade e progresso salvo use `game-progression`. Para tempo de quadro, celular e níveis gráficos use `performance-mobile`. Opções, controle e acessibilidade ficam na `realistic-hud`.
+
+Para arma, mãos, recuo e recarga em primeira pessoa use `first-person-weapons`. Para madeira, rocha, couro, tecido e metal use `threejs-materials`. Para vidraça, espelho, furo de bala e prateleira de garrafas use `glass`.

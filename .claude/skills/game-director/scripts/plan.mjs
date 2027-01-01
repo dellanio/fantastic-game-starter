@@ -23,7 +23,7 @@ const byTechnique = {
 const topics = [
   [/\b(glass|glass-break|threejscrackedscreen|cracked screen|shattered visor|bottles?|vidros?|garrafas?|estilhacos?|(?:tela|visor) (?:quebrad|rachad|trincad)\w*)\b/, 'glass', 'threejs-materials', 'threejs-aaa-vfx-builder'],
   [/cloud[- ]?atlas|\b(clouds?|nuvens|nuvem|cumulus|cirrus|skyscape|hdri)\b|ceu volumetrico/, 'cloud-atlas'],
-  [/character[- ]movements?|movimentos? (dos? |de )?personagens?|ajian|\bbvh\b|root motion|retarget|mocap|locomocao|locomotion|body (motion|movement|animation)|movimentos? (do corpo|de corpos?|corporais?|corporal)|gestos?|gestures?|foot sliding|deslizamento dos pes|animacao (corporal|esqueletica|de (personage|human))|(?:animar|fazer).*(personage|humano|andar|correr|pular)|character animation|skeletal animation|walk cycle|ciclo de (caminhada|corrida)/, 'character-movements', 'realistic-humans'],
+  [/character[- ]movements?|movimentos? (dos? |de )?personage(?:m|ns)|ajian|\bbvh\b|root motion|retarget|mocap|locomocao|locomotion|body (motion|movement|animation)|movimentos? (do corpo|de corpos?|corporais?|corporal)|\bgestos?\b|\bgestures?\b|foot sliding|deslizamento dos pes|animacao (corporal|esqueletica|de (personage|human))|(?:animar|fazer).*(personage|humano|andar|correr|pular)|character animation|skeletal animation|walk cycle|ciclo de (caminhada|corrida)/, 'character-movements', 'realistic-humans'],
   [/allweather(js)?|dynamic.weather|weather cycle|clima dinamico|sistema climatico|tempestade|thunderstorm|relampago|trovoes|lightning|secagem progressiva/, 'dynamic-weather','cloud-atlas','realistic-rain','water-wet-surfaces','realistic-vegetation','lighting-final-image','game-audio'],
   [/rendering.profile|arquitetura (grafica|do jogo)|rendering architecture|detectar backend|discover backend/, 'game-director', 'playtest-qa'],
   [/game-art-audit|auditor.*(visual|artistic)|revis.*(qualidade visual|artistic|visual completa)|visual (quality )?(audit|review)|game art (audit|review)/, 'game-art-audit', 'visual-gate'],
@@ -58,9 +58,45 @@ const topics = [
   [/gameplay|controles|movimento|jump|pulo/, 'gameplay-feel'],
 ];
 
+// How people complain when they do not know the name of the technique. Text arrives lower case and without accents.
+const symptoms = [
+  [/\b(pistolas?|revolver(es)?|rifles?|espingardas?|escopetas?|fuzil|arma|guns?|weapons?|viewmodel|shotguns?)\b.*\b(maos?|hands?|tela|feia|fake|falsa|brinquedo|recarreg\w*|recuo|recoil|reload|primeira pessoa|first.person|mira|metal|personagem)\b|\b(maos?|hands?|bracos)\b.*\b(segura\w*|arma|pistola|revolver|gun|weapon)\b|first.person|primeira pessoa|\bfps view\b|\brecoil\b|\brecuo\b|\breload\b|recarreg/, 'first-person-weapons'],
+  [/massinha|\bclay\b|manequi|bonecos?|clones?|todos iguais.*(pessoas|inimigos)|(pessoas|inimigos|moradores).*(iguais|falsos?|fake|artificia)|\binimigos?\b|\benem(y|ies)\b|\bcivis\b|cidadaos|moradores|pedestres|pessoas|\bpeople\b|\bpovo\b|gente (andando|na rua)/, 'realistic-humans'],
+  [/de plastico|\bcera\b|olhos? (mort|vidrad|sem vida)|\bolhos\b|\brugas?\b|\bporos?\b|bochecha/, 'realistic-skin'],
+  [/patinando|desliza\w* (no chao|os pes)|pes? (escorreg|desliz)\w*|\b(anda|corre|caminha|andar|correr|caminhar|move|mexe)\b.*(duro|dura|robo|estranh|travad|esquisit)|robotic|\bstiff\b|escorrega\w* (quando|ao) (anda|corre)/, 'character-movements'],
+  [/\b(madeiras?|rochas?|pedras?|tijolos?|reboco|couro|tecidos?|metal|metalico|ferro|ferrugem|parede|paredes|piso|corrimao|guarda.corpo|textura|texturas|wood|wooden|rocks?|bricks?|leather|fabric|metal|walls?|textures?|railing)\b/, 'threejs-materials'],
+  [/vidracas?|\bjanelas?\b.*(quebr|tiro|estilha|trinc|rach)|(quebr|estilha|trinc|rach|tiro)\w*.*\b(janelas?|espelhos?)\b|\bespelhos?\b|\bmirrors?\b|rachaduras?|\bcopos?\b|\bwindows? (break|shatter|crack)/, 'glass'],
+  [/escur[oa]s?\b|clar[oa]s? demais|\bapagad[oa]\b|estourad[oa] de luz|sem contraste|too dark|too bright|washed out|lavad[oa]|sem graca a luz|mesma cor|luzes/, 'lighting-final-image'],
+  [/flutua|\bfloat(s|ing)?\b|nao (encosta|toca)\w* n?o chao|solt[oa]s? (do|no) chao|sem sombra n[oa]s? (cantos?|chao|pes?)|nao tem sombra n[oa]s? (cantos?|chao|pes?)|no ar\b.*(objeto|caixa|mesa|cadeira)|\bcantos?\b.*(sem sombra|claro|chapad)|sem sombra embaixo/, 'ambient-occlusion'],
+  [/\bceu\b|\bsky\b|por do sol|\bsunset\b/, 'cloud-atlas'],
+  [/\bneve\b|nevando|nevasca|\bsnow|blizzard|\bclima\b|\bweather\b|trovoada|trovao|\btempo (mud|vir|fech)\w*/, 'dynamic-weather'],
+  [/raios? d[eo] (sol|luz)|poeira no ar|sunbeams?|\bhaze\b|\bdust\b|fumaca no (ar|ambiente)|cerracao/, 'volumetric-atmosphere'],
+  [/\btochas?\b|\bvelas?\b|lareira|pegando fogo|\btorch(es)?\b|\bcandles?\b|queimando|labaredas?/, 'realistic-fire'],
+  [/\bplantas?\b|\bfolhas?\b|\bjardim\b|\bmata\b|\bflores\b|\bpalmeiras?\b/, 'realistic-vegetation'],
+  [/\briacho|\bcorrego|\bpraia\b|\bsea\b|\bpiscina\b|debaixo d.?agua/, 'realistic-water'],
+  [/chao.*(espelho|brilh\w* demais)|depois da chuva|\bpuddles?\b/, 'water-wet-surfaces'],
+  [/(quero|vamos|vou|queria|como|bora|ajuda\w*( a)?) (criar|fazer|comecar|montar|construir|continuar)\b.*\b(jogo|game)\b|\b(make|create|build|start) (a|my|the) ([\w-]+ ){0,3}game\b|(conduz|condu[cz]a|tocar|cuid|acompanh)\w* .*(projeto|jogo) (inteiro|todo|completo)|do (zero|inicio|comeco) ao (lancamento|fim)|proximo passo|proxima etapa|what comes next|(continuar|retomar) (o|meu|nosso) (jogo|projeto)/, 'game-director'],
+  [/instala|\binstall|falta\w* (no|para o|pro) (meu )?(computador|pc|notebook)|(preparar|configurar) (o |meu )*(computador|pc|notebook)|(que|quais) (programas?|ferramentas?)|computador novo|maquina nova/, 'studio-setup'],
+  [/\bideias?\b.*(papel|escrev|organiz|resum|jogo)|(escrev|organiz|resum)\w*.*\bideias?\b|(resumo|documento) .*(uma pagina|regras do jogo|historia)|game idea|design doc/, 'one-page-gdd'],
+  [/(parecid[oa]|igual|como|estilo|look like).*\b(foto|imagem|filme|pintura|quadro|photo|picture|movie|painting)\b|(foto|imagem|filme|pintura).*(referencia|inspira|parecid|igual)|identidade visual|estilo visual/, 'art-direction'],
+  [/(modelos?|arquivos?|jogo|texturas?|models?|files?).*\b(pesad[oa]s?|enormes?|gigantes?|heavy|huge)\b|demora\w* .*(carreg|abrir|baixar)|(carreg|abrir|baixar)\w* .*(demora|lent)|(download|carregamento)\b.*(demora|lent|etern)|\bgigas?\b|takes? (too )?long to load|slow to load|\bmegas?\b|\bmb\b/, 'light-assets'],
+  [/(criar|crie|fazer|faca|modelar|create|make)\b.*\b(xerife|heroi|heroina|vilao|vila|protagonista|sheriff|hero|villain|rosto|personalizad[oa])\b|(desenhar|criar|montar|fazer) (o )?(meu|minha|um|uma)( propri[oa])? personagem|parecid[oa] comigo|com a (minha )?cara/, 'humanoit-character-modeling'],
+  [/bom o (suficiente|bastante)|\baprova(r|do|da)\b|passa ou nao|good enough|nota (para|pro|do|de) (o )?visual|visual (esta|ta) (pronto|bom)|pronto visualmente|(imagem|visual|cena) (esta|ta|ficou) (pronta|pronto|boa|aprovad)/, 'visual-gate'],
+  [/(relatorio|parecer|critica)\b.*(arte|visual)|(todas|cada uma das|cada) (as )?(fases?|cenas?|telas).*(visual|arte|bonit|feio|melhorar|avali|anali)|(avali|anali|revis)\w*.*(todas as fases|jogo (todo|inteiro)|cada fase)|o que (da para|posso|podemos|precisa) melhorar (no|do) visual/, 'game-art-audit'],
+  [/(controle|controles|comando|botao|personagem|resposta|controls?|input)\b.*(atras\w*|demora|lag|late|pesad[oa]|ruim|estranh|escorreg)|sem impacto|sem peso|nao (sinto|da para sentir)|\bcamera\b.*(trem|tont|enjo|estranh|atras|gira)|player (run|jump|move)|floaty|feels? (late|weak|heavy)/, 'gameplay-feel'],
+  [/\bchat[oa]s?\b|\bboring\b|sem graca|enjoa|cansativ|\bobjetivos?\b|\bgoals?\b|\bfacil demais\b|\bdificil demais\b|too (easy|hard)|impossivel (de )?(passar|ganhar|vencer)|vontade de (jogar|continuar)|perd\w* (o |meu |todo )*progresso|\bsalva(r|ndo|do)?\b|comeca\w* do zero|recompensas?|\brewards?\b/, 'game-progression'],
+  [/\btrav(a|ando|adinhas?|ou|am)\b|\bfreez|\bslow\b|lentidao|lerdo|esquenta|quente demais|\bphone\b|\blaggy\b|pulando quadros/, 'performance-mobile'],
+  [/\btela (inicial|de inicio|de pausa|final|de titulo)|\bbot(ao|oes)\b|\bbuttons?\b|\bletras?\b|\btextos?\b.*(pequen|ilegiv|ler|cort|grande)|\bvida\b.*(barra|canto|tela)|barra de vida|start screen|\bcardapio\b|configuracoes/, 'realistic-hud'],
+  [/\bmudo\b|\bsilent\b|\bsilencio\b|sem som|nao (sai|toca|escuto|ouco)|\bvolume\b|barulho.*(alto|baixo)|\bmusica\b.*(alta|baixa|para|toca)|too loud/, 'game-audio'],
+  [/(procur|ach|arranj|encontr|preciso de|falta|find|need)\w*.*\b(barulho|som|sons|efeito sonoro|sound|musica|ruido)\b/, 'sound-sources'],
+  [/\btest(ar|e|es|a|ando)\b.*(jogo|antes|public|lanc|tudo|bug)|\bbugs?\b|\berros?\b.*(antes|public|lanc|procur)|before (release|publishing)|antes de (public|lanc)\w*|test the game/, 'playtest-qa'],
+  [/explo(de|dir|sao|soes|sion)|faiscas?|\bsparks?\b|clarao|muzzle|fumaca (do|da|dos) (tiro|arma|pistola|canhao)|\btiros?\b.*(efeito|impacto|sem graca)|efeitos? (do|de|dos) (tiro|magia|golpe)|\bmagia\b/, 'threejs-aaa-vfx-builder'],
+  [/desfoc|desfoque|\bblur|embacad[oa].*fundo|fundo.*embacad|\bglow\b|brilho (exagerad|em volta|demais)|\bfiltro\b|serrilhad|cinematografic|granulad/, 'threejs-postprocessing'],
+];
+
 export function selectTask(text) {
   const clean = text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-  return [...new Set(topics.filter(([pattern]) => pattern.test(clean)).flatMap(([, ...names]) => names))];
+  return [...new Set([...topics, ...symptoms].filter(([pattern]) => pattern.test(clean)).flatMap(([, ...names]) => names))];
 }
 
 const skillRoot = fileURLToPath(new URL('../../', import.meta.url));

@@ -1,6 +1,6 @@
 ---
 name: dynamic-weather
-description: Integrate AllWeatherJS for dynamic weather, seasonal forecasts, rain, snow, moving storm fronts, lightning, thunder, wind, fog, wetness, drying and synchronized skies in Three.js.
+description: Make the weather change during play - storm arriving, lightning, thunder, snow, wind, fog, wetness and drying in one synchronized cycle, with AllWeatherJS. Use for a full weather system, snow, storms or day conditions that evolve. For rain that only looks wrong use realistic-rain; for wet ground alone use water-wet-surfaces.
 ---
 
 # AllWeatherJS

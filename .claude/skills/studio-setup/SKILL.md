@@ -1,6 +1,6 @@
 ---
 name: studio-setup
-description: Checks the tools a realistic Three.js browser game needs, says what is missing, and explains the base project of this repository - TypeScript, WebGPU with a WebGL 2 fallback, asset loaders and a simulation that runs without a browser. Use when starting a 3D web game, scaffolding a Three.js or WebGPU game project, or checking whether a machine is ready to build one. Not for Phaser, Unity, Godot or ordinary websites.
+description: Check what must be installed before building a 3D browser game, and explain the base project - Node, browser, Blender, TypeScript, WebGPU. Use when starting on a new computer, when a tool or command is missing, or to scaffold the project. Not for Phaser, Unity, Godot or websites.
 ---
 
 # Studio setup

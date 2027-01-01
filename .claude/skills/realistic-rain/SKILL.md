@@ -1,6 +1,6 @@
 ---
 name: realistic-rain
-description: Build and audit rain, drizzle, storms, roof occlusion, wind-driven streaks and puddle ripples in Three.js. Use when precipitation looks like white lines, follows the camera, cuts through shelter or fails to affect the ground.
+description: Fix or add falling rain - drops, drizzle, downpour, wind, splashes, puddle rings and roofs that stop it. Use when rain looks like white lines, follows the camera or falls indoors. For the wet ground use water-wet-surfaces; for a storm that comes and goes use dynamic-weather.
 ---
 
 # Rain in a playable scene

@@ -1,6 +1,6 @@
 ---
 name: threejs-lighting
-description: "Light Three.js r188 WebGPU scenes with HDR environments, TSL fog, directional lights, cascaded shadows, physical materials and fixed exposure. Use for outdoor and interior lighting, contact shadows, exposure drift or WebGL 2 parity."
+description: Write or migrate light code in Three.js r188 - WebGPU environments, directional, spot and point lights, cascaded shadows, fixed exposure, TSL fog and WebGL 2 parity. Use when implementing or debugging lights in code. For a complaint about how the scene looks start with lighting-final-image.
 ---
 
 # Lighting with WebGPU and TSL

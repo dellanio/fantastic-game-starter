@@ -9,7 +9,7 @@
 [![Build](https://img.shields.io/badge/Build-Vite%208-646CFF.svg?style=flat&logo=vite)](vite.config.ts)
 [![Physics](https://img.shields.io/badge/Physics-Rapier%200.21-F2A33A.svg?style=flat)](package.json)
 [![Node](https://img.shields.io/badge/Node-22.18%2B-5FA04E.svg?style=flat&logo=nodedotjs)](package.json)
-[![Skills](https://img.shields.io/badge/Skills-35-8A63D2.svg?style=flat)](.claude/skills)
+[![Skills](https://img.shields.io/badge/Skills-36-8A63D2.svg?style=flat)](.claude/skills)
 
 *From design document to finished game in five milestones, with proof on screen and your approval between them.*
 
@@ -34,7 +34,7 @@ Starting a realistic 3D game from scratch with an agent is expensive, and it ten
 
 This repository is the starting point, not a game. You create a new repository from it, paste in your design document and references, and take Claude Code through five milestones. A milestone ends only when the output of its commands appears in the conversation, and the next one waits for your approval.
 
-What you get is a base that already builds, with the simulation separate from the rendering, 35 skills, the model tools and a ready-made `/goal` for each milestone.
+What you get is a base that already builds, with the simulation separate from the rendering, 36 skills, the model tools and a ready-made `/goal` for each milestone.
 
 ---
 
@@ -49,7 +49,7 @@ What you get is a base that already builds, with the simulation separate from th
 - ☁️ **Cloud machine in one command:** Blender, Rocketbox and packages, with a list of what is ready and what failed.
 - 🎧 **Free art and sound:** search through the game-assets plugin, pinned to an audited commit. Only CC0 goes in; anything else needs your approval.
 
-### The 35 skills
+### The 36 skills
 
 | Phase | Skills |
 | --- | --- |
@@ -57,7 +57,7 @@ What you get is a base that already builds, with the simulation separate from th
 | Visuals | `art-direction`, `lighting-final-image`, `water-wet-surfaces`, `realistic-humans`, `character-movements`, `light-assets`, `visual-gate`, `game-art-audit`, `realistic-skin`, `ambient-occlusion`, `volumetric-atmosphere`, `realistic-water`, `realistic-fire`, `realistic-vegetation`, `realistic-rain`, `dynamic-weather`, `cloud-atlas`, `glass` |
 | Custom humans | `humanoit-character-modeling` (optional Humanoit workflow, from sculpt to validated GLB) |
 | WebGPU and TSL | `threejs-aaa-graphics-builder`, `threejs-aaa-vfx-builder`, `threejs-materials`, `threejs-lighting`, `threejs-shaders`, `threejs-postprocessing` |
-| Game | `gameplay-feel`, `game-progression`, `performance-mobile`, `realistic-hud`, `sound-sources`, `game-audio`, `playtest-qa` |
+| Game | `gameplay-feel`, `first-person-weapons`, `game-progression`, `performance-mobile`, `realistic-hud`, `sound-sources`, `game-audio`, `playtest-qa` |
 
 When they conflict with global skills, the project's skills win. The full rules are in [`CLAUDE.md`](CLAUDE.md), in Portuguese.
 
@@ -85,7 +85,7 @@ flowchart LR
 | `tools` | `preparar-nuvem.sh` (cloud setup), `sim.ts` (matches without a browser), `captura.mjs` (photos of the game) and `arte.sh` (search for free art and sound) |
 | `tools/kit` | `photo.mjs` (Poly Haven photos), `person.py` (Rocketbox people), `pack.mjs` (compression) and `assets.mjs` (model check) |
 | `docs` | `GDD.md`, `referencias` and `game`, which holds the model list and the file each stage leaves |
-| `.claude/skills` | The 35 skills, with no weight limit. High is never cut; Low and Medium are the player's choice or the phone default |
+| `.claude/skills` | The 36 skills, with no weight limit. High is never cut; Low and Medium are the player's choice or the phone default |
 | `tests` | Proofs of the simulation, the tools and the skills |
 
 ---

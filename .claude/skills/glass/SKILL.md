@@ -1,6 +1,6 @@
 ---
 name: glass
-description: Create cracked screens, shattered visors, breakable glass bottles and flying 3D shards in Three.js. Use for ThreeJSCrackedScreen, glass-break, bottle impacts, spiderweb cracks, glass transmission and fracture replay.
+description: Fix or create glass - windows, mirrors, bottles, screens and visors, with cracks, bullet holes, reflections that break, flying shards, and shelves of bottles with liquid. Use when cracks look drawn on, bottles look like plastic or solid blocks, or glass must shatter. Not for the surface of water or wet floors.
 ---
 
 # Glass
@@ -18,6 +18,37 @@ paint(output.getContext('2d'), sourceCanvas);
 ```
 
 Use distinct canvases. Read a live renderer immediately after rendering. Supply normalized coordinates from the top left of the visible content, accounting for letterboxing. Rebuild on resize or hit changes only. Keep a bounded list of hits, replay the same seeds and draw essential HUD above the damage. Pass zero as the third paint argument to disable displacement. For a static screen cache the result. For sustained full-screen use bake cell offsets and line intensity into textures on impact and sample the scene in the existing TSL pipeline to avoid per-frame canvas transfers.
+
+## Window or mirror in the scene
+
+A painted line is not a crack. Copy [mirror.js](assets/mirror.js) with the crack generator folder.
+
+```js
+import { createBrokenGlass } from './mirror.js';
+const glass = createBrokenGlass({ width: 3.2, height: 1.2, mirror: true, dirtMap, hits: [{ u: .48, v: .5, seed: 7, spread: .6 }] });
+glass.mesh.position.set(0, 2.1, -4.95); // faces +Z
+scene.add(glass.mesh);
+glass.setHits([...hits, next]); // on the impact only
+```
+
+Each shard tilts the reflection and the highlight, the edge is pale crushed glass that waits for light, and the bullet leaves an uneven
+hole. With `mirror: false` it is a window pane, open at the hole. A mirror draws the scene once more: use one in view,
+and share the budget with the wet floor of `water-wet-surfaces`. Give it a dirt map, a frame with real depth and something worth reflecting.
+Bullet marks differ in seed and spread. Two equal stars read as a decal.
+
+## Shelves of bottles
+
+```js
+import { arrangeBottles, createBottleShelf } from './shelf.js';
+const shelf = createBottleShelf(arrangeBottles({ width: 3, seed: 4 }), { backlight: .35 });
+const { type, color, matrix } = shelf.take(hitIndex);     // hide the one that was hit
+const broken = breakableBottle({ type, color, hitY });     // and break it in the same place
+broken.group.applyMatrix4(matrix);
+```
+
+[shelf.js](assets/shelf.js) costs one draw per bottle shape and no transmission. Liquid level, turn, size and gaps vary by seed. `backlight`
+stands for the lamp or mirror behind the row: match it to the scene and set it to 0 in a dark room. Labels are a
+separate instanced mesh from the model file, paper with its own roughness. Bottles the player can approach use the section below.
 
 ## Breakable bottles
 
@@ -37,4 +68,4 @@ Light with an environment and a readable background. Check transmission against 
 
 ## Evidence
 
-Compare intact, impact, flight, rest and rewind from the gameplay camera on each required backend. Check that cracks originate at the hit, bend the image and leave controls readable. Test edge hits, repeated hits, resize and reset. Verify that shards follow the bottle profile, stay above the support surface and disappear on reset. Record frame time and peak active fragments. Keep the examples separate from production until selected.
+For a mirror, move the camera: the reflection must slide and jump between shards. In a dark room the cracks must go dark too. Compare intact, impact, flight, rest and rewind from the gameplay camera on each required backend. Check that cracks originate at the hit, bend the image and leave controls readable. Test edge hits, repeated hits, resize and reset. Verify that shards follow the bottle profile, stay above the support surface and disappear on reset. Record frame time and peak active fragments. Keep the examples separate from production until selected.

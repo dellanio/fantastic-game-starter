@@ -5,7 +5,7 @@ The adapted text was rewritten; the licences of the originals still apply to wha
 
 | Source | Author | Licence | Commit | Used in |
 | --- | --- | --- | --- | --- |
-| [roqueribeiro/criar-jogos](https://github.com/roqueribeiro/criar-jogos) | Copyright (c) 2026 Contribuidores do criar-jogos | MIT | 693b68a | game-progression (minimum, steps, pace, bot roles), performance-mobile (budgets, measuring rules, automatic level), realistic-hud (menu flow, settings, sizes), visual-gate (light measures), game-audio (loudness targets, loop joining) |
+| [roqueribeiro/criar-jogos](https://github.com/roqueribeiro/criar-jogos) | Copyright (c) 2026 Contribuidores do criar-jogos | MIT | 693b68a | game-progression (minimum, steps, pace, bot roles), performance-mobile (budgets, measuring rules, automatic level), realistic-hud (menu flow, settings, sizes), visual-gate (light measures), game-audio (loudness targets, loop joining), first-person-weapons (measured camera movement) |
 | [SUDARSHANCHAUDHARI/ThreeJSCrackedScreen](https://github.com/SUDARSHANCHAUDHARI/ThreeJSCrackedScreen) | Copyright (c) 2026 Sudarshan Kishor Chaudhari (SudarshanTechLabs) | MIT | 01991eb2e294ee710c198fc0081e6b4c84eddf3e | glass (crack geometry and seeded generator) |
 | [StarKnightt/glass-break](https://github.com/StarKnightt/glass-break) | Copyright (c) 2026 StarKnightt | MIT | 14a6c3a01c3e869b6aa7eccd34e850e2e975b42a | glass (bottle profiles, sampling and fracture kernel) |
 | [IanCadle/Ultra-Water](https://github.com/IanCadle/Ultra-Water) | Copyright (c) 2026 Humpalumps | MIT | 30ea65ecb0a66b137aa200d099965634bdd84d51 | realistic-water (water modules, fullscreen, floaterShadow and TSL adaptation) |

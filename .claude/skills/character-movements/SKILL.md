@@ -1,6 +1,6 @@
 ---
 name: character-movements
-description: Generate, import and check procedural humanoid body animation with Ajian Motion 6.5. Use for character locomotion, walking, running, turns, stair climbing, vaults, body language, hand gestures, pose reconstruction, foot sliding, BVH, and Three.js skeletal motion. Use humanoit-character-modeling for mesh creation.
+description: Fix how a body moves - walking, running, turning, stairs, gestures, falls and sliding feet, and import motion to a rig (Ajian Motion, BVH, mocap, retargeting). Use when animation is stiff, robotic, missing or the feet skate. Not for how a person looks (realistic-humans) or creating the mesh (humanoit-character-modeling).
 ---
 
 # Character movements with Ajian Motion

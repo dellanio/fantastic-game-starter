@@ -1,6 +1,6 @@
 ---
 name: game-art-audit
-description: Audit a running game's visual quality as a senior art director. Use for a game art review, visual quality audit, per-level critique, asset atlas inspection or an interactive evidence gallery with scores, prioritized fixes and owner decisions. For a production readiness verdict alone use visual-gate.
+description: Review the art of a whole game, level by level and asset by asset, and deliver an interactive report with captures, scores, priorities and owner decisions. Use for a visual audit, art critique or a list of what to improve. For a pass or fail answer alone use visual-gate.
 ---
 
 # Game Art Audit

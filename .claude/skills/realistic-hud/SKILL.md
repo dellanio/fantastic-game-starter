@@ -1,6 +1,6 @@
 ---
 name: realistic-hud
-description: Builds a HUD, start, pause, game-over and settings screens, accessibility options, key remapping, and desktop, touch or gamepad controls that sit on a realistic 3D picture without looking like a different product. Use when adding menus, a HUD, pause, retry, volume, graphics options, gamepad, reduced motion, subtitles, fullscreen, on-screen sticks or buttons, or when text is small, low-contrast, overlapping, or covering the play. Not for art direction of the 3D scene, audio files, or website chrome.
+description: Create or fix everything written over the game - menus, HUD, buttons, health, score, pause, settings, accessibility, subtitles, touch and gamepad controls. Use when text is small, covered or hard to read, a screen is missing, or buttons do not fit the phone. Not for the 3D scene or websites.
 ---
 
 # Realistic HUD

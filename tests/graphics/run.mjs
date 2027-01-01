@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
 import { runGraphics, checkFrame } from '../../tools/graphics.mjs';
 import { auditSizes } from '../../.claude/skills/playtest-qa/scripts/hud.mjs';
@@ -28,7 +29,7 @@ function compare(name, image) {
   assert.ok(delta < 3, `${name} images diverged by ${delta.toFixed(2)} / 255`);
 }
 
-await runGraphics({ fixture: true, viewport: { width: 384, height: 216 } }, async (page, mode, frame, profile) => {
+await runGraphics({ fixture: true, viewport: { width: +(process.env.W ?? 384), height: +(process.env.H ?? 216) } }, async (page, mode, frame, profile) => {
   const draw = async (time, coat) => {
     const info = await page.evaluate(([t, c]) => window.drawTestFrame(t, c), [time, coat]);
     assert.equal(info.mode, mode === 'webgpu' ? 'compute' : 'texture');
@@ -73,6 +74,17 @@ await runGraphics({ fixture: true, viewport: { width: 384, height: 216 } }, asyn
   assert.equal(again.map, 4096);
   assert.ok(difference(high.image, again.image) < 0.05, 'High did not return to the approved picture');
 
+  const bar = async options => { await page.evaluate(o => window.drawBar(o), options); return pixels(await page.screenshot()); };
+  const hits = [{ u: 0.36, v: 0.5, seed: 7, spread: 0.7 }, { u: 0.63, v: 0.42, seed: 12, spread: 0.5 }];
+  if (process.env.SHOTS) await writeFile(`${process.env.SHOTS}/${mode}.png`, (await bar({ hits, wear: 0.7 }), await page.screenshot()));
+  const whole = await bar({}), broken = await bar({ hits }), rubbed = await bar({ wear: 1 });
+  console.log(`Broken mirror against whole: ${difference(whole, broken).toFixed(3)} / 255`);
+  assert.ok(difference(whole, broken) > 0.3, 'The hits did not break the mirror');
+  assert.ok(difference(whole, rubbed) > 0.3, 'Wear did not change the surfaces');
+  assert.ok(difference(whole, await bar({ backlight: 0 })) > 0.05, 'The bottles ignore the light behind them');
+  assert.ok(difference(whole, await bar({})) < 0.05, 'The bar did not return to its first state');
+  if (profile.compareBackends) compare('Bar', broken);
+
   // The audit must accept a readable menu and name each defect of a bad one.
   const hud = async html => { await page.evaluate(h => { document.querySelector('#hud')?.remove(); document.body.insertAdjacentHTML('beforeend', `<div id="hud" style="position:fixed;inset:0">${h}</div>`); }, html); return auditSizes(page); };
   const button = 'font:16px sans-serif;color:#fff;background:#111;border:0;height:48px;width:120px;display:block;margin:8px';
@@ -81,5 +93,5 @@ await runGraphics({ fixture: true, viewport: { width: 384, height: 216 } }, asyn
     <b style="position:absolute;left:500px;top:300px;color:#fff;background:#111">Far</b><b style="position:absolute;left:505px;top:300px;color:#fff;background:#111">Over</b>`)).join('\n');
   for (const defect of [/type 10px/, /contrast/, /under 44 px: "Low"/, /393x659: outside the screen: "Far"/, /overlap: "Far" and "Over"/]) assert.match(bad, defect);
   await page.evaluate(() => document.querySelector('#hud').remove());
-  return 'graphics levels, compilation, HUD sizes, rain, fire, grass, waves, bottle, cracks, shadows, bloom, reflections, crowd, coating, impact, environment, stone and rim';
+  return 'broken mirror, bottle shelf, surfaces, graphics levels, compilation, HUD sizes, rain, fire, grass, waves, bottle, cracks, shadows, bloom, reflections, crowd, coating, impact, environment, stone and rim';
 });

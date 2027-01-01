@@ -1,11 +1,41 @@
 ---
 name: threejs-materials
-description: "Create and migrate Three.js r188 PBR materials with WebGPU, TSL and node materials. Use for glTF texture channels, wetness, paint, emissive surfaces, transparency and material debugging on both backends."
+description: "Fix surfaces that look fake or like plastic - wood, rock, brick, metal, leather, fabric, paint and dirt: texture, grain, shine, wear and edges. Use when a wall, floor, railing, prop or clothing looks weak, flat, blurry or repeated. WebGPU PBR and TSL. Not for glass (glass) or skin (realistic-skin)."
 ---
 
 # Materials with WebGPU and TSL
 
 Use `WebGPURenderer` and the same material graph on both backends. Import classes from `three/webgpu`. Prefer `MeshStandardNodeMaterial` for metal/roughness shading, `MeshPhysicalNodeMaterial` for extra layers, and `MeshBasicNodeMaterial` for intentionally unlit surfaces. Keep a glTF loader's original material when no custom nodes are needed.
+
+## Wood, rock, leather, fabric and metal
+
+When a surface looks weak, look at it in this order: shape, photo, scale, variation, shine, wear. A better shader does
+not rescue a box without bevels or a blurry texture.
+
+1. **Shape.** Bevel the edges in Blender. Rock needs uneven geometry in the silhouette, and planks need gaps.
+2. **Photo.** Real scanned maps, never drawn by code: `node tools/kit/photo.mjs find textures "wood planks worn"`, then `get`. Colour, normal and `arm`.
+3. **Scale.** Count a known thing: a plank is 12 to 20 cm wide, a brick 24 cm long. Give near surfaces about 1000 pixels per metre.
+4. **Variation, shine and wear.** Copy [surfaces.js](assets/surfaces.js).
+
+```js
+import { makeSurface } from './surfaces.js';
+
+const rail = makeSurface('wood', { map, normalMap, roughnessMap: arm, aoMap: arm, wearMap }, { repeat: 2, wear: 0.6, dirt: 0.5 });
+mesh.material = rail.material;
+rail.wear.value = 0.8; // no recompilation
+```
+
+| Kind | What sells it | Where wear goes |
+| --- | --- | --- |
+| `wood` | grain along each piece, dark gaps, dull with polished touch areas | top of a handrail, edge of a step, near handles |
+| `rock` | large light and dark areas, fractured silhouette, dust on ledges | protruding edges, a path of hands or boots |
+| `leather` | creases at joints, shine only where rubbed | edges of belt, holster and boots |
+| `fabric` | no sharp highlight, soft edge light, folds in the model | knees, elbows, hems |
+| `steel`, `bluedSteel` | reflections of the room that move, fine scratches | muzzle, corners, moving parts |
+
+`wearMap` is baked from the model, white at exposed edges. Without it, nothing is worn: even noise on all edges is a cliche.
+Instances of the same railing post change tone by themselves. Also alternate three or four different posts and turn them. People need
+at least three of these kinds at once: cloth, leather, metal and skin with the same shine are what makes a clay doll.
 
 ## A film on upward-facing stone
 

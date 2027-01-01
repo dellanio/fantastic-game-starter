@@ -151,4 +151,34 @@ window.drawQuality = async (level) => {
   await new Promise(requestAnimationFrame);
   return { map: lab.light.shadow.map.width, hidden: !lab.spark.visible };
 };
+import { createBrokenGlass } from '../../.claude/skills/glass/assets/mirror.js';
+import { arrangeBottles, createBottleShelf } from '../../.claude/skills/glass/assets/shelf.js';
+import { makeSurface, SURFACES } from '../../.claude/skills/threejs-materials/assets/surfaces.js';
+let bar;
+window.drawBar = async ({ hits = [], wear = 0, backlight = 0.35, lamp = 12, view = 'all' } = {}) => {
+  if (!bar) {
+    const world = new THREE.Scene(); world.background = new THREE.Color(0x0c0806);
+    const light = new THREE.PointLight(0xffb066, 12); light.position.set(0.6, 2.3, 1.8);
+    const ambient = new THREE.HemisphereLight(0xffd9b0, 0x1a0f08, 0.5);
+    const glass = createBrokenGlass({ width: 2.6, height: 1.1 }); glass.mesh.position.set(0, 1.75, -1);
+    const shelf = createBottleShelf(arrangeBottles({ width: 2.4, seed: 4 })); shelf.group.position.set(0, 0.85, -0.75);
+    const samples = Object.keys(SURFACES).map((kind, i) => {
+      const geometry = new THREE.SphereGeometry(0.19, 48, 32), edge = new Float32Array(geometry.attributes.position.count);
+      for (let k = 0; k < edge.length; k++) edge[k] = Math.max(0, geometry.attributes.normal.getY(k));
+      geometry.setAttribute('edge', new THREE.BufferAttribute(edge, 1));
+      const surface = makeSurface(kind, { color: { wood: 0x5a2f16, rock: 0x77706a, leather: 0x3b2114, fabric: 0x3e4a63 }[kind] }, { wearAttribute: 'edge', patch: 0.25 });
+      const ball = new THREE.Mesh(geometry, surface.material); ball.position.set(-1.15 + i * 0.46, 0.35, 0.4); world.add(ball);
+      return { ball, surface };
+    });
+    // Something to see in the mirror, behind the camera line.
+    for (let i = 0; i < 9; i++) { const post = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3, 0.12), new THREE.MeshBasicMaterial({ color: i % 2 ? 0xc07030 : 0x406080 })); post.position.set(-2.4 + i * 0.6, 1.5, 3.2); world.add(post); }
+    world.add(light, ambient, glass.mesh, shelf.group);
+    const eye = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 30); eye.position.set(0, 1.25, 2.6); eye.lookAt(0, 1.15, -1);
+    bar = { world, light, ambient, glass, shelf, samples, eye };
+  }
+  bar.glass.setHits(hits); bar.light.intensity = lamp; bar.ambient.intensity = lamp ? 0.5 : 0; bar.shelf.backlight.value = backlight;
+  for (const { ball, surface } of bar.samples) { surface.wear.value = wear; ball.visible = view !== 'glass'; }
+  bar.eye.aspect = innerWidth / innerHeight; bar.eye.updateProjectionMatrix();
+  for (let i = 0; i < 2; i++) { renderer.render(bar.world, bar.eye); await new Promise(requestAnimationFrame); }
+};
 document.body.dataset.ready = '';

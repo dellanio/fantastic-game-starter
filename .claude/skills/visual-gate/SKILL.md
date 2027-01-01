@@ -1,6 +1,6 @@
 ---
 name: visual-gate
-description: Judges whether a 3D web game looks good enough by comparing captures from the running game with the reference in ten criteria scored 0 to 3, and twelve realism checks, and passes it only with an average of 2.3 or more and no zero. Use when someone asks whether a Three.js game's look passes, wants a visual review, scorecard or comparison with a reference, gives their own scores, or is about to start full production. Not for code review, performance numbers or website design.
+description: Decide whether a 3D game looks good enough to approve - pass or fail against the reference, with ten scores and twelve realism checks. Use when someone asks if the look is ready, wants a score, or before full production. For a tour of every level with a list of improvements use game-art-audit.
 ---
 
 # Visual gate
@@ -99,7 +99,9 @@ Route skin, AO, shafts and underwater defects to realistic-skin, ambient-occlusi
 | people | `realistic-humans` |
 | ground | `water-wet-surfaces` |
 | lighting, colour, depth | `lighting-final-image` |
-| materials, silhouette | `art-direction`, then `light-assets` |
+| materials | `threejs-materials`, `glass` |
+| silhouette | `art-direction`, then the model |
+| weapon in the hands | `first-person-weapons` |
 | composition, readability | the camera and the level, not effects |
 
 Three fails on the same criterion: the technique is wrong or the reference is out of reach. Go back to `art-direction` and change one of them with the user.

@@ -1,6 +1,6 @@
 ---
 name: game-director
-description: Runs a realistic 3D web game project from idea to release in ten gated stages - design page, art direction, scene contents, throwaway prototype, asset list, vertical slice, visual gate, production, playtest, release - where each stage needs the approved file of the one before in docs/game/. Has an unattended mode with written self-review. Use when someone wants to make, plan or run a whole Three.js or WebGPU browser game, continue one, or asks what comes next. Not for a single fix in an existing game, 2D engines, Unity, Unreal or ordinary websites.
+description: Start, plan or continue a whole 3D browser game, from idea to release, in ten approved stages. Use when someone says they want to make a game, asks what comes next, or wants the project run from start to end, also unattended. Not for one fix in an existing game, 2D engines, Unity, Unreal or websites.
 ---
 
 # Game director
@@ -20,7 +20,7 @@ memory of the project: a new session reads them and continues.
 | 3 | Scene contents | `03-scenes.md` | - | what enters each scene is listed |
 | 4 | Throwaway prototype | `04-prototype.md` | `studio-setup`, `gameplay-feel` | an observed yes, otherwise return to stage 1 |
 | 5 | Asset list | `05-assets.md` | `light-assets`, `realistic-humans`, `humanoit-character-modeling` (custom humans), `sound-sources`, `game-audio` | source, author, licence and weight for each file |
-| 6 | Vertical slice | `06-vertical-slice.md` | `realistic-skin`, `ambient-occlusion`, `volumetric-atmosphere`, `realistic-water`, `water-wet-surfaces`, `lighting-final-image`, `gameplay-feel`, `realistic-hud`, `game-audio` | one minute of play at final quality using the six local Three.js specialists listed in the stage reference |
+| 6 | Vertical slice | `06-vertical-slice.md` | `realistic-skin`, `ambient-occlusion`, `volumetric-atmosphere`, `realistic-water`, `water-wet-surfaces`, `lighting-final-image`, `gameplay-feel`, `first-person-weapons` (gun on screen), `realistic-hud`, `game-audio` | one minute of play at final quality using the six local Three.js specialists listed in the stage reference |
 | 7 | Visual gate | `07-visual-gate.md` | `visual-gate` | ten scores and twelve realism checks, `Verdict: PASS` |
 | 8 | Production | `08-production.md` | all, including `game-progression`, `performance-mobile`, `gameplay-feel`, `realistic-hud`, `game-audio`, `playtest-qa` | complete from start to end |
 | 9 | Playtest | `09-playtest.md` | `playtest-qa` | three people played without help; what blocked them is fixed |

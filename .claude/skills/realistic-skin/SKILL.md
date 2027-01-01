@@ -1,6 +1,6 @@
 ---
 name: realistic-skin
-description: Build and evaluate believable skin, thin ear and finger translucency, face shading and eyes on rigged Three.js humans at game distance.
+description: Fix skin and eyes up close - faces like wax, plastic or clay, dead eyes, light through ears and fingers, pores and sweat. Use for portraits, hands near the camera and close characters. When the whole person looks fake, cloned or like a clay doll, start with realistic-humans.
 ---
 
 # realistic skin

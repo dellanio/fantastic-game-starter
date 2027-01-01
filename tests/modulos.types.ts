@@ -9,6 +9,25 @@ import { createProgress, createSave } from '../.claude/skills/game-progression/a
 import { createGovernor, createQuality, startLevel, warmUp } from '../.claude/skills/performance-mobile/assets/quality.js';
 import { createSettings } from '../.claude/skills/realistic-hud/assets/settings.js';
 import { createBindings, createGamepad } from '../.claude/skills/realistic-hud/assets/controls.js';
+import { createViewmodel, fitWeapon, muzzleWorld } from '../.claude/skills/first-person-weapons/assets/viewmodel.js';
+import { createBrokenGlass } from '../.claude/skills/glass/assets/mirror.js';
+import { arrangeBottles, createBottleShelf } from '../.claude/skills/glass/assets/shelf.js';
+import { makeSurface } from '../.claude/skills/threejs-materials/assets/surfaces.js';
+
+export function saloon(scene: Scene, camera: PerspectiveCamera, map: DataTexture, weapon: Object3D) {
+  const view = createViewmodel({ kick: 0.05 });
+  view.fire();
+  weapon.position.fromArray(view.update({ dt: 1 / 60, aiming: true }).position);
+  fitWeapon(weapon, camera, 50);
+  muzzleWorld(weapon.position, camera, 50);
+  const mirror = createBrokenGlass({ width: 2, height: 1, dirtMap: map });
+  mirror.setHits([{ u: 0.5, v: 0.5 }]);
+  const shelf = createBottleShelf(arrangeBottles({ width: 2 }));
+  shelf.take(0);
+  const wood = makeSurface('wood', { map, aoMap: map }, { repeat: 2 });
+  wood.wear.value = 1;
+  scene.add(mirror.mesh, shelf.group);
+}
 
 export async function jogo(renderer: WebGPURenderer, scene: Scene, camera: PerspectiveCamera, storage: Storage) {
   const progress = createProgress([{ id: 'pier', cost: 0, goals: [{ id: 'finish', text: 'Finish', met: (r) => r.won }] }]);

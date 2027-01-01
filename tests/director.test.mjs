@@ -60,7 +60,7 @@ test('the director requires a design-based plan and rejects obsolete or unsuppor
   assert.equal(run('plan').status, 0);
   const path = join(folder, 'skills-plan.json');
   const plan = JSON.parse(readFileSync(path, 'utf8'));
-  assert.equal(Object.keys(plan.skills).length, 35);
+  assert.equal(Object.keys(plan.skills).length, 36);
   assert.equal(plan.skills['game-audio'].use, false);
   assert.equal(plan.skills['realistic-water'].required, true);
   assert.equal(plan.skills['volumetric-atmosphere'].use, false);
