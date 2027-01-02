@@ -5,9 +5,14 @@ description: Start, plan or continue a whole 3D browser game, from idea to relea
 
 # Game director
 
+> Commands: `npm run <name>` and `tools/<file>` are those of the starter. In a game that does not have one, run it from the folder of the game with
+> `node "${CLAUDE_SKILL_DIR}/../../tools/run.mjs" <name or tools/file> <arguments>`. It works on that game and names any missing npm package: install it only after
+> the user's yes. `build`, `check` and `sim` belong to each game. `${CLAUDE_SKILL_DIR}` is the folder of this file. `src/sim` and `src/render` mean the rules
+> and the picture, wherever the game keeps them.
+
 ## First — discover the target architecture
 
-Before scoring, capture, smoke or a stage decision, read [the rendering guide](references/rendering.md). Run `npm run skills:architecture` in this starter or invoke `node <skill-dir>/scripts/rendering.mjs` with the absolute **game** root. Inspect the actual entry point, device branches and profile. Record engine/version, build, canvas, requested and observed backend, fallback and evidence per device. Static results are candidates only. Honor project and owner restrictions. If ambiguous, conflicting or unconfirmed, report gaps and withhold the verdict. Never run the starter suite blindly in another engine.
+Before scoring, capture, smoke or a stage decision, read [the rendering guide](references/rendering.md). Run `npm run skills:architecture` from the **game** root. Inspect the actual entry point, device branches and profile. Record engine/version, build, canvas, requested and observed backend, fallback and evidence per device. Static results are candidates only. Honor project and owner restrictions. If ambiguous, conflicting or unconfirmed, report gaps and withhold the verdict. Never run these checks blindly in another engine.
 
 
 Ten stages, one at a time. **A stage does not start without the approved file of every stage before it.** Files in `docs/game/` are the
@@ -30,9 +35,9 @@ What goes in each file: [references/stages.md](references/stages.md).
 
 ## Select project skills
 
-Use the project copies under `.claude/skills` even when user profiles have older skills. Check `studio-setup` before stage 1. Read [references/stages.md](references/stages.md) for the exact evidence due at each stage. During stage 3 run `npm run skills:plan` after writing the scene list. Read each selected skill from its local directory before doing that work. Use the stage 5 specialists for asset planning even when their final proof is due at stage 6.
+A project with its own copies under `.claude/skills` uses those. Otherwise use the ones beside this skill. Both win over older skills of the user profile, and only this skill conducts the game: do not add `threejs-game-director`. Check `studio-setup` before stage 1. Read [references/stages.md](references/stages.md) for the exact evidence due at each stage. During stage 3 run `npm run skills:plan` after writing the scene list. Read each selected skill, at the path the command prints, before doing that work. Use the stage 5 specialists for asset planning even when their final proof is due at stage 6.
 
-For a scoped change in an existing game, run `npm run skills:plan -- --task "describe the change"` instead of creating a new design or requiring the starter placeholder to be filled. Check the recommendations against the actual code and read the relevant local guides. Then, for each item of the request, write and open a brief with `prompt-first` before editing: the hooks refuse a game file that no open brief lists. A text correction can require no specialist, but still has its short brief.
+For a scoped change in an existing game, run `npm run skills:plan -- --task "describe the change"` instead of creating a new design. Check the recommendations against the actual code and read the relevant local guides. Then, for each item of the request, write and open a brief with `prompt-first` before editing. Where the lock is on, the hooks refuse a game file that no open brief lists. A text correction can require no specialist, but still has its short brief.
 
 ## At the start of every session and of every stage
 
@@ -62,6 +67,15 @@ Only when the user asks for it in their own words ("do it all without asking me"
 
 Still stop for: anything paid, publishing or making something public, deleting work of the user, and a visual gate that failed three times. At the end
 list every decision that was self-approved, so that the user can reverse it.
+
+## Rules for every game
+
+- **Nothing visible is cut in silence:** texture, mesh, crowd, sky, resolution. If something does not fit, show what is lost and wait for the yes. Approved exception: the
+  Low and Medium graphics levels of `performance-mobile`, chosen by the player or default on a phone. No level hides information of the game.
+- **Money and publishing** need the user's yes each time, with the price before.
+- **No keys in the conversation.** Never ask for an API key there.
+- **Git:** commit and push to a branch at the end of each stage, because a cloud machine can be discarded. Only one session at a time sends to `main`.
+- **Proof before "done":** show the output of the check of the game, or say what was not run.
 
 ## Two rules people try to bend
 

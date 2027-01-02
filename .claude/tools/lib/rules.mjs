@@ -45,7 +45,7 @@ export function checkSkill(name, files) {
     for (const m of text.matchAll(/\]\((?!https?:|#|mailto:)([^)#\s]+)/g)) refs.add(new URL(base + m[1], 'x://s/').pathname.slice(1));
     for (const m of text.matchAll(/(?<![\w/.-])((?:scripts|assets|references)\/[\w./-]+\.\w+)/g)) refs.add(m[1]);
     for (const m of text.matchAll(/\$\{CLAUDE_SKILL_DIR\}\/([\w./-]+\.\w+)/g)) refs.add(m[1]);
-    for (const ref of refs) if (!(ref in files)) problems.push(`${name}/${path}: refers to ${ref}, which does not exist`);
+    for (const ref of refs) if (!ref.startsWith('../') && !(ref in files)) problems.push(`${name}/${path}: refers to ${ref}, which does not exist`);
   }
   return problems;
 }

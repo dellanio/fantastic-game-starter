@@ -7,6 +7,8 @@ import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 
 export const FOLDER = 'docs/briefs';
 export const OFF = '.prompt-first-off';
+/** As a plugin the protection reaches every project of the user, so it only acts where this file is. */
+export const ON = '.prompt-first-on';
 const windows = process.platform === 'win32';
 const slash = (p) => p.replaceAll('\\', '/');
 const key = (p) => (windows ? slash(p).toLowerCase() : slash(p));
@@ -25,13 +27,23 @@ export function isGame(dir) {
       ...['README.md', 'CLAUDE.md', 'AGENTS.md'].map((f) => read(join(dir, f)).slice(0, 700))].join(' ').replace(/[-_]/g, ' ')));
 }
 
-/** Nearest game above a path, or ''. The search ends at the repository. */
-export function findGame(start) {
+/** A project that carries its own copy of this skill answers by its own hooks. */
+export const ownCopy = (root) => existsSync(join(root, '.claude/skills/prompt-first/scripts/guard.mjs'));
+const marked = (dir) => existsSync(join(dir, ON));
+
+/** Nearest game above a path, or ''. The search ends at the repository. `plugin`: only a folder with the marker counts. */
+export function findGame(start, plugin = false) {
   for (let dir = resolve(start); ; dir = dirname(dir)) {
     if (dir === homedir() || dir === dirname(dir)) return '';
-    if (isGame(dir)) return existsSync(join(dir, OFF)) ? '' : dir;
+    if (plugin ? marked(dir) : isGame(dir)) return existsSync(join(dir, OFF)) ? '' : dir;
     if (existsSync(join(dir, '.git'))) return '';
   }
+}
+
+/** The folder whose briefs count: the one the hooks protect when there is a marker, otherwise the nearest game. */
+export function briefRoot(start) {
+  const root = findGame(start, true);
+  return root && !ownCopy(root) ? root : findGame(start) || resolve(start);
 }
 
 /** Path inside the game when a change there changes the game, otherwise ''. Notes, tests, tools and prototypes are free. */

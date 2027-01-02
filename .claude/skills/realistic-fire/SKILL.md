@@ -55,4 +55,4 @@ Review a fixed seed at gameplay distance, near the flame and against a bright ba
 
 Adapted from [maxliebscher/FireyJS](https://github.com/maxliebscher/FireyJS) under MIT. The bundled modules are the fire entry point and its dependencies from the [0.2.0 runtime](https://maxliebscher.github.io/FireyJS/fireyjs-0.2.0.tgz), archive SHA-256 ab7426a85764887bd1b8cf6dab51d0514e47405e04dbb9c0693a9f19e6812eff. Retain the included copyright notice in distributions. This subset excludes the lab, fluid studies, fixtures, audio and separate smoke systems.
 
-Upstream declares Three.js >=0.185.1 and <0.188. This starter tests campfire with r188 on WebGPU and WebGL 2 via WebGPURenderer. Recheck both targets when upgrading. Do not force a second copy of Three.js or assume all presets and hardware have been tested.
+Upstream declares Three.js >=0.185.1 and <0.188. The starter tests campfire with r188 on WebGPU and WebGL 2 via WebGPURenderer. Recheck both targets when upgrading. Do not force a second copy of Three.js or assume all presets and hardware have been tested.

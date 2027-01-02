@@ -24,7 +24,7 @@ Record every key below in the top-level realism object. For na, copy the reason 
 | emissiveBloom | Compare bright emitters with nearby white surfaces. Preserve detail. |
 | acesToneMapping | Compare ACES with the chosen baseline at fixed exposure. Inspect highlights and skin tones. |
 
-For each applicable technique, isolate the effect and keep camera, time, light and exposure fixed. Implement the URL parameters in the game, using a deterministic scene. Capture the two variants with identical parameters except for variant. Each starter command captures the selected modes. For other games use verified project capture controls:
+For each applicable technique, isolate the effect and keep camera, time, light and exposure fixed. Implement the URL parameters in the game, using a deterministic scene. Capture the two variants with identical parameters except for variant. Each command captures the selected modes:
 
 ```bash
 npm run captura -- hard "camera=play&technique=softShadows&variant=before"

@@ -5,6 +5,11 @@ description: Fix a gun, pistol, rifle, bow or tool that looks fake in the player
 
 # First-person weapons
 
+> Commands: `npm run <name>` and `tools/<file>` are those of the starter. In a game that does not have one, run it from the folder of the game with
+> `node "${CLAUDE_SKILL_DIR}/../../tools/run.mjs" <name or tools/file> <arguments>`. It works on that game and names any missing npm package: install it only after
+> the user's yes. `build`, `check` and `sim` belong to each game. `${CLAUDE_SKILL_DIR}` is the folder of this file. `src/sim` and `src/render` mean the rules
+> and the picture, wherever the game keeps them.
+
 The weapon is the object the player sees longest and closest. Judge it at full size in the game camera, hip and aimed, in
 the darkest and the brightest place of the level.
 
@@ -20,7 +25,7 @@ Fix in this order. A later step does not hide an earlier one.
 
 ## Model
 
-Look for a licensed model first with `light-assets` and the sources in the project rules. Invented maker, no real brand or engraving.
+Look for a licensed model first with `light-assets` and the free sources in `object-modeling`. Invented maker, no real brand or engraving.
 Nothing fits? Start with a picture: `object-modeling` makes the four-view reference, with the moving parts described, then the model is built and compared with it.
 Start from 20 to 45 thousand triangles and 2048 textures for what fills the screen, then measure. Keep hammer, cylinder,
 trigger, slide or lever, magazine and each loose cartridge as named parts with the pivot in the right place, plus an empty

@@ -1,6 +1,6 @@
 # Offline report
 
-Write UTF-8 audit.json in a fresh evidence folder. Run `node "<absolute skill directory>/scripts/report.mjs" "<folder>/audit.json"` with Node 22.18+ and sharp installed in the starter. Open Revisao-Qualidade-Visual.html locally. Existing reports are protected from overwrite. Keep secrets and personal information out. Example blocked card:
+Write UTF-8 audit.json in a fresh evidence folder. Run `node "<absolute skill directory>/scripts/report.mjs" "<folder>/audit.json"` with Node 22.18+, from the folder of a game that has sharp installed. Open Revisao-Qualidade-Visual.html locally. Existing reports are protected from overwrite. Keep secrets and personal information out. Example blocked card:
 
 ```json
 {

@@ -19,7 +19,7 @@ two different problems.
 | `npx gltf-transform etc1s`, `uastc` | only with the `ktx` program installed | - | fails with `command -v ktx` otherwise |
 | `npx gltf-transform webp`, `resize` | - | yes | works as installed |
 
-Keep the original textures and use `tools/kit/pack.mjs` for KTX2 in this starter. WebP is incompatible with the project pipeline.
+Keep the original textures and use `tools/kit/pack.mjs` for KTX2. WebP is incompatible with this pipeline.
 
 ## What breaks, and why
 

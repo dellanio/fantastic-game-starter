@@ -1,8 +1,8 @@
 import { existsSync } from 'node:fs';
 import { webProfile } from '../.claude/skills/game-director/scripts/rendering.mjs';
-import { chromium } from 'playwright-core';
-import sharp from 'sharp';
-import { createServer, preview } from 'vite';
+import { need } from '../.claude/tools/lib/packages.mjs';
+
+const [{ chromium }, { default: sharp }, { createServer, preview }] = await need('playwright-core', 'sharp', 'vite');
 
 export function graphicsURL(base, mode, extra = '') {
   const url = new URL(base);
@@ -39,12 +39,22 @@ async function checkPage(page, url, mode, run, profile) {
         return context;
       };
       window.__starterContext = canvas => contexts.get(canvas);
+      // The starter draws on #view. Any other game: the largest canvas that already has a context.
+      window.__gameCanvas = () => document.querySelector('#view') ??
+        [...document.querySelectorAll('canvas')].filter(c => contexts.has(c)).sort((a, b) => b.width * b.height - a.width * a.height)[0] ?? null;
     });
     await page.goto(url.href);
-    await page.waitForSelector('body[data-ready]', { timeout: 90_000 });
+    const ready = await page.waitForFunction(() => document.body?.hasAttribute('data-ready') ? 'marked'
+      : !document.querySelector('#view') && window.__gameCanvas() ? 'drawn' : false, null, { timeout: 90_000 });
+    if (await ready.jsonValue() === 'drawn') {
+      // This game does not say when its first scene is on screen: wait until nothing loads any more, then a little longer.
+      await page.waitForLoadState('networkidle', { timeout: 60_000 });
+      await page.waitForTimeout(3000);
+      console.log('note  no data-ready on body: the picture was taken 3 s after loading. Set document.body.dataset.ready when the first scene is drawn');
+    }
     // Inspect the initialized canvas. The default URL alone does not prove WebGPU ran.
-    const actual = await page.locator('#view').evaluate(canvas => {
-      const record = window.__starterContext(canvas);
+    const actual = await page.evaluate(() => {
+      const record = window.__starterContext(window.__gameCanvas());
       if (!record) return null;
       const { mode, context } = record;
       const gpu = mode === 'webgpu' && context.getConfiguration();
@@ -71,9 +81,9 @@ export async function runGraphics({ extra, fixture = false, hardware = false, vi
   const profile = webProfile();
   if (profile.modes.includes('webgl') || (profile.renderer?.includes('WebGPU') &&
       profile.modes.includes('webgl2') && !profile.selector && profile.detected.includes('webgpu'))) {
-    throw Error('This starter harness cannot force the requested backend. Use the target game adapter.');
+    throw Error('This harness cannot force the requested backend: the game has no ?webgl switch. Allow one backend in docs/rendering-profile.json, or use the controls of the game.');
   }
-  if (!fixture && !existsSync('dist/index.html')) throw new Error('Run npm run build first.');
+  if (!fixture && !existsSync('dist/index.html')) throw new Error('dist/index.html not found. Build the game into dist first (npm run build).');
   const address = { host: '127.0.0.1', port: 0 };
   const server = fixture
     ? await createServer({ configFile: false, logLevel: 'error', server: { ...address, hmr: false, watch: null } })
@@ -82,7 +92,8 @@ export async function runGraphics({ extra, fixture = false, hardware = false, vi
   let browser;
   try {
     if (fixture) await server.listen();
-    const base = `http://127.0.0.1:${server.httpServer.address().port}/${fixture ? 'tests/graphics/' : ''}`;
+    const folder = fixture ? '/tests/graphics/' : server.config.base.startsWith('/') ? server.config.base : '/';
+    const base = `http://127.0.0.1:${server.httpServer.address().port}${folder}`;
     const executablePath = [process.env.CHROME, '/opt/pw-browsers/chromium', '/usr/bin/chromium', '/usr/bin/chromium-browser',
       '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/local/bin/google-chrome'].find((p) => p && existsSync(p));
     browser = await chromium.launch({

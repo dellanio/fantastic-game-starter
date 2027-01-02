@@ -5,7 +5,14 @@ description: "Assemble or rebuild a whole realistic scene in Three.js r188 WebGP
 
 # Scene graphics with WebGPU and TSL
 
+> Commands: `npm run <name>` and `tools/<file>` are those of the starter. In a game that does not have one, run it from the folder of the game with
+> `node "${CLAUDE_SKILL_DIR}/../../tools/run.mjs" <name or tools/file> <arguments>`. It works on that game and names any missing npm package: install it only after
+> the user's yes. `build`, `check` and `sim` belong to each game. `${CLAUDE_SKILL_DIR}` is the folder of this file. `src/sim` and `src/render` mean the rules
+> and the picture, wherever the game keeps them.
+
 Use the project's `WebGPURenderer` from `three/webgpu` and nodes from `three/tsl`. Await `renderer.init()` before loading compressed textures or querying the backend. Share one node graph with the WebGL 2 fallback. Use `?webgl` only to test that path.
+
+In a WebGPU game ignore recipes, from other skills too, with `WebGLRenderer`, `EffectComposer`, `ShaderMaterial`, `onBeforeCompile`, `AmbientLight` or `HemisphereLight`, and never run a `create_threejs_game.py`. A game that already runs on `WebGLRenderer` keeps it: changing the renderer is a decision of the user.
 
 ## Choose a representative view
 
@@ -69,5 +76,5 @@ Use the returned render method once per animation frame. The module owns the `Re
 
 - Check composition, silhouette, materials, lighting, people, ground contact, depth, colour, motion and readability against the same camera reference. Use the project's `visual-gate` for scoring.
 - Inspect near/far shadow transitions and specular highlights in motion. Watch edges of reflective surfaces and the underside of feet. Check narrow and wide viewports.
-- Run `npm run check` and `npm run captura -- graphics` in the starter. Compare both images. Record the active backend and any difference, including missing reflections or altered exposure.
+- Run `npm run check` and `npm run captura -- graphics`. Compare both images. Record the active backend and any difference, including missing reflections or altered exposure.
 - Inspect `renderer.info.render.drawCalls` after rendering. Account for shadows, reflection and post passes separately. Get approval before any visible reduction in detail, resolution, lighting or population. Dispose owned nodes and materials on unload.

@@ -144,8 +144,41 @@ test('only games are protected, and a project with its own copy answers once', (
   assert.equal(g.tool('Edit', input), 'deny');
 });
 
+test('as a plugin it touches nothing until the user asks for the lock in that game', (t) => {
+  const g = game(t, { 'README.md': '# A game', 'docs/GDD.md': 'x', 'docs/briefs/old.md': 'x' }), plugin = ['--plugin'];
+  const edit = (path) => g.tool('Edit', { file_path: join(g.root, path) }, plugin);
+  assert.equal(g.hook('UserPromptSubmit', {}, plugin), null);
+  assert.equal(edit('src/street.ts'), 'free');
+  g.put('src/street.ts', 'changed by a script\n');
+  assert.equal(g.hook('Stop', {}, plugin), null);
+  g.put('src/street.ts', 'asphalt.roughness = 0.9;\n');
+
+  assert.equal(g.brief('on').status, 0);
+  assert.ok(existsSync(join(g.root, '.prompt-first-on')));
+  assert.match(g.hook('UserPromptSubmit', {}, plugin).hookSpecificOutput.additionalContext, /do not edit from the message/);
+  assert.equal(edit('src/street.ts'), 'deny');
+  assert.equal(edit('.prompt-first-on'), 'deny', 'only the user removes the lock');
+  assert.equal(g.tool('Bash', { command: 'rm .prompt-first-on' }, plugin), 'deny');
+  g.put('docs/briefs/wet-street.md', good);
+  assert.equal(g.brief('open', 'wet-street').status, 0);
+  assert.equal(edit('src/street.ts'), 'free');
+  assert.equal(edit('src/gun.ts'), 'deny');
+  g.put('.prompt-first-off', '');
+  assert.equal(edit('src/gun.ts'), 'free');
+});
+
+test('the lock follows the folder of the marker, also above a package that looks like a game', (t) => {
+  const g = game(t, { 'packages/play/package.json': '{"name":"my-game","dependencies":{"three":"1"}}', 'packages/play/README.md': 'a game', 'packages/play/src/a.ts': 'speed = 1.5;\n', '.prompt-first-on': '' });
+  const edit = () => g.tool('Edit', { file_path: join(g.root, 'packages/play/src/a.ts') }, ['--plugin']);
+  assert.equal(edit(), 'deny');
+  g.put('docs/briefs/speed.md', good.replace('- src/street.ts\n', '- packages/play/src/a.ts\n').replace('- src/street.ts:1 `asphalt.roughness = 0.9;`', '- packages/play/src/a.ts:1 `speed = 1.5;`'));
+  const open = spawnSync(process.execPath, [join(skill, 'scripts/brief.mjs'), 'open', 'speed'], { cwd: join(g.root, 'packages/play'), env: { ...process.env, PROMPT_FIRST_STATE: join(g.root, '.git/state') }, encoding: 'utf8' });
+  assert.equal(open.status, 0, open.stderr);
+  assert.equal(edit(), 'free');
+});
+
 test('the hook commands of Claude Code and Codex really start the guard, in the shell each one uses', (t) => {
-  const g = game(t), root = join(import.meta.dirname, '..'), plain = { ...process.env, CLAUDE_PLUGIN_ROOT: root, CLAUDE_PROJECT_DIR: root, PLUGIN_ROOT: root, PROMPT_FIRST_STATE: join(g.root, '.git/state') };
+  const g = game(t, { '.prompt-first-on': '' }), root = join(import.meta.dirname, '..'), plain = { ...process.env, CLAUDE_PLUGIN_ROOT: root, CLAUDE_PROJECT_DIR: root, PLUGIN_ROOT: root, PROMPT_FIRST_STATE: join(g.root, '.git/state') };
   const input = JSON.stringify({ session_id: 'h', cwd: g.root, hook_event_name: 'PreToolUse', tool_name: 'Write', tool_input: { file_path: join(g.root, 'src/street.ts') } });
   const windows = process.platform === 'win32';
   for (const [file, shells] of [

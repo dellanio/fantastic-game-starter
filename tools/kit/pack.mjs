@@ -1,12 +1,10 @@
 // node pack.mjs in.glb out.glb [--max 1024] [--etc1s]     textures to KTX2, geometry to meshopt. Names stay, empty nodes too.
 // Nothing visible is lost by default: textures keep their size and use UASTC, positions move at most 0.05 mm, animation is kept exact.
 // The two options do cut quality, so they need the user's yes: --max shrinks textures, --etc1s makes colour about 6 times lighter and visibly rougher.
-import { NodeIO, getBounds } from '@gltf-transform/core';
-import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
-import { dedup, prune, textureCompress, reorder, quantize } from '@gltf-transform/functions';
-import { MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
-import { ktx2 } from 'ktx2-encoder/gltf-transform';
-import sharp from 'sharp'; import { mkdirSync, statSync } from 'node:fs'; import { dirname } from 'node:path'; import { parseArgs } from 'node:util';
+import { mkdirSync, statSync } from 'node:fs'; import { dirname } from 'node:path'; import { parseArgs } from 'node:util';
+import { need } from '../../.claude/tools/lib/packages.mjs';
+const [{ NodeIO, getBounds }, { ALL_EXTENSIONS, EXTMeshoptCompression }, { dedup, prune, textureCompress, reorder, quantize }, { MeshoptEncoder, MeshoptDecoder }, { ktx2 }, { default: sharp }] =
+  await need('@gltf-transform/core', '@gltf-transform/extensions', '@gltf-transform/functions', 'meshoptimizer', 'ktx2-encoder/gltf-transform', 'sharp');
 const { values: { max, etc1s }, positionals: [src, out] } = parseArgs({ allowPositionals: true, options: { max: { type: 'string' }, etc1s: { type: 'boolean', default: false } } });
 if (!src || !out) { console.error('node pack.mjs in.glb out.glb [--max 1024] [--etc1s]'); process.exit(2); }
 await MeshoptEncoder.ready;

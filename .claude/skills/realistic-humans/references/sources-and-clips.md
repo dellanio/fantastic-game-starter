@@ -2,16 +2,16 @@
 
 Contents: files, clips, joining both, traps.
 
-## Starter workflow
+## From the catalogue to the game
 
-Use the original Rocketbox checkout prepared by the starter. Keep the uncompressed export under `source/`. For example:
+Use the original Rocketbox checkout and the Blender that `tools/kit/setup.sh` prepares (about 820 MB: ask first). Keep the uncompressed export under `source/`. For example:
 
 ```bash
 ~/blender/bin/python tools/kit/person.py Female_Adult_01 f_walk_neutral_04,f_idle_neutral_01 source/Female_Adult_01.glb
 node tools/kit/pack.mjs source/Female_Adult_01.glb public/models/Female_Adult_01.glb
 ```
 
-Confirm the exported clip names after packing before setting `walkClipName`. Use matching names across variants. The third-party conversion below documents conventions only. Keep its WebP files out of the starter.
+Confirm the exported clip names after packing before setting `walkClipName`. Use matching names across variants. The third-party conversion below documents conventions only. Keep its WebP files out of the game.
 
 ## Standalone conversion reference
 

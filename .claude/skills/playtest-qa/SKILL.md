@@ -5,9 +5,14 @@ description: Test a 3D browser game before people play or it is published - cons
 
 # Playtest and QA
 
+> Commands: `npm run <name>` and `tools/<file>` are those of the starter. In a game that does not have one, run it from the folder of the game with
+> `node "${CLAUDE_SKILL_DIR}/../../tools/run.mjs" <name or tools/file> <arguments>`. It works on that game and names any missing npm package: install it only after
+> the user's yes. `build`, `check` and `sim` belong to each game. `${CLAUDE_SKILL_DIR}` is the folder of this file. `src/sim` and `src/render` mean the rules
+> and the picture, wherever the game keeps them.
+
 ## First — discover the target architecture
 
-Before scoring, capture, smoke or a stage decision, read the rendering guide (rendering.md under the sibling game-director references directory). Run `npm run skills:architecture` in this starter or invoke rendering.mjs from the installed game-director scripts directory via Node with the absolute **game** root. Inspect the actual entry point, device branches and profile. Record engine/version, build, canvas, requested and observed backend, fallback and evidence per device. Static results are candidates only. Honor project and owner restrictions. If ambiguous, conflicting or unconfirmed, report gaps and withhold the verdict. Never run the starter suite blindly in another engine.
+Before scoring, capture, smoke or a stage decision, read the rendering guide (rendering.md under the sibling game-director references directory). Run `npm run skills:architecture` from the **game** root. Inspect the actual entry point, device branches and profile. Record engine/version, build, canvas, requested and observed backend, fallback and evidence per device. Static results are candidates only. Honor project and owner restrictions. If ambiguous, conflicting or unconfirmed, report gaps and withhold the verdict. Never run these checks blindly in another engine.
 
 
 An agent finds errors. A person finds confusion. Stage 9 needs both, and neither replaces the other.
@@ -21,10 +26,10 @@ From the repository root, use a current Chromium or Chrome. Set `CHROME` to its 
 
 ```bash
 npm run build
-npm run test:graphics
+npm run smoke
 ```
 
-The starter smoke script checks the active canvas for each selected backend. Its dual configuration uses the default URL for WebGPU and `?webgl` for WebGL 2. A silent fallback fails. A separate scene exercises the skill modules, checks that coating and impact change pixels, checks recovery and compares the two backends when requested. The full `npm run check` includes both tests.
+The smoke checks the active canvas for each selected backend. Its dual configuration uses the default URL for WebGPU and `?webgl` for WebGL 2. A silent fallback fails. In the starter, `npm run test:graphics` adds a separate scene that exercises the skill modules, checks that coating and impact change pixels, checks recovery and compares the two backends when requested. The full `npm run check` includes both tests.
 
 The smoke script fails on `pageerror` or `console.error`, checks that animation frames keep coming,
 that the picture is not blank, and that the move key is received. If idle frames already differ, it also fails when

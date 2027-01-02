@@ -5,6 +5,11 @@ description: Create or fix everything written over the game - menus, HUD, button
 
 # Realistic HUD
 
+> Commands: `npm run <name>` and `tools/<file>` are those of the starter. In a game that does not have one, run it from the folder of the game with
+> `node "${CLAUDE_SKILL_DIR}/../../tools/run.mjs" <name or tools/file> <arguments>`. It works on that game and names any missing npm package: install it only after
+> the user's yes. `build`, `check` and `sim` belong to each game. `${CLAUDE_SKILL_DIR}` is the folder of this file. `src/sim` and `src/render` mean the rules
+> and the picture, wherever the game keeps them.
+
 The 3D picture is the game. The HUD is only the information needed for the next decision, plus the few controls that
 cannot live in the world. Menus use the same type, colour and quiet as the scene: no neon arcade frame on a wet street.
 

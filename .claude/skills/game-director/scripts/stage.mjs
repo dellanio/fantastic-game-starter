@@ -7,7 +7,7 @@ import { parseArgs } from 'node:util';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { review } from './review.mjs';
-import { coreStages, verifyPlan } from './plan.mjs';
+import { coreStages, skillPath, verifyPlan } from './plan.mjs';
 
 const STAGES = ['01-gdd', '02-art-direction', '03-scenes', '04-prototype', '05-assets', '06-vertical-slice', '07-visual-gate', '08-production', '09-playtest', '10-release'];
 let args;
@@ -54,7 +54,7 @@ function checkStages(count) {
     }
   }
   if (command === 'start' && !errors.some(Boolean)) {
-    for (const name of active) console.log('Read .claude/skills/' + name + '/SKILL.md');
+    for (const name of active) console.log('Read ' + skillPath(name, values.dir));
   }
   return errors;
 }

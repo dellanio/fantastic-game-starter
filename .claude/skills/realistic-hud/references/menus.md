@@ -48,7 +48,7 @@ key that is in use names the action that has it. Losing the gamepad during play 
 
 ## Sizes
 
-`npm run test:graphics` repeats the HUD checks at 320, 375, 768, 1024 and 1440 pixels wide and, for phones, at 393x659, 375x553,
+`npm run smoke` repeats the HUD checks at 320, 375, 768, 1024 and 1440 pixels wide and, for phones, at 393x659, 375x553,
 360x640, 844x390 and 667x375. Phone sizes also require targets of 44 px. Give each screen an address parameter and check it with
-`node .claude/skills/playtest-qa/scripts/smoke.mjs "screen=settings"`.
+`npm run smoke -- "screen=settings"`.
 Check the longest language, not only the first one.

@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // Check the production build in all required backends, including controls and HTML overlays.
-import sharp from 'sharp';
 import { runGraphics } from '../../../../tools/graphics.mjs';
+import { need } from '../../../tools/lib/packages.mjs';
 import { auditSizes } from './hud.mjs';
+
+const [{ default: sharp }] = await need('sharp');
 
 async function rawShot(page) {
   return sharp(await page.screenshot({ type: 'png' })).resize(160, 90, { fit: 'fill' }).removeAlpha().raw().toBuffer();
@@ -15,7 +17,7 @@ function meanDiff(a, b) {
 
 await runGraphics({ extra: process.argv[2] }, async (page) => {
   const errors = [];
-  await page.click('#view');
+  await (await page.evaluateHandle(() => window.__gameCanvas())).click();
 
   // Wait for real animation callbacks. A slow software renderer is not a frozen one.
   await page.evaluate(() => new Promise((resolve) => {

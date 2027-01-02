@@ -102,6 +102,11 @@ export function selectTask(text) {
 }
 
 const skillRoot = fileURLToPath(new URL('../../', import.meta.url));
+/** Where to read a skill: the copy of the project, or the one of the plugin this script came with. */
+export const skillPath = (name, dir = '.') => {
+  const local = '.claude/skills/' + name + '/SKILL.md';
+  return existsSync(join(dir, local)) ? local : join(skillRoot, name, 'SKILL.md').replaceAll('\\', '/');
+};
 const digest = text => createHash('sha256').update(text.replaceAll('\r\n', '\n')).digest('hex');
 const read = file => readFileSync(file, 'utf8');
 const planFile = 'skills-plan.json';
@@ -181,8 +186,8 @@ function main() {
   const { values } = parseArgs({ options: { dir: { type: 'string', default: '.' }, task: { type: 'string' } } });
   if (values.task !== undefined) {
     const names = selectTask(values.task);
-    console.log(names.map(name => '.claude/skills/' + name + '/SKILL.md').join('\n') || 'No specialist suggested');
-    console.log('Before editing write the brief: .claude/skills/prompt-first/SKILL.md');
+    console.log(names.map(name => skillPath(name, values.dir)).join('\n') || 'No specialist suggested');
+    console.log('Before editing write the brief: ' + skillPath('prompt-first', values.dir));
   } else {
     const folder = join(resolve(values.dir), 'docs/game');
     const file = join(folder, planFile);
@@ -204,7 +209,7 @@ function main() {
     writeFileSync(file, JSON.stringify(next, null, 2) + '\n');
     console.log('Review ' + file);
     for (const [name, item] of Object.entries(next.skills)) {
-      if (item.use) console.log(item.stage, '.claude/skills/' + name + '/SKILL.md');
+      if (item.use) console.log(item.stage, skillPath(name, values.dir));
     }
   }
 }

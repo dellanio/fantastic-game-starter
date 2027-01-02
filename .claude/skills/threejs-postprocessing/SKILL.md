@@ -5,7 +5,12 @@ description: Add or fix full-screen effects - blur of the background (depth of f
 
 # Post-processing with WebGPU and TSL
 
-Start with the existing `WebGPURenderer`. Await initialization, set the tone curve and exposure once, and keep one final `RenderPipeline`. Use the same TSL graph on WebGPU and the WebGL 2 fallback. In the starter, extend `lighting-final-image` or pass its `effect` callback. The standalone example below is for a scene without a final graph.
+> Commands: `npm run <name>` and `tools/<file>` are those of the starter. In a game that does not have one, run it from the folder of the game with
+> `node "${CLAUDE_SKILL_DIR}/../../tools/run.mjs" <name or tools/file> <arguments>`. It works on that game and names any missing npm package: install it only after
+> the user's yes. `build`, `check` and `sim` belong to each game. `${CLAUDE_SKILL_DIR}` is the folder of this file. `src/sim` and `src/render` mean the rules
+> and the picture, wherever the game keeps them.
+
+Start with the existing `WebGPURenderer`. Await initialization, set the tone curve and exposure once, and keep one final `RenderPipeline`. Use the same TSL graph on WebGPU and the WebGL 2 fallback. Where `lighting-final-image` is in use, extend it or pass its `effect` callback. The standalone example below is for a scene without a final graph.
 
 ## HDR and bloom
 
@@ -44,7 +49,7 @@ const pipeline = new RenderPipeline(renderer, hdr.rgb.add(glow.rgb));
 - Depth of field needs view-space depth. Use `world.getViewZNode()` and the `dof` node from `three/addons/tsl/display/DepthOfFieldNode.js`. Keep the HUD outside the blur. Check thin objects and foreground edges.
 - Configure MSAA when creating the renderer. For a temporal technique, check the node's jitter and sample requirements before enabling it. Test camera cuts and history resets.
 
-Update uniforms for parameter changes. If replacing the output graph, assign `pipeline.outputNode` and set `pipeline.needsUpdate = true`. Dispose abandoned resources. Verify both backends with `npm run check` in the starter.
+Update uniforms for parameter changes. If replacing the output graph, assign `pipeline.outputNode` and set `pipeline.needsUpdate = true`. Dispose abandoned resources. Verify both backends with `npm run check`.
 
 ## Cinematic eye focus
 

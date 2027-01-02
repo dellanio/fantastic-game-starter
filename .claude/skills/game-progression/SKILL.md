@@ -5,6 +5,11 @@ description: Fix a game that is boring, has no goal or loses progress - levels, 
 
 # Game progression
 
+> Commands: `npm run <name>` and `tools/<file>` are those of the starter. In a game that does not have one, run it from the folder of the game with
+> `node "${CLAUDE_SKILL_DIR}/../../tools/run.mjs" <name or tools/file> <arguments>`. It works on that game and names any missing npm package: install it only after
+> the user's yes. `build`, `check` and `sim` belong to each game. `${CLAUDE_SKILL_DIR}` is the folder of this file. `src/sim` and `src/render` mean the rules
+> and the picture, wherever the game keeps them.
+
 A beautiful scene without a goal is looked at once. This skill decides why the player goes on, keeps what was earned and
 proves the game can be won. Rules and results live in `src/sim`. Saving and menus live outside it.
 

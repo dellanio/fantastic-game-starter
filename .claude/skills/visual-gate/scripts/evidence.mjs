@@ -1,8 +1,10 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, realpathSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
-import sharp from 'sharp';
+import { need } from '../../../tools/lib/packages.mjs';
 import { readTechniques } from './techniques.mjs';
+
+const [{ default: sharp }] = await need('sharp');
 
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 

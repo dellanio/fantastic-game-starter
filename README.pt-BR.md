@@ -92,6 +92,41 @@ flowchart LR
 
 ---
 
+## 🔌 Use as skills em qualquer jogo Three.js (plugin)
+
+O repositório também é um plugin para Claude Code e Codex. Instale uma vez e as 38 skills chegam a todos os projetos, sem copiar arquivos. Para começar um jogo com a base inteira, peça um jogo novo com a `studio-setup` ou use o modelo abaixo.
+
+**Claude Code**, dentro de uma sessão:
+
+```text
+/plugin install fantastic-game-starter --marketplace dellanio/fantastic-game-starter
+```
+
+**Conta do Claude** (claude.ai, Cowork e sessões na nuvem): abra **Customize > Plugins**, escolha **Add > Add marketplace**, informe `dellanio/fantastic-game-starter` e adicione o plugin. Uma conversa nova já o carrega. O chat do claude.ai lê as skills e ignora os hooks.
+
+**Codex:**
+
+```bash
+codex plugin marketplace add dellanio/fantastic-game-starter
+codex plugin add fantastic-game-starter@fantastic-game-starter
+```
+
+O Codex não roda os hooks de um plugin antes da sua aprovação: abra `/hooks` numa sessão e revise os três. Ele pede de novo quando uma atualização os muda. Sem a aprovação, as skills funcionam e a trava não.
+
+| | Claude Code | Codex |
+| --- | --- | --- |
+| Atualizar | `claude plugin marketplace update fantastic-game-starter` e depois `claude plugin update fantastic-game-starter@fantastic-game-starter` | `codex plugin marketplace upgrade fantastic-game-starter` e depois a linha `plugin add` de novo |
+| Remover | `claude plugin uninstall fantastic-game-starter@fantastic-game-starter` | `codex plugin remove fantastic-game-starter@fantastic-game-starter` |
+
+**O que muda fora do starter**
+
+- **Comandos.** Quando o jogo não tem `npm run captura`, `perf`, `assets` e os outros, a skill roda o script que veio no plugin. Ele lê e grava na pasta do jogo. Se faltar um pacote npm, ele diz qual, e o agente pergunta antes de instalar.
+- **Captura, smoke e desempenho** precisam de um build em `dist` e de `vite`, `playwright-core` e `sharp` no jogo. Usam o canvas `#view` ou, sem ele, o maior da página.
+- **A trava da `prompt-first` vem desligada.** Ela só age no jogo em que você pediu, o que cria o arquivo `.prompt-first-on`. Apague o arquivo para desligar. Um jogo feito a partir deste modelo mantém a própria trava, como antes.
+- **Espaço.** O Claude Code baixa sozinho os pacotes npm listados no `package.json` de qualquer plugin, para o cache dele e sem rodar os scripts dos pacotes. Não há opção para desligar isso.
+
+---
+
 ## 📦 Começar um jogo
 
 - [ ] **1. Criar o repositório.** No GitHub, **Use this template**, privado. O botão só aparece com **Template repository** marcado nas Settings deste repositório. No ambiente de nuvem do Claude Code, libere `api.polyhaven.com`, `dl.polyhaven.org`, `ambientcg.com` e `download.blender.org`. Para o game-assets, também `huggingface.co`, `*.hf.co` e `raw.githubusercontent.com`; fonte bloqueada só fica de fora da busca.
@@ -99,6 +134,12 @@ flowchart LR
 
   ```bash
   sed -i 's/Nome do Jogo/Meu Jogo/g; s/nome-do-jogo/meu-jogo/g' CLAUDE.md index.html package.json package-lock.json
+  ```
+
+  Depois apague as pastas que fazem do starter um plugin. Um jogo não precisa delas:
+
+  ```bash
+  rm -rf .claude-plugin .codex-plugin .agents/plugins
   ```
 
 - [ ] **3. Colar o GDD** em `docs/GDD.md`, no lugar do texto de espera.
@@ -182,7 +223,7 @@ Quem julga a meta lê só a conversa: não roda comandos nem abre arquivos. Por 
 
 ## Uso pelos agentes
 
-Ao editar cabeçalhos das skills, rode `npm run skills:sync` e versione as duas pastas. O [guia de etapas](.claude/skills/game-director/references/stages.md) define as provas em `docs/game/skills-plan.json`. Rode `npm run skills:plan` na etapa 3. Para uma correção pontual, use `npm run skills:plan -- --task "piso molhado"`. Confira as [exigências da avaliação visual](.claude/skills/visual-gate/references/realism.md) antes de montar a cena. Em jogo iniciado com versão anterior, revise as novas decisões e refaça as capturas sem metadados antes de avançar.
+Ao editar cabeçalhos das skills, rode `npm run skills:sync` e versione as duas pastas. Para a mudança chegar a quem instalou o plugin, suba `VERSION` em `tools/plugin.mjs` e rode `npm run plugin`: um plugin instalado só se atualiza quando a versão muda. O [guia de etapas](.claude/skills/game-director/references/stages.md) define as provas em `docs/game/skills-plan.json`. Rode `npm run skills:plan` na etapa 3. Para uma correção pontual, use `npm run skills:plan -- --task "piso molhado"`. Confira as [exigências da avaliação visual](.claude/skills/visual-gate/references/realism.md) antes de montar a cena. Em jogo iniciado com versão anterior, revise as novas decisões e refaça as capturas sem metadados antes de avançar.
 
 ## 🔊 Sons
 
@@ -260,7 +301,7 @@ Os testes gráficos precisam de Chrome ou Chromium recente com suporte a WebGPU 
 | `npm run captura -- nome` | Após o build, salva `nome.png` (WebGPU) e `nome-webgl.png` (WebGL 2) em `docs/game/capturas/` |
 | `npm run assets` | Confere a lista de modelos em `docs/game/05-assets.md` |
 | `npm run peso` | Tamanho de cada arquivo do build, do maior para o menor |
-| `node .claude/skills/playtest-qa/scripts/smoke.mjs` | Console, quadros, teclado e leitura do HUD no jogo compilado |
+| `npm run smoke` | Console, quadros, teclado e leitura do HUD no jogo compilado |
 
 ---
 
@@ -272,6 +313,6 @@ Leve as "Lições para o starter" do `PROGRESSO.md` do jogo para este repositór
 
 ## 📄 Licença
 
-O repositório é privado e ainda não tem uma licença própria na raiz. As skills e ferramentas em `.claude` foram adaptadas do plugin realistic-web-games, sob MIT, com os avisos de terceiros em [`.claude/licencas-plugin`](.claude/licencas-plugin). Os créditos das bibliotecas estão em [`CREDITS.md`](CREDITS.md).
+O repositório é público e ainda não tem uma licença própria na raiz. As skills e ferramentas em `.claude` foram adaptadas do plugin realistic-web-games, sob MIT, com os avisos de terceiros em [`.claude/licencas-plugin`](.claude/licencas-plugin). Os créditos das bibliotecas estão em [`CREDITS.md`](CREDITS.md).
 
 Antes da auditoria rode `npm run skills:architecture`. Confira o renderer ativo e as [regras do perfil](.claude/skills/game-director/references/rendering.md).

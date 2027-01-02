@@ -4,6 +4,7 @@ Jogo 3D realista para navegador: Three.js 0.188, TypeScript, Vite e Rapier. Resp
 
 ## Antes de começar
 - Para corrigir um jogo existente ou manter o starter, use o escopo da tarefa. Consulte `npm run skills:plan -- --task "descrição"` e leia os guias locais pertinentes. O GDD e as referências são pré-requisitos para iniciar um jogo completo.
+- O starter também é um plugin. Ao mudar uma skill ou ferramenta dele, suba `VERSION` em `tools/plugin.mjs` e rode `npm run plugin`. Skill nova precisa funcionar num jogo sem os comandos do starter: o teste `tests/plugin.test.mjs` confere.
 - Ao iniciar um jogo completo, o jogo está em `docs/GDD.md` e as referências visuais em `docs/referencias`. Se o GDD ainda tiver o texto de espera ou a pasta estiver vazia, pare e peça. Não invente o conteúdo.
 - O `README.md` traz o checklist de partida e um `/goal` por marco. Um marco por vez: no fim de cada um, pare e espere o OK do usuário.
 - Leia `PROGRESSO.md` ao abrir a sessão e atualize ao fechar cada etapa: marco, tarefa, evidência, falha e próximo comando.

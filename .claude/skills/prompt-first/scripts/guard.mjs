@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Hook for Claude Code and Codex. In a game, a file only opens for writing through the brief that lists it.
 // UserPromptSubmit: notes the time and the state of the files. PreToolUse: refuses. Stop: catches what came in through a script.
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { OFF, briefText, changes, covers, findGame, gameState, guarded, json, native, parse, save, sessionState, unfinished } from './lib.mjs';
+import { OFF, ON, briefText, changes, covers, findGame, gameState, guarded, json, native, ownCopy, parse, save, sessionState, unfinished } from './lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const event = JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, ''));
@@ -12,8 +12,9 @@ const cwd = event.cwd ?? process.cwd();
 const script = `node "${join(here, 'brief.mjs').replaceAll('\\', '/')}"`;
 const answer = (data) => { process.stdout.write(JSON.stringify(data)); process.exit(0); };
 
-/** A project that carries its own copy answers for itself, so the plugin does not ask twice. */
-const ownCopy = (root) => process.argv.includes('--plugin') && existsSync(join(root, '.claude/skills/prompt-first/scripts/guard.mjs'));
+/** As a plugin: only where the user put the marker, and never in a project that carries its own copy, so that nobody is asked twice. */
+const plugin = process.argv.includes('--plugin');
+const protectedGame = (start) => { const root = findGame(start, plugin); return plugin && root && ownCopy(root) ? '' : root; };
 
 /** Files a shell command visibly writes, from the folder it is in by then. Scripts that write by themselves are seen at the end of the turn. */
 function shellTargets(command) {
@@ -63,16 +64,16 @@ function targets() {
 const session = sessionState(event.session_id ?? 'none');
 
 if (event.hook_event_name === 'UserPromptSubmit') {
-  const root = findGame(cwd);
-  if (root && ownCopy(root)) process.exit(0);
+  const root = protectedGame(cwd);
   save(session, { at: Date.now(), root, before: root ? changes(root) : null, used: [] });
   if (root) answer({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext:
     `Prompt first (skill prompt-first). If this message asks for changes in the game, do not edit from the message itself. Split it into items. For each one: read the code and look at the reference picture, then \`${script} new <item> "request"\`, fill docs/briefs/<item>.md (files, root cause with quoted code, exact PBR, physics or gameplay values, acceptance), show the user a short version and run \`open <item>\`. Only the files listed there open for writing. Finish with \`done <item>\`. Same item as before: just \`open\` again. A question needs no brief.` } });
 } else if (event.hook_event_name === 'PreToolUse') {
   const refused = [], state = json(session);
   for (const target of targets()) {
-    const file = resolve(cwd, native(target)), root = findGame(dirname(file));
-    const path = root && !ownCopy(root) && guarded(root, file);
+    const file = resolve(cwd, native(target)), root = protectedGame(dirname(file));
+    if (plugin && root && file === join(root, ON)) { refused.push(`${ON} keeps this protection on and only the user removes it`); continue; }
+    const path = root && guarded(root, file);
     if (!path) continue;
     if (path === OFF) { refused.push(`${OFF} turns this protection off and only the user creates it`); continue; }
     const open = Object.entries(json(gameState(root))), match = open.filter(([, b]) => covers(b.files, path));

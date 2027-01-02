@@ -1,0 +1,18 @@
+{
+  "name": "fantastic-game-starter",
+  "owner": {
+    "name": "dellanio"
+  },
+  "metadata": {
+    "description": "38 skills to build, fix and prove realistic 3D browser games in Three.js, and a base project for a new one."
+  },
+  "plugins": [
+    {
+      "name": "fantastic-game-starter",
+      "source": "./",
+      "description": "38 skills to build, fix and prove realistic 3D browser games in Three.js, and a base project for a new one.",
+      "version": "0.2.0",
+      "category": "development"
+    }
+  ]
+}
