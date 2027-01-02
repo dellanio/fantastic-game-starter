@@ -18,8 +18,8 @@ test('everyday requests reach their skill without a long list of guesses', () =>
 
 test('every skill is covered and its description works when only the first line is shown', () => {
   const covered = new Set(pairs.map(([, skill]) => skill));
-  // Three writing guides that people do not ask for by symptom.
-  const guides = ['threejs-aaa-graphics-builder', 'threejs-lighting', 'threejs-shaders'];
+  // Guides that people do not ask for by symptom.
+  const guides = ['prompt-first', 'threejs-aaa-graphics-builder', 'threejs-lighting', 'threejs-shaders'];
   assert.deepEqual(SKILLS.filter((s) => !covered.has(s)).sort(), guides);
   const starts = new Set();
   for (const name of SKILLS) {

@@ -1,0 +1,41 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/.claude/skills/prompt-first/scripts/guard.mjs\" --plugin",
+            "timeout": 20,
+            "commandWindows": "node \"%PLUGIN_ROOT%\\.claude\\skills\\prompt-first\\scripts\\guard.mjs\" --plugin"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "apply_patch|Edit|Write|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/.claude/skills/prompt-first/scripts/guard.mjs\" --plugin",
+            "timeout": 20,
+            "commandWindows": "node \"%PLUGIN_ROOT%\\.claude\\skills\\prompt-first\\scripts\\guard.mjs\" --plugin"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/.claude/skills/prompt-first/scripts/guard.mjs\" --plugin",
+            "timeout": 20,
+            "commandWindows": "node \"%PLUGIN_ROOT%\\.claude\\skills\\prompt-first\\scripts\\guard.mjs\" --plugin"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 export const SKILLS = [
   'game-progression', 'performance-mobile', 'first-person-weapons',
   'glass', 'character-movements', 'cloud-atlas', 'dynamic-weather', 'realistic-rain', 'realistic-fire', 'realistic-vegetation', 'realistic-skin', 'ambient-occlusion', 'volumetric-atmosphere', 'realistic-water',
-  'game-director', 'studio-setup', 'one-page-gdd', 'art-direction',
+  'game-director', 'prompt-first', 'studio-setup', 'one-page-gdd', 'art-direction',
   'light-assets', 'object-modeling', 'realistic-humans', 'humanoit-character-modeling',
   'water-wet-surfaces', 'lighting-final-image', 'visual-gate', 'game-art-audit',
   'gameplay-feel', 'realistic-hud', 'sound-sources', 'game-audio', 'playtest-qa',

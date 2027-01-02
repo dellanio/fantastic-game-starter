@@ -1,0 +1,41 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/.claude/skills/prompt-first/scripts/guard.mjs\"",
+            "timeout": 20,
+            "commandWindows": "node .claude/skills/prompt-first/scripts/guard.mjs"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "apply_patch|Edit|Write|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/.claude/skills/prompt-first/scripts/guard.mjs\"",
+            "timeout": 20,
+            "commandWindows": "node .claude/skills/prompt-first/scripts/guard.mjs"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/.claude/skills/prompt-first/scripts/guard.mjs\"",
+            "timeout": 20,
+            "commandWindows": "node .claude/skills/prompt-first/scripts/guard.mjs"
+          }
+        ]
+      }
+    ]
+  }
+}

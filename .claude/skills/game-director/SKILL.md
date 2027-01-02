@@ -32,7 +32,7 @@ What goes in each file: [references/stages.md](references/stages.md).
 
 Use the project copies under `.claude/skills` even when user profiles have older skills. Check `studio-setup` before stage 1. Read [references/stages.md](references/stages.md) for the exact evidence due at each stage. During stage 3 run `npm run skills:plan` after writing the scene list. Read each selected skill from its local directory before doing that work. Use the stage 5 specialists for asset planning even when their final proof is due at stage 6.
 
-For a scoped change in an existing game, run `npm run skills:plan -- --task "describe the change"` instead of creating a new design or requiring the starter placeholder to be filled. Check the recommendations against the actual code, read relevant local guides and record the change and test result in the handoff. A text correction can require no specialist.
+For a scoped change in an existing game, run `npm run skills:plan -- --task "describe the change"` instead of creating a new design or requiring the starter placeholder to be filled. Check the recommendations against the actual code and read the relevant local guides. Then, for each item of the request, write and open a brief with `prompt-first` before editing: the hooks refuse a game file that no open brief lists. A text correction can require no specialist, but still has its short brief.
 
 ## At the start of every session and of every stage
 
@@ -76,7 +76,7 @@ Higgsfield, Meshy and Tripo are optional and the game must be possible without t
 ## Small games and small asks
 
 A weekend game has the same ten stages with files of ten lines. A fix in an existing game needs no stages: use the skill of that
-subject. A project that already has code but no files: write 1 to 3 from what exists, have them approved, then continue from where it really is.
+subject, after the brief of `prompt-first`. A project that already has code but no files: write 1 to 3 from what exists, have them approved, then continue from where it really is.
 
 ## Sources
 

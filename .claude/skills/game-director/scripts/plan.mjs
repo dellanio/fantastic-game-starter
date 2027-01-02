@@ -8,7 +8,7 @@ import { readTechniques } from '../../visual-gate/scripts/techniques.mjs';
 
 export const coreStages = {
   'game-director': 1, 'studio-setup': 1, 'one-page-gdd': 1, 'art-direction': 2,
-  'gameplay-feel': 4, 'light-assets': 5, 'threejs-aaa-graphics-builder': 6,
+  'gameplay-feel': 4, 'light-assets': 5, 'prompt-first': 6, 'threejs-aaa-graphics-builder': 6,
   'threejs-lighting': 6, 'threejs-materials': 6, 'lighting-final-image': 6,
   'threejs-postprocessing': 6, 'visual-gate': 7, 'playtest-qa': 8,
 };
@@ -182,6 +182,7 @@ function main() {
   if (values.task !== undefined) {
     const names = selectTask(values.task);
     console.log(names.map(name => '.claude/skills/' + name + '/SKILL.md').join('\n') || 'No specialist suggested');
+    console.log('Before editing write the brief: .claude/skills/prompt-first/SKILL.md');
   } else {
     const folder = join(resolve(values.dir), 'docs/game');
     const file = join(folder, planFile);

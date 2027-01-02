@@ -8,6 +8,11 @@ Jogo 3D realista para navegador: Three.js 0.188, TypeScript, Vite e Rapier. Resp
 - O `README.md` traz o checklist de partida e um `/goal` por marco. Um marco por vez: no fim de cada um, pare e espere o OK do usuário.
 - Leia `PROGRESSO.md` ao abrir a sessão e atualize ao fechar cada etapa: marco, tarefa, evidência, falha e próximo comando.
 
+## Pedido vira prompt antes de virar código
+- Nunca edite o jogo direto de um pedido solto. Separe o pedido em itens e siga a `prompt-first` em cada um: (1) ler o código e olhar a imagem de referência; (2) escrever o micro-prompt em `docs/briefs/<item>.md`, com arquivos, causa raiz com o trecho citado, valores exatos (PBR, física, gameplay) e critérios de aceite. Só então `npm run prompt -- open <item>` e a edição.
+- Mostre ao usuário a versão curta do micro-prompt e siga. Só pare se faltar uma decisão dele.
+- A trava (hook) recusa arquivo do jogo fora de um micro-prompt aberto. Não contorne por script ou terminal. Feche com `npm run prompt -- done <item>`.
+
 ## Regras
 - **Qualidade:** não corte nada visível em silêncio (textura, malha, público, céu, resolução). Se algo não couber, mostre o que se perde e espere o OK. Exceção aprovada: os níveis gráficos Baixo e Médio da `performance-mobile`, escolhidos pelo jogador ou padrão no celular. O Alto fica intacto e nenhum nível esconde informação do jogo.
 - **Peso:** não há limite de MB. Avise o tamanho real e onde ele está: `npm run peso`.
@@ -45,7 +50,7 @@ Use `sound-sources` para busca, seleção, criação de efeitos e sincronizaçã
 Na cena do M1, consulte `realistic-skin`, `ambient-occlusion`, `volumetric-atmosphere`, `realistic-water`. A visual-gate exige os dez critérios e as doze técnicas de realismo com comparações nos dois modos ou justificativa de inaplicabilidade.
 
 ## Skills
-São 37, em `.claude/skills`. Em projetos completos comece pela `game-director`. Na etapa 3 execute `npm run skills:plan` e siga [as regras do plano](.claude/skills/game-director/references/stages.md). Registre justificativa, artefato e teste por especialidade e valide cada transição com `npm run stage -- start N`. Se não aparecerem, leia cada `SKILL.md` pertinente; `${CLAUDE_SKILL_DIR}` é a pasta da própria skill.
+São 38, em `.claude/skills`. Em projetos completos comece pela `game-director`. Na etapa 3 execute `npm run skills:plan` e siga [as regras do plano](.claude/skills/game-director/references/stages.md). Registre justificativa, artefato e teste por especialidade e valide cada transição com `npm run stage -- start N`. Se não aparecerem, leia cada `SKILL.md` pertinente; `${CLAUDE_SKILL_DIR}` é a pasta da própria skill.
 
 As skills deste projeto mandam em processo, direção de arte, luz, água, pessoas, peso, visual gate, gameplay e feel, HUD, áudio e QA/playtest. Em conflito com skills globais (`~/.claude/skills`), a skill do projeto sempre vence.
 
