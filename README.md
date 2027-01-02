@@ -121,9 +121,9 @@ Codex does not run the hooks of a plugin until you approve them: open `/hooks` i
 **What changes outside the starter**
 
 - **Commands.** Where a game has no `npm run captura`, `perf`, `assets` and so on, the skill runs the script that came in the plugin. It reads and writes in the folder of the game. When an npm package is missing it names it, and the agent asks before installing.
-- **Capture, smoke and performance** need a build in `dist` and `vite`, `playwright-core` and `sharp` in the game. They use the `#view` canvas or else the largest one.
+- **Capture, smoke and performance** need a build in `dist` and the packages `vite`, `playwright-core` and `sharp`: those of the game or, in Claude Code, those that came with the plugin. They use the `#view` canvas or else the largest one.
 - **The `prompt-first` lock is off.** It acts only in a game where you asked for it, which creates the file `.prompt-first-on`. Delete the file to turn it off. A game made from this template keeps its own lock, as before.
-- **Space.** Claude Code downloads by itself the npm packages listed in the `package.json` of any plugin, into its own cache and without running their scripts. It has no setting to turn that off.
+- **Space.** Claude Code downloads by itself the npm packages listed in the `package.json` of a plugin (here about 260 MB), into its own cache and without running their scripts. It has no setting to turn that off. Codex downloads only the repository.
 
 ---
 

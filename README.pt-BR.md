@@ -121,9 +121,9 @@ O Codex não roda os hooks de um plugin antes da sua aprovação: abra `/hooks` 
 **O que muda fora do starter**
 
 - **Comandos.** Quando o jogo não tem `npm run captura`, `perf`, `assets` e os outros, a skill roda o script que veio no plugin. Ele lê e grava na pasta do jogo. Se faltar um pacote npm, ele diz qual, e o agente pergunta antes de instalar.
-- **Captura, smoke e desempenho** precisam de um build em `dist` e de `vite`, `playwright-core` e `sharp` no jogo. Usam o canvas `#view` ou, sem ele, o maior da página.
+- **Captura, smoke e desempenho** precisam de um build em `dist` e dos pacotes `vite`, `playwright-core` e `sharp`: os do jogo ou, no Claude Code, os que vieram com o plugin. Usam o canvas `#view` ou, sem ele, o maior da página.
 - **A trava da `prompt-first` vem desligada.** Ela só age no jogo em que você pediu, o que cria o arquivo `.prompt-first-on`. Apague o arquivo para desligar. Um jogo feito a partir deste modelo mantém a própria trava, como antes.
-- **Espaço.** O Claude Code baixa sozinho os pacotes npm listados no `package.json` de qualquer plugin, para o cache dele e sem rodar os scripts dos pacotes. Não há opção para desligar isso.
+- **Espaço.** O Claude Code baixa sozinho os pacotes npm listados no `package.json` de um plugin (aqui, cerca de 260 MB), para o cache dele e sem rodar os scripts dos pacotes. Não há opção para desligar isso. O Codex baixa só o repositório.
 
 ---
 
