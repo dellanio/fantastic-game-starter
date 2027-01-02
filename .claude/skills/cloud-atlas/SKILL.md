@@ -30,6 +30,6 @@ Use [SkyExporter](assets/cloud-atlas/src/export/SkyExporter.ts) for linear Radia
 npm run sky -- export "golden hour cumulus" --seed 42017 --out ./skies --name golden --hdr 4096x2048
 ```
 
-For WebGPU or the starter fallback load the exported equirectangular HDR through the host HDR loader, keep it linear, prefilter for rough reflections and align the key light and environment rotation. Apply display tone mapping once. The HDR includes exposure and omits screen-space shafts. A baked sky has no evolving volume. For live clouds use the compatible AllWeatherJS path or a measured TSL port. Avoid inserting GLSL materials into WebGPURenderer.
+For WebGPU or its WebGL 2 fallback load the exported equirectangular HDR through the host HDR loader, keep it linear, prefilter for rough reflections and align the key light and environment rotation. Apply display tone mapping once. The HDR includes exposure and omits screen-space shafts. A baked sky has no evolving volume. For live clouds use the compatible AllWeatherJS path or a measured TSL port. Avoid inserting GLSL materials into WebGPURenderer.
 
 Verify a complete panorama seam, cloud motion, silhouette contrast, sun alignment in water, camera cuts and stability after resize. Measure peak memory and GPU time. Report recipe and actual mode, distinguishing a baked environment from real-time rendering.

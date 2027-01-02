@@ -5,13 +5,15 @@ description: Make one object or item for the game from a picture - furniture, ba
 
 # Model an object from a picture
 
+> Commands: `npm run <name>` and `tools/<file>` are those of the starter. In a game that does not have one, run it from the folder of the game with
+> `node "${CLAUDE_SKILL_DIR}/../../tools/run.mjs" <name or tools/file> <arguments>`. It works on that game and names any missing npm package: install it only after
+> the user's yes. `build`, `check` and `sim` belong to each game. `${CLAUDE_SKILL_DIR}` is the folder of this file. `src/sim` and `src/render` mean the rules
+> and the picture, wherever the game keeps them.
+
 The picture comes first, the model second. A picture settles shape, parts, proportion, material and wear before anybody spends hours on a mesh,
 and it is what the finished model is compared with. Other skills that create things send you here for steps 1 to 3.
 
 Skip the picture when a generic piece is enough: a plain crate, a loose stone, anything ready in the catalogue that nobody will look at twice.
-
-`npm run referencia` and `npm run modelo` exist in the starter. In any other project run the same scripts from the root of the game:
-`node "${CLAUDE_SKILL_DIR}/scripts/reference.mjs"` and `node "${CLAUDE_SKILL_DIR}/scripts/compare.mjs"`, with the same arguments. Step 5 then follows the tools and lists of that project.
 
 ## 1. What this machine has
 
@@ -43,8 +45,8 @@ The picture is a reference. It does not enter the game as a texture, label or ba
 
 ## 3. The model, in this order
 
-1. **Ready and free.** Search Poly Haven, then CC0 through the sources in the project rules, with the picture open. Accept a model that matches
-   silhouette and parts. Changing material or adding one part is cheaper than modelling everything.
+1. **Ready and free.** Search Poly Haven (`node tools/kit/photo.mjs find models "barrel"`), then `sh tools/arte.sh search "barrel" --kind model` or the `asset_*`
+   tools of game-assets, with the picture open. Only CC0 enters: credit-only licences and AI art need the user's yes. Accept a model that matches silhouette and parts. Changing material or adding one part is cheaper than modelling everything.
 2. **Blender.** No match: model it, with the picture as the guide. Steps below.
 3. **Meshy or Tripo, optional.** Only after Blender, when the result is not good enough or the shape is organic (carving, statue, animal, torn cloth), and
    only if this machine has one. Without Blender, offer this or a ready model. Both available? Show the two prices and let the user choose.
@@ -85,7 +87,7 @@ Fix and repeat. After three rounds without getting closer, change the route and 
 
 ## 5. Into the game
 
-1. `node tools/kit/pack.mjs source/water-barrel.glb public/models/water-barrel.glb`
+1. Where the game has its own packer or asset list, those win. Otherwise `node tools/kit/pack.mjs source/water-barrel.glb public/models/water-barrel.glb`
 2. One row in `docs/game/05-assets.md` and one in `CREDITS.md`, then `npm run assets`.
 3. `npm run captura` at the distance of play, in WebGPU and WebGL 2. Check contact with the floor and size beside a person.
 4. Get one object approved in the game before making the others. Then repeat with the same words for the look.

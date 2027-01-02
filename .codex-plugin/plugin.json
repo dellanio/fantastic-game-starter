@@ -1,0 +1,29 @@
+{
+  "name": "fantastic-game-starter",
+  "version": "0.2.0",
+  "description": "38 skills to build, fix and prove realistic 3D browser games in Three.js, and a base project for a new one.",
+  "author": {
+    "name": "dellanio",
+    "url": "https://github.com/dellanio"
+  },
+  "homepage": "https://github.com/dellanio/fantastic-game-starter",
+  "repository": "https://github.com/dellanio/fantastic-game-starter",
+  "keywords": [
+    "game",
+    "threejs",
+    "webgpu",
+    "webgl",
+    "3d",
+    "browser-game"
+  ],
+  "skills": "./.claude/skills/",
+  "hooks": "./.claude/skills/prompt-first/hooks/codex.json",
+  "interface": {
+    "displayName": "Fantastic Game Starter",
+    "shortDescription": "Realistic 3D browser games in Three.js",
+    "longDescription": "38 skills to build, fix and prove realistic 3D browser games in Three.js, and a base project for a new one.",
+    "developerName": "dellanio",
+    "category": "Productivity",
+    "websiteURL": "https://github.com/dellanio/fantastic-game-starter"
+  }
+}

@@ -5,6 +5,11 @@ description: Fix the light and mood of a scene - too dark, washed out, flat, all
 
 # Lighting and the final image
 
+> Commands: `npm run <name>` and `tools/<file>` are those of the starter. In a game that does not have one, run it from the folder of the game with
+> `node "${CLAUDE_SKILL_DIR}/../../tools/run.mjs" <name or tools/file> <arguments>`. It works on that game and names any missing npm package: install it only after
+> the user's yes. `build`, `check` and `sim` belong to each game. `${CLAUDE_SKILL_DIR}` is the folder of this file. `src/sim` and `src/render` mean the rules
+> and the picture, wherever the game keeps them.
+
 Whatever the question, a complete answer names all of these: the HDR sky, one sun **with cascaded shadows**, the tone curve, the exposure number that
 stays locked and the bloom threshold. Leave none out because the code already does it.
 

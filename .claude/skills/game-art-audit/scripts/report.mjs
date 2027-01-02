@@ -2,7 +2,8 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {dirname,resolve,join,relative,isAbsolute} from 'node:path';
 import {createHash} from 'node:crypto';
 import {realpathSync} from 'node:fs';
-import sharp from 'sharp';
+import {need} from '../../../tools/lib/packages.mjs';
+const [{default:sharp}]=await need('sharp');
 
 const fields=['modeling','materials','coherence','lighting','animation','readability','finish','integration'];
 const valid=s=>typeof s==='string' && s.trim();

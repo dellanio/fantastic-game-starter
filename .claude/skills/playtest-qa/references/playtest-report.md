@@ -21,7 +21,7 @@ Copy into `docs/game/09-playtest.md`. One block per person. Do not help while th
 - Tried again: yes or no
 
 ## Smoke and bot
-- `node .claude/skills/playtest-qa/scripts/smoke.mjs`:
+- `npm run smoke`:
 - `npm run sim`:
 - `npm run captura -- playtest`:
 - Bot notes (errors only, not fun):

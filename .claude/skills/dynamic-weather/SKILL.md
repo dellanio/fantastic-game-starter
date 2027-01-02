@@ -5,11 +5,16 @@ description: Make the weather change during play - storm arriving, lightning, th
 
 # AllWeatherJS
 
+> Commands: `npm run <name>` and `tools/<file>` are those of the starter. In a game that does not have one, run it from the folder of the game with
+> `node "${CLAUDE_SKILL_DIR}/../../tools/run.mjs" <name or tools/file> <arguments>`. It works on that game and names any missing npm package: install it only after
+> the user's yes. `build`, `check` and `sim` belong to each game. `${CLAUDE_SKILL_DIR}` is the folder of this file. `src/sim` and `src/render` mean the rules
+> and the picture, wherever the game keeps them.
+
 Use the bundled [0.3.0 source](assets/allweatherjs/src/index.js) from [AllWeatherJS](https://github.com/maxliebscher/AllWeatherJS/tree/bca2e117d276cdf463dfffa5fab5d84a6aaf4c1d). Keep [LICENSE](assets/allweatherjs/LICENSE) and [NOTICE](assets/allweatherjs/NOTICE). Copy the entire allweatherjs directory with its module workers and binary cloud forms. Use one Three.js installation from 0.185.1 up to but excluding 0.189. For simulation alone import [weather.js](assets/allweatherjs/src/weather.js).
 
 ## Choose the renderer first
 
-Run npm run skills:architecture when available. Inspect the initialized backend, colour buffers, clock, ground sampler, camera parent and audio owner. Follow the [native setup](https://github.com/maxliebscher/AllWeatherJS/blob/bca2e117d276cdf463dfffa5fab5d84a6aaf4c1d/docs/webgpu.md).
+Run `npm run skills:architecture`. Inspect the initialized backend, colour buffers, clock, ground sampler, camera parent and audio owner. Follow the [native setup](https://github.com/maxliebscher/AllWeatherJS/blob/bca2e117d276cdf463dfffa5fab5d84a6aaf4c1d/docs/webgpu.md).
 
 - Native WebGPU supports the AllWeatherJS sky. An existing WebGLRenderer needs WebGL2 and EXT_color_buffer_float.
 - WebGPURenderer running on its WebGL2 backend cannot compile the native sky stages. Keep the host graph, drive its lighting, portable rain and materials from the same simulation, and use cloud-atlas for an offline environment if needed. Never silently replace the renderer.

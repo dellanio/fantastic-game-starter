@@ -2,9 +2,9 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { NodeIO } from '@gltf-transform/core';
-import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
-import { MeshoptDecoder } from 'meshoptimizer';
+import { need } from '../../.claude/tools/lib/packages.mjs';
+
+const [{ NodeIO }, { ALL_EXTENSIONS }, { MeshoptDecoder }] = await need('@gltf-transform/core', '@gltf-transform/extensions', 'meshoptimizer');
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,

@@ -5,6 +5,11 @@ description: "Fix surfaces that look fake or like plastic - wood, rock, brick, m
 
 # Materials with WebGPU and TSL
 
+> Commands: `npm run <name>` and `tools/<file>` are those of the starter. In a game that does not have one, run it from the folder of the game with
+> `node "${CLAUDE_SKILL_DIR}/../../tools/run.mjs" <name or tools/file> <arguments>`. It works on that game and names any missing npm package: install it only after
+> the user's yes. `build`, `check` and `sim` belong to each game. `${CLAUDE_SKILL_DIR}` is the folder of this file. `src/sim` and `src/render` mean the rules
+> and the picture, wherever the game keeps them.
+
 Use `WebGPURenderer` and the same material graph on both backends. Import classes from `three/webgpu`. Prefer `MeshStandardNodeMaterial` for metal/roughness shading, `MeshPhysicalNodeMaterial` for extra layers, and `MeshBasicNodeMaterial` for intentionally unlit surfaces. Keep a glTF loader's original material when no custom nodes are needed.
 
 ## Wood, rock, leather, fabric and metal

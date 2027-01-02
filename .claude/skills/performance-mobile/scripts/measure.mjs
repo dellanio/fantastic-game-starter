@@ -15,13 +15,13 @@ const file = 'docs/game/budgets.json', limits = values.budget && { ...(existsSyn
 let over = false, withheld = false;
 
 await runGraphics({ extra, hardware: true }, async (page, mode) => {
-  const card = await page.locator('#view').evaluate((canvas) => {
-    const { context } = window.__starterContext(canvas), device = context.getConfiguration?.()?.device;
+  const card = await page.evaluate(() => {
+    const { context } = window.__starterContext(window.__gameCanvas()), device = context.getConfiguration?.()?.device;
     if (device) { const i = device.adapterInfo; return [i?.vendor, i?.architecture, i?.device, i?.description, i?.isFallbackAdapter && 'software'].filter(Boolean).join(' '); }
     const ext = context.getExtension('WEBGL_debug_renderer_info');
     return String(context.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : context.RENDERER));
   });
-  await page.click('#view');
+  await (await page.evaluateHandle(() => window.__gameCanvas())).click();
   await page.waitForTimeout(1000);
   if (values.hold) await page.keyboard.down(values.hold);
   const gaps = await page.evaluate((ms) => new Promise((done) => {

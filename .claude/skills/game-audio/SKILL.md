@@ -5,6 +5,11 @@ description: Make sound work in the game - silence, sound only after a click, vo
 
 # Game audio
 
+> Commands: `npm run <name>` and `tools/<file>` are those of the starter. In a game that does not have one, run it from the folder of the game with
+> `node "${CLAUDE_SKILL_DIR}/../../tools/run.mjs" <name or tools/file> <arguments>`. It works on that game and names any missing npm package: install it only after
+> the user's yes. `build`, `check` and `sim` belong to each game. `${CLAUDE_SKILL_DIR}` is the folder of this file. `src/sim` and `src/render` mean the rules
+> and the picture, wherever the game keeps them.
+
 A realistic picture with a silent world reads as a prototype. Music, place and effects come from files, not from a
 beep. The simulation never plays a sound: `src/sim` may raise a flag or an event id; `src/render` or a small audio
 module beside it plays the file.

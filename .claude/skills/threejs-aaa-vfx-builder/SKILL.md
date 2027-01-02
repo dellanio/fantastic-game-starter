@@ -5,6 +5,11 @@ description: Create short effects - explosions, sparks, muzzle flash, gun smoke,
 
 # Effects with WebGPU and TSL
 
+> Commands: `npm run <name>` and `tools/<file>` are those of the starter. In a game that does not have one, run it from the folder of the game with
+> `node "${CLAUDE_SKILL_DIR}/../../tools/run.mjs" <name or tools/file> <arguments>`. It works on that game and names any missing npm package: install it only after
+> the user's yes. `build`, `check` and `sim` belong to each game. `${CLAUDE_SKILL_DIR}` is the folder of this file. `src/sim` and `src/render` mean the rules
+> and the picture, wherever the game keeps them.
+
 Use the existing `WebGPURenderer` and `RenderPipeline`. Build materials with `three/webgpu` and effect nodes with `three/tsl`. Keep the graph portable to the WebGL 2 backend. Run setup once after `await renderer.init()`.
 
 ## Define the cue
@@ -23,7 +28,7 @@ Match shape to motion. Use a tapered ribbon for a blade, shards along the collis
 
 ## Distort the scene
 
-Copy [the TSL impulse](assets/impact.js) and the updated `final-image.js` from the starter's `lighting-final-image` skill beside the rendering code. The center is a top-left screen UV. Project the world hit using the current camera, reject points behind the camera, and convert NDC with `u = x * 0.5 + 0.5` and `v = 0.5 - y * 0.5`. Use the actual viewport for split-screen play.
+Copy [the TSL impulse](assets/impact.js) and the updated `final-image.js` from the `lighting-final-image` skill beside the rendering code. The center is a top-left screen UV. Project the world hit using the current camera, reject points behind the camera, and convert NDC with `u = x * 0.5 + 0.5` and `v = 0.5 - y * 0.5`. Use the actual viewport for split-screen play.
 
 ```js
 import { createImpact } from './impact.js';
@@ -69,4 +74,4 @@ Multiply the particle's opacity node by this factor. Set `transparent: true`, `d
 - Sample weapon tip and base after world matrices update. Store history in a ring buffer, break strips across teleports, and use distance along the strip for texture coordinates.
 - Pool sparks with instancing. Bake seeded directions on spawn. Animate with TSL attributes and a shared elapsed-time uniform. For flow maps, blend two UV phases half a cycle apart to hide reset seams.
 - Clamp fractional powers to nonnegative inputs and guard zero lengths. Keep HDR values finite. Bound transparent coverage and inspect the cost of the opaque depth pass.
-- Run `npm run check` in the starter. Capture before, during and after impact on both backends. Check pause, restart, reduced motion, repeated hits and screen edges. Release geometry, textures, materials and pass resources owned by the effect.
+- Run `npm run check`. Capture before, during and after impact on both backends. Check pause, restart, reduced motion, repeated hits and screen edges. Release geometry, textures, materials and pass resources owned by the effect.

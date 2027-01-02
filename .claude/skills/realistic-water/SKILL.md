@@ -5,7 +5,12 @@ description: Create or fix bodies of water - sea, rivers, lakes, waterfalls, wav
 
 # Ultra-Water
 
-Identify the game architecture first. Run npm run skills:architecture where available, inspect the renderer constructor, active backend, Three.js version, render passes, depth convention, world scale and target frame budget. Record camera distance, water level, shore and submerged receivers. Preserve gameplay collisions and the existing renderer.
+> Commands: `npm run <name>` and `tools/<file>` are those of the starter. In a game that does not have one, run it from the folder of the game with
+> `node "${CLAUDE_SKILL_DIR}/../../tools/run.mjs" <name or tools/file> <arguments>`. It works on that game and names any missing npm package: install it only after
+> the user's yes. `build`, `check` and `sim` belong to each game. `${CLAUDE_SKILL_DIR}` is the folder of this file. `src/sim` and `src/render` mean the rules
+> and the picture, wherever the game keeps them.
+
+Identify the game architecture first. Run `npm run skills:architecture`, inspect the renderer constructor, active backend, Three.js version, render passes, depth convention, world scale and target frame budget. Record camera distance, water level, shore and submerged receivers. Preserve gameplay collisions and the existing renderer.
 
 Use [IanCadle/Ultra-Water at 30ea65e](https://github.com/IanCadle/Ultra-Water/tree/30ea65ecb0a66b137aa200d099965634bdd84d51) under the bundled [MIT license](assets/ultra-water/LICENSE). Keep the notice with distributions. The bundled src subset contains water modules and their direct support files. The host scene, sky and renderer setup live in [the original application](https://github.com/IanCadle/Ultra-Water/blob/30ea65ecb0a66b137aa200d099965634bdd84d51/src/main.js).
 

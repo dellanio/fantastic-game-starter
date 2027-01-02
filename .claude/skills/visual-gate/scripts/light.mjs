@@ -4,7 +4,9 @@
 import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import sharp from 'sharp';
+import { need } from '../../../tools/lib/packages.mjs';
+
+const [{ default: sharp }] = await need('sharp');
 
 const MEASURES = {
   shadows: [12, 'shadows too light', 'shadows too dark'],

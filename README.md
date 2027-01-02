@@ -92,6 +92,41 @@ flowchart LR
 
 ---
 
+## 🔌 Use the Skills in Any Three.js Game (Plugin)
+
+The repository is also a plugin for Claude Code and Codex. Install it once and the 38 skills reach every project, without copying files. To start a game with the whole base, ask for a new game with `studio-setup`, or use the template below.
+
+**Claude Code**, in a session:
+
+```text
+/plugin install fantastic-game-starter --marketplace dellanio/fantastic-game-starter
+```
+
+**Claude account** (claude.ai, Cowork and cloud sessions): open **Customize > Plugins**, choose **Add > Add marketplace**, enter `dellanio/fantastic-game-starter` and add the plugin. A new conversation loads it. The claude.ai chat reads the skills and ignores the hooks.
+
+**Codex:**
+
+```bash
+codex plugin marketplace add dellanio/fantastic-game-starter
+codex plugin add fantastic-game-starter@fantastic-game-starter
+```
+
+Codex does not run the hooks of a plugin until you approve them: open `/hooks` in a session and review the three. It asks again when an update changes them. Without approval the skills work and the lock does not.
+
+| | Claude Code | Codex |
+| --- | --- | --- |
+| Update | `claude plugin marketplace update fantastic-game-starter`, then `claude plugin update fantastic-game-starter@fantastic-game-starter` | `codex plugin marketplace upgrade fantastic-game-starter`, then the `plugin add` line again |
+| Remove | `claude plugin uninstall fantastic-game-starter@fantastic-game-starter` | `codex plugin remove fantastic-game-starter@fantastic-game-starter` |
+
+**What changes outside the starter**
+
+- **Commands.** Where a game has no `npm run captura`, `perf`, `assets` and so on, the skill runs the script that came in the plugin. It reads and writes in the folder of the game. When an npm package is missing it names it, and the agent asks before installing.
+- **Capture, smoke and performance** need a build in `dist` and the packages `vite`, `playwright-core` and `sharp`: those of the game or, in Claude Code, those that came with the plugin. They use the `#view` canvas or else the largest one.
+- **The `prompt-first` lock is off.** It acts only in a game where you asked for it, which creates the file `.prompt-first-on`. Delete the file to turn it off. A game made from this template keeps its own lock, as before.
+- **Space.** Claude Code downloads by itself the npm packages listed in the `package.json` of a plugin (here about 260 MB), into its own cache and without running their scripts. It has no setting to turn that off. Codex downloads only the repository.
+
+---
+
 ## 📦 Starting a Game
 
 - [ ] **1. Create the repository.** On GitHub, **Use this template**, private. The button appears only when **Template repository** is ticked in this repository's Settings. In the Claude Code cloud environment, allow `api.polyhaven.com`, `dl.polyhaven.org`, `ambientcg.com` and `download.blender.org`. For game-assets, also `huggingface.co`, `*.hf.co` and `raw.githubusercontent.com`; a blocked source is simply left out of the search.
@@ -99,6 +134,12 @@ flowchart LR
 
   ```bash
   sed -i 's/Nome do Jogo/Meu Jogo/g; s/nome-do-jogo/meu-jogo/g' CLAUDE.md index.html package.json package-lock.json
+  ```
+
+  Then remove the folders that make the starter a plugin. A game does not need them:
+
+  ```bash
+  rm -rf .claude-plugin .codex-plugin .agents/plugins
   ```
 
 - [ ] **3. Paste the design document** into `docs/GDD.md`, over the placeholder text.
@@ -182,7 +223,7 @@ Whoever judges the goal reads only the conversation: it runs no commands and ope
 
 ## Agent workflow
 
-After editing a skill header, run `npm run skills:sync` and commit both directories. The local [stage guide](.claude/skills/game-director/references/stages.md) defines the evidence in `docs/game/skills-plan.json`. Run `npm run skills:plan` at stage 3. For a single fix use `npm run skills:plan -- --task "wet road"`. Check [visual evidence requirements](.claude/skills/visual-gate/references/realism.md) before making the scene. For projects started with an older template, review the new decisions and recapture missing evidence before advancing.
+After editing a skill header, run `npm run skills:sync` and commit both directories. To deliver a change to whoever installed the plugin, raise `VERSION` in `tools/plugin.mjs` and run `npm run plugin`: an installed plugin only updates when the version changes. The local [stage guide](.claude/skills/game-director/references/stages.md) defines the evidence in `docs/game/skills-plan.json`. Run `npm run skills:plan` at stage 3. For a single fix use `npm run skills:plan -- --task "wet road"`. Check [visual evidence requirements](.claude/skills/visual-gate/references/realism.md) before making the scene. For projects started with an older template, review the new decisions and recapture missing evidence before advancing.
 
 ## 🔊 Sounds
 
@@ -260,7 +301,7 @@ Graphics checks require a recent Chrome or Chromium with WebGPU and WebGL 2 supp
 | `npm run captura -- name` | Saves `name.png` (WebGPU) and `name-webgl.png` (WebGL 2) in `docs/game/capturas/` after a build |
 | `npm run assets` | Checks the model list in `docs/game/05-assets.md` |
 | `npm run peso` | Size of each file in the build, largest first |
-| `node .claude/skills/playtest-qa/scripts/smoke.mjs` | Console, frames, keyboard and HUD legibility in the built game |
+| `npm run smoke` | Console, frames, keyboard and HUD legibility in the built game |
 
 ---
 
@@ -272,6 +313,6 @@ Bring the "Lições para o starter" (lessons for the starter) from the game's `P
 
 ## 📄 License
 
-The repository is private and has no licence of its own at the root yet. The skills and tools in `.claude` were adapted from the realistic-web-games plugin, under MIT, with third-party notices in [`.claude/licencas-plugin`](.claude/licencas-plugin). Library credits are in [`CREDITS.md`](CREDITS.md).
+The repository is public and has no licence of its own at the root yet. The skills and tools in `.claude` were adapted from the realistic-web-games plugin, under MIT, with third-party notices in [`.claude/licencas-plugin`](.claude/licencas-plugin). Library credits are in [`CREDITS.md`](CREDITS.md).
 
 Before a review run `npm run skills:architecture`. Check the actual game renderer and [profile rules](.claude/skills/game-director/references/rendering.md).

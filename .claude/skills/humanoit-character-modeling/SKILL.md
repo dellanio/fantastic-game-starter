@@ -5,6 +5,11 @@ description: Model one custom person - hero, villain or specific NPC with a chos
 
 # Model human characters with Humanoit
 
+> Commands: `npm run <name>` and `tools/<file>` are those of the starter. In a game that does not have one, run it from the folder of the game with
+> `node "${CLAUDE_SKILL_DIR}/../../tools/run.mjs" <name or tools/file> <arguments>`. It works on that game and names any missing npm package: install it only after
+> the user's yes. `build`, `check` and `sim` belong to each game. `${CLAUDE_SKILL_DIR}` is the folder of this file. `src/sim` and `src/render` mean the rules
+> and the picture, wherever the game keeps them.
+
 Read the GDD, visual references and game camera. Decide on the silhouette, clothing, camera distance and required motions before editing. Without a picture of this person, make one first: `npm run referencia -- sheriff "description" --views character` gives front, side, back and face (see `object-modeling`). Get a yes before sculpting. Do not use the likeness of a real person without permission. Use `realistic-humans` for in-game review, Rocketbox characters and crowds.
 
 ## Author the character

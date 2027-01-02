@@ -5,6 +5,11 @@ description: Write or convert custom shaders as TSL for Three.js r188 - noise, f
 
 # Shaders with WebGPU and TSL
 
+> Commands: `npm run <name>` and `tools/<file>` are those of the starter. In a game that does not have one, run it from the folder of the game with
+> `node "${CLAUDE_SKILL_DIR}/../../tools/run.mjs" <name or tools/file> <arguments>`. It works on that game and names any missing npm package: install it only after
+> the user's yes. `build`, `check` and `sim` belong to each game. `${CLAUDE_SKILL_DIR}` is the folder of this file. `src/sim` and `src/render` mean the rules
+> and the picture, wherever the game keeps them.
+
 Use `WebGPURenderer`, material classes from `three/webgpu` and graph operations from `three/tsl`. Build nodes once, then change inputs. One graph compiles for either backend. Use a simulation clock uniform for deterministic pause and replay.
 
 ## A rim that preserves PBR lighting
@@ -39,6 +44,6 @@ For a moving edge, scroll UVs with the phase, sample a mask and use `smoothstep`
 
 ## Compute and portability
 
-After `await renderer.init()`, test `renderer.backend.isWebGPUBackend === true` before selecting storage-buffer compute. Dispatch `renderer.compute(kernel)` before drawing meshes that read the buffer. Keep writable and read-only bindings distinct. Provide a texture-backed or CPU path that preserves the same instance count and timing. See the starter's `realistic-humans` example.
+After `await renderer.init()`, test `renderer.backend.isWebGPUBackend === true` before selecting storage-buffer compute. Dispatch `renderer.compute(kernel)` before drawing meshes that read the buffer. Keep writable and read-only bindings distinct. Provide a texture-backed or CPU path that preserves the same instance count and timing. See the `realistic-humans` example.
 
 Avoid backend-specific native shader strings in shared code. For migration, translate one operation at a time, first showing its scalar output as greyscale. Check for invalid inputs at zero time and at the center of radial effects. Verify in both modes with `npm run check`.

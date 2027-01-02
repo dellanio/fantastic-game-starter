@@ -5,13 +5,18 @@ description: Turn a loose request into a short technical prompt before any code 
 
 # Prompt first
 
+> Commands: `npm run <name>` and `tools/<file>` are those of the starter. In a game that does not have one, run it from the folder of the game with
+> `node "${CLAUDE_SKILL_DIR}/../../tools/run.mjs" <name or tools/file> <arguments>`. It works on that game and names any missing npm package: install it only after
+> the user's yes. `build`, `check` and `sim` belong to each game. `${CLAUDE_SKILL_DIR}` is the folder of this file. `src/sim` and `src/render` mean the rules
+> and the picture, wherever the game keeps them.
+
 Two steps for every item, in this order. **Nothing in the game is edited from the words of the request.**
 
 1. **Inspect.** Read the code that produces what the user sees, and open the reference picture.
 2. **Write the brief.** One file, `docs/briefs/<item>.md`, precise enough for somebody who never saw the conversation. Then edit.
 
-Hooks enforce it in Claude Code and Codex: a game file that no open brief lists is refused, and the turn does not end
-quietly when files changed through a script. Notes, `docs/`, `tests/`, `tools/` and `prototype/` are free.
+Where the lock is on (see the end), hooks enforce it in Claude Code and Codex: a game file that no open brief lists is refused, and the
+turn does not end quietly when files changed through a script. Notes, `docs/`, `tests/`, `tools/` and `prototype/` are free.
 
 ## Split the request
 
@@ -90,8 +95,16 @@ node "${CLAUDE_SKILL_DIR}/scripts/brief.mjs" done wet-street
   the evidence under Result. Report every `[!]` to the user.
 - Do not write through a shell, a script or another agent to get around a refusal. A helper agent receives the brief as its prompt.
 
-## When the hooks are not there
+## Where the lock is on
 
-Codex runs hooks only after the user approves them in `/hooks`, and again after each update. Without hooks the same two steps apply by hand.
-The protection is active in folders that look like a game: a design page, `docs/game`, `docs/briefs`, or `three` with a physics engine or
-the word game in its description. Only the user may turn it off, by creating an empty `.prompt-first-off` in the folder of the game.
+- **Project with its own copy of this skill** (the starter and games made from it): on by default in folders that look like a game: a design page,
+  `docs/game`, `docs/briefs`, or `three` with a physics engine or the word game in its description. Only the user may turn it off, by creating an
+  empty `.prompt-first-off` in the folder of the game.
+- **Plugin:** off everywhere, except in a folder with the file `.prompt-first-on`. When the user asks for the lock in a game, run this from its folder.
+  Never on your own initiative. Only the user removes the file.
+
+```bash
+node "${CLAUDE_SKILL_DIR}/scripts/brief.mjs" on
+```
+
+Codex runs hooks only after the user approves them in `/hooks`, and again after each update. Without the lock the same two steps apply by hand.

@@ -5,6 +5,11 @@ description: Check what must be installed before building a 3D browser game, and
 
 # Studio setup
 
+> Commands: `npm run <name>` and `tools/<file>` are those of the starter. In a game that does not have one, run it from the folder of the game with
+> `node "${CLAUDE_SKILL_DIR}/../../tools/run.mjs" <name or tools/file> <arguments>`. It works on that game and names any missing npm package: install it only after
+> the user's yes. `build`, `check` and `sim` belong to each game. `${CLAUDE_SKILL_DIR}` is the folder of this file. `src/sim` and `src/render` mean the rules
+> and the picture, wherever the game keeps them.
+
 Get to a project that builds, and opens on both backends, before any game code.
 
 ## 1. Check the machine
@@ -26,9 +31,20 @@ When commands cannot run in this session, give the user the commands below and s
 | `node --version` | Must be 22.18 or newer |
 | Open `chrome://gpu` | "WebGPU: Hardware accelerated", and which card Chrome is using |
 
-## 2. The project is already here
+## 2. The base project
 
-This repository is the base project. Nothing has to be generated.
+- **The folder already has `src/render/renderer.ts` and `tools/kit/`:** it is a copy of the starter. Nothing has to be generated.
+- **A new game:** copy the starter into an empty folder, then install its packages with the user's yes:
+
+```bash
+node "${CLAUDE_SKILL_DIR}/scripts/new-game.mjs" ../my-game
+```
+
+  It brings the code, tests, tools, docs, settings and these skills, so that the game builds without the plugin. It stops, without writing, when the
+  folder has anything but `.git`. Then follow the checklist in the `README.md` of the new game.
+- **A game that already exists:** copy nothing over it. Keep its structure, and use the modules below and the commands one at a time.
+
+What the base has:
 
 | File | Job |
 | --- | --- |
@@ -43,11 +59,11 @@ Copy a tested module only when the art direction asks for it:
 
 | Module | Copy | Brings |
 | --- | --- | --- |
-| final image | `cp .claude/skills/lighting-final-image/assets/final-image.js src/render/` | sun with cascaded shadows, tone mapping, bloom |
-| wet floor | `cp .claude/skills/water-wet-surfaces/assets/wet-floor.js src/render/` | wet ground with puddles and one reflection |
-| crowd | `cp .claude/skills/realistic-humans/assets/crowd.js src/render/` | many people in different poses with few draw calls |
-| coating | `cp .claude/skills/threejs-aaa-graphics-builder/assets/coating.js src/render/` | PBR film with adjustable coverage |
-| impact | `cp .claude/skills/threejs-aaa-vfx-builder/assets/impact.js src/render/` | TSL screen distortion for the final image |
+| final image | `cp "${CLAUDE_SKILL_DIR}/../lighting-final-image/assets/final-image.js" src/render/` | sun with cascaded shadows, tone mapping, bloom |
+| wet floor | `cp "${CLAUDE_SKILL_DIR}/../water-wet-surfaces/assets/wet-floor.js" src/render/` | wet ground with puddles and one reflection |
+| crowd | `cp "${CLAUDE_SKILL_DIR}/../realistic-humans/assets/crowd.js" src/render/` | many people in different poses with few draw calls |
+| coating | `cp "${CLAUDE_SKILL_DIR}/../threejs-aaa-graphics-builder/assets/coating.js" src/render/` | PBR film with adjustable coverage |
+| impact | `cp "${CLAUDE_SKILL_DIR}/../threejs-aaa-vfx-builder/assets/impact.js" src/render/` | TSL screen distortion for the final image |
 
 A throwaway prototype lives in `prototype/`, outside `src/`: `mkdir prototype && cp -r index.html src prototype/ && npx vite prototype`.
 
