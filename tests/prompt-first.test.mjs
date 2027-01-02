@@ -86,8 +86,12 @@ test('shell commands and Codex patches meet the same door, reading does not', (t
   const bash = process.platform === 'win32' ? src.replace(/^([A-Z]):/i, (_, d) => '/' + d.toLowerCase()) : src;
   for (const command of ["sed -i 's/0.9/0.1/' src/street.ts", 'cat > src/new.ts <<EOF\nx > y\nEOF', `echo 1 >> "${bash}"`, 'cp /tmp/a.ts src/street.ts', 'cat a | tee src/street.ts', 'rm src/gun.ts', 'rtk sed -i s/a/b/ src/gun.ts', 'cd src && echo 1 > gun.ts'])
     assert.equal(g.tool('Bash', { command }), 'deny', command);
-  for (const command of ['Set-Content -Path src/street.ts -Value "x"', 'Get-Content a | Out-File src/gun.ts -Encoding utf8'])
+  for (const command of ['Set-Content -Path src/street.ts -Value "x"', 'Get-Content a | Out-File src/gun.ts -Encoding utf8', '"x" | Set-Content -Encoding utf8 src/gun.ts',
+    'Out-File -Encoding utf8 -FilePath src/gun.ts', 'Remove-Item -ErrorAction SilentlyContinue src/gun.ts', 'Copy-Item a.ts -Destination src/gun.ts', 'New-Item -ItemType File src/new.ts'])
     assert.equal(g.tool('PowerShell', { command }), 'deny', command);
+  // Seen in a real Codex session: the brief itself, written from PowerShell with code between the quotes.
+  for (const command of ["@'\n# item\nProof | node -e \"if (a > src/gun.ts) b()\"\nrm src/gun.ts\n'@ | Set-Content -Encoding utf8 docs/briefs/item.md", 'New-Item -ItemType Directory -Force src/fx', 'Set-Content docs/a.md "x" -NoNewline', 'Get-Content src/gun.ts -Encoding utf8'])
+    assert.equal(g.tool('Bash', { command }), 'free', command);
   for (const command of ['cat src/street.ts', 'npm run build 2>&1 | tail -5', 'grep -n "=> a" src/street.ts > /dev/null', 'sed -n 1,9p src/street.ts', "node -e 'if (a > b) c()'", 'cat > docs/notes.md <<EOF\n> src/gun.ts\nEOF', 'cp src/street.ts /tmp/copy.ts', 'cd /tmp && echo 1 > package.json', 'cd $W/game && echo 1 > src/gun.ts'])
     assert.equal(g.tool('Bash', { command }), 'free', command);
   assert.equal(g.tool('apply_patch', { command: '*** Begin Patch\n*** Update File: src/gun.ts\n@@\n-a\n+b\n*** End Patch' }), 'deny');

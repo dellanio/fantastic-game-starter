@@ -17,7 +17,7 @@ const ownCopy = (root) => process.argv.includes('--plugin') && existsSync(join(r
 
 /** Files a shell command visibly writes, from the folder it is in by then. Scripts that write by themselves are seen at the end of the turn. */
 function shellTargets(command) {
-  const found = [], text = command.replace(/<<-?\s*(['"]?)(\w+)\1([^\n]*)\n[\s\S]*?\n\s*\2(?=\n|$)/g, ' $3\n');
+  const found = [], text = command.replace(/<<-?\s*(['"]?)(\w+)\1([^\n]*)\n[\s\S]*?\n\s*\2(?=\n|$)/g, ' $3\n').replace(/@(['"])\r?\n[\s\S]*?\n\1@/g, '_');
   // Same length, so that positions still match.
   const quoted = (by) => text.replace(/(>\s*)?("[^"]*"|'[^']*')/g, (all, arrow) => (arrow ? all : all.replace(by, ' ')));
   const moves = [...text.matchAll(/(?:^|[\n;&|(])\s*(?:cd|pushd|Set-Location)\s+(?:-\w+\s+)?("[^"]+"|'[^']+'|[^\s;&|)]+)/g)];
@@ -30,14 +30,25 @@ function shellTargets(command) {
   for (const part of quoted(/[\n;|&]/g).matchAll(/[^\n;|&]+/g)) {
     const words = [...part[0].matchAll(/"[^"]+"|'[^']+'|\S+/g)].map((m) => m[0]);
     if (words[0] === 'rtk') words.splice(0, words[1] === 'proxy' ? 2 : 1);
-    const name = words[0] ?? '', rest = words.slice(1).filter((w) => !/^-|^\d?>/.test(w)), put = (...paths) => add(part.index, ...paths);
+    const name = words[0] ?? '', rest = operands(words.slice(1)), put = (...paths) => add(part.index, ...paths);
     if (/^(sed|perl)$/.test(name) && words.some((w) => /^-[a-z]*i/.test(w))) put(...rest.slice(words.includes('-e') ? 0 : 1));
     else if (/^(tee|rm|del|Remove-Item|truncate|touch|unlink|mv|move|Move-Item)$/i.test(name)) put(...rest);
-    else if (/^(Set-Content|Add-Content|Out-File|New-Item)$/i.test(name)) put(words[words.findIndex((w) => /^-(Literal|File)?Path$/i.test(w)) + 1 || 1] ?? '');
+    else if (/^(Set-Content|Add-Content|Out-File|New-Item)$/i.test(name) && !/\s-(ItemType|Type)\s+Directory\b/i.test(part[0])) put(...rest.slice(0, 1));
     else if (/^(cp|copy|Copy-Item)$/i.test(name)) put(...rest.slice(-1));
   }
   for (const m of command.matchAll(/^\*\*\* (?:(?:Add|Update|Delete) File|Move to): (.+)$/gm)) add(Math.min(m.index, text.length), m[1].trim());
   return found;
+}
+/** What a command acts on: without switches, the values of options that are not paths, and redirections. A named path comes first. */
+function operands(words) {
+  const named = [], plain = [];
+  for (let i = 0; i < words.length; i++) {
+    if (/^-(Literal|File)?Path$/i.test(words[i])) named.push(words[++i] ?? '');
+    else if (/^-(Encoding|Value|ItemType|Type|Width|Filter|Include|Exclude|Delimiter|Stream|ErrorAction|EA|InputObject)$/i.test(words[i])) i++;
+    else if (/^(\d|&)?>{1,2}$/.test(words[i])) i++;
+    else if (!/^-|^(\d|&)?>/.test(words[i])) plain.push(words[i]);
+  }
+  return [...named, ...plain].filter(Boolean);
 }
 const bare = (word) => word.replace(/^(['"])(.*)\1$/, '$2');
 const patchTargets = (text) => [...text.matchAll(/^\*\*\* (?:(?:Add|Update|Delete) File|Move to): (.+)$/gm)].map((m) => m[1].trim());
