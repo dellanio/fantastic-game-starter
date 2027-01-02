@@ -140,10 +140,30 @@ test('only games are protected, and a project with its own copy answers once', (
   assert.equal(g.tool('Edit', input), 'deny');
 });
 
-test('the hooks of Claude Code and Codex, in the project and in the plugin, point to the guard', () => {
-  for (const file of ['.claude/settings.json', '.codex/hooks.json', '.claude/skills/prompt-first/hooks/claude.json', '.claude/skills/prompt-first/hooks/codex.json']) {
-    const { hooks } = JSON.parse(readFileSync(file, 'utf8'));
-    for (const event of ['UserPromptSubmit', 'PreToolUse', 'Stop']) assert.match(hooks[event][0].hooks[0].command, /prompt-first\/scripts\/guard\.mjs/, `${file} ${event}`);
+test('the hook commands of Claude Code and Codex really start the guard, in the shell each one uses', (t) => {
+  const g = game(t), root = join(import.meta.dirname, '..'), plain = { ...process.env, CLAUDE_PLUGIN_ROOT: root, CLAUDE_PROJECT_DIR: root, PLUGIN_ROOT: root, PROMPT_FIRST_STATE: join(g.root, '.git/state') };
+  const input = JSON.stringify({ session_id: 'h', cwd: g.root, hook_event_name: 'PreToolUse', tool_name: 'Write', tool_input: { file_path: join(g.root, 'src/street.ts') } });
+  const windows = process.platform === 'win32';
+  for (const [file, shells] of [
+    ['.claude/settings.json', ['bash']], ['.claude/skills/prompt-first/hooks/claude.json', ['bash']],
+    ['.codex/hooks.json', windows ? ['powershell'] : ['sh']], ['.claude/skills/prompt-first/hooks/codex.json', windows ? ['powershell', 'cmd'] : ['sh']],
+  ]) {
+    const { hooks } = JSON.parse(readFileSync(join(root, file), 'utf8'));
+    assert.deepEqual(Object.keys(hooks), ['UserPromptSubmit', 'PreToolUse', 'Stop'], file);
+    const commands = new Set(Object.values(hooks).flatMap(([h]) => h.hooks.map((x) => x.command)));
+    assert.equal(commands.size, 1, file);
+    for (const shell of shells) for (const command of commands) {
+      const line = file.startsWith('.codex') || file.endsWith('codex.json') ? command : command.replace(/\$\{(\w+)\}/g, (_, v) => plain[v].replaceAll('\\', '/'));
+      const run = shell === 'powershell' ? spawnSync('powershell', ['-NoProfile', '-Command', line], { cwd: root, env: plain, input, encoding: 'utf8' })
+        : shell === 'cmd' ? spawnSync(line, { shell: true, cwd: root, env: plain, input, encoding: 'utf8' })
+          : spawnSync(windows ? gitBash() : shell, ['-c', line], { cwd: root, env: plain, input, encoding: 'utf8' });
+      assert.match(run.stdout ?? '', /"deny"/, `${file} in ${shell}: ${run.stderr || run.error}`);
+    }
   }
-  assert.ok(existsSync(join(skill, 'scripts/guard.mjs')));
 });
+
+/** Plain "bash" on Windows may be the one of WSL. */
+function gitBash() {
+  const git = spawnSync('git', ['--exec-path'], { encoding: 'utf8' }).stdout.trim();
+  return [join(git, '../../../bin/bash.exe'), join(git, '../../../usr/bin/bash.exe')].find((p) => existsSync(p)) ?? 'bash';
+}

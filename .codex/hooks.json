@@ -6,8 +6,7 @@
           {
             "type": "command",
             "command": "node \"$(git rev-parse --show-toplevel)/.claude/skills/prompt-first/scripts/guard.mjs\"",
-            "timeout": 20,
-            "commandWindows": "node .claude/skills/prompt-first/scripts/guard.mjs"
+            "timeout": 20
           }
         ]
       }
@@ -19,8 +18,7 @@
           {
             "type": "command",
             "command": "node \"$(git rev-parse --show-toplevel)/.claude/skills/prompt-first/scripts/guard.mjs\"",
-            "timeout": 20,
-            "commandWindows": "node .claude/skills/prompt-first/scripts/guard.mjs"
+            "timeout": 20
           }
         ]
       }
@@ -31,8 +29,7 @@
           {
             "type": "command",
             "command": "node \"$(git rev-parse --show-toplevel)/.claude/skills/prompt-first/scripts/guard.mjs\"",
-            "timeout": 20,
-            "commandWindows": "node .claude/skills/prompt-first/scripts/guard.mjs"
+            "timeout": 20
           }
         ]
       }

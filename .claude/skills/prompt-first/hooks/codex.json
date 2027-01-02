@@ -5,9 +5,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${PLUGIN_ROOT}/.claude/skills/prompt-first/scripts/guard.mjs\" --plugin",
-            "timeout": 20,
-            "commandWindows": "node \"%PLUGIN_ROOT%\\.claude\\skills\\prompt-first\\scripts\\guard.mjs\" --plugin"
+            "command": "node -e \"import('node:url').then(u=>import(u.pathToFileURL(process.env.PLUGIN_ROOT+'/.claude/skills/prompt-first/scripts/guard.mjs')))\" -- --plugin",
+            "timeout": 20
           }
         ]
       }
@@ -18,9 +17,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${PLUGIN_ROOT}/.claude/skills/prompt-first/scripts/guard.mjs\" --plugin",
-            "timeout": 20,
-            "commandWindows": "node \"%PLUGIN_ROOT%\\.claude\\skills\\prompt-first\\scripts\\guard.mjs\" --plugin"
+            "command": "node -e \"import('node:url').then(u=>import(u.pathToFileURL(process.env.PLUGIN_ROOT+'/.claude/skills/prompt-first/scripts/guard.mjs')))\" -- --plugin",
+            "timeout": 20
           }
         ]
       }
@@ -30,9 +28,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${PLUGIN_ROOT}/.claude/skills/prompt-first/scripts/guard.mjs\" --plugin",
-            "timeout": 20,
-            "commandWindows": "node \"%PLUGIN_ROOT%\\.claude\\skills\\prompt-first\\scripts\\guard.mjs\" --plugin"
+            "command": "node -e \"import('node:url').then(u=>import(u.pathToFileURL(process.env.PLUGIN_ROOT+'/.claude/skills/prompt-first/scripts/guard.mjs')))\" -- --plugin",
+            "timeout": 20
           }
         ]
       }
